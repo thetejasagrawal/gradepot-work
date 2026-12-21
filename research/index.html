@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research &amp; Phase 0 Verification — GRADEPOT</title>
+    <meta
+      name="description"
+      content="Live Apple M1 Pro 4K WebGPU kernel benchmarks, multi-film identifiability proofs, zero-halo matting telemetry, and Phase 0 Gate verification (G0.1–G0.6)."
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#kernels">Skip to research benchmarks</a>
+
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero" id="research-top">
+        <div class="container">
+          <div class="page-hero-grid">
+            <div>
+              <span class="kicker">Empirical Proof · Phase 0 Ledger</span>
+              <h1>Silicon Roofline &amp; Six Verified Phase 0 Gates.</h1>
+            </div>
+            <p class="page-hero-lead">
+              Every architectural claim behind <code>.cook</code> was measured on live Apple Silicon
+              Metal/WebGPU timestamps, L40S multi-film ablations, and blind A/B eye-tests before a
+              single line of platform UI shipped.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           01 · 4K GPU KERNEL ROOFLINE & BENCHMARK BARS
+           ================================================================ -->
+      <section class="section" id="kernels">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">01 · Custom GPU Kernels (M1 Pro · 3840×2160)</span>
+              <h2>Topology-specialized fusion collapses 4K VRAM traffic by 14.0×.</h2>
+            </div>
+            <p class="section-lead">
+              Naive multi-pass color pipelines burn 1,858 MB/pass reading and writing 4K float16
+              textures — hitting a 12.40 ms memory wall before doing any math. Fusing active
+              <code>.cook</code> nodes into one register-resident kernel drops traffic to 132.7 MB and
+              unlocks 150–416 FPS at full 4K.
+            </p>
+          </div>
+
+          <div class="metrics-strip" data-reveal>
+            <div class="metric-cell">
+              <span class="metric-val">14.0×</span>
+              <span class="metric-label">4K VRAM reduction (1,858 → 132.7 MB)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">4.73×</span>
+              <span class="metric-label">Fusion speedup vs. uber shader</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">2.40 ms</span>
+              <span class="metric-label">Fastest 4K editorial pass (416 FPS)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">0.109 ΔE</span>
+              <span class="metric-label">Max CPU / WebGPU parity (5,000 patches)</span>
+            </div>
+          </div>
+
+          <div class="bench-bars" id="gpu-bench-bars" style="margin-top: 2rem;" data-reveal></div>
+
+          <div class="secondary-kernels" data-reveal>
+            <article class="kernel-mini">
+              <span class="km-time">37 µs</span>
+              <span class="km-name">sight_reduce.wgsl</span>
+              <p>
+                Single-pass shared-memory WebGPU telemetry extracting log2 luminance histograms, OKLCH
+                vectorscopes, and MST 1–10 skin corridors at 512×288.
+              </p>
+            </article>
+            <article class="kernel-mini">
+              <span class="km-time">0.388 ms</span>
+              <span class="km-name">atlas_64_contact.wgsl</span>
+              <p>
+                Renders 64 simultaneous live look variants into one 2048×2048 GPU contact sheet in a
+                single dispatch (2,577 full 64-look sheets/sec).
+              </p>
+            </article>
+            <article class="kernel-mini">
+              <span class="km-time">1.467 ms</span>
+              <span class="km-name">fast_guided_filter.wgsl</span>
+              <p>
+                Separable box-filter edge refinement (r=16, ε=1e-3) multiplied by an OKLab product gate
+                — eliminating 98.08% of curly-hair mask halos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           02 · COMPLETE PHASE 0 GATE LEDGER (G0.1 - G0.6)
+           ================================================================ -->
+      <section class="section" id="gates">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">02 · Phase 0 Verification Gates</span>
+              <h2>Six go/no-go engineering gates, all verified PASS.</h2>
+            </div>
+            <p class="section-lead">
+              Each gate tests one existential risk of adaptive computational color: silicon speed,
+              multi-scene look identifiability, lighting preservation, edge hygiene, extraction scale,
+              and blind human eye preference.
+            </p>
+          </div>
+
+          <div class="gate-list" id="phase0-gate-list" data-reveal></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           03 · BLIND A/B EYE-TEST & HOST PARITY (G0.6)
+           ================================================================ -->
+      <section class="section" id="blind">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">03 · Gate G0.6 Blind Evaluation</span>
+              <h2>14 wins, 5 ties, 1 loss against static <code>.cube</code> LUTs.</h2>
+            </div>
+            <p class="section-lead">
+              Evaluated blind across 20 torture plates covering ARRI LogC3, Apple Log, 32-bit EXR,
+              deep-melanin MST 7–10 shadows, bimodal sunsets, and 60fps pans — randomized A/B labels
+              with zero engine metadata exposed during review.
+            </p>
+          </div>
+
+          <div class="blind-panel" data-reveal>
+            <div class="blind-bar" role="img" aria-label="Blind A/B results: 14 wins for .cook (70%), 5 ties (25%), 1 win for .cube (5%)">
+              <div class="blind-seg is-cook" style="width: 70%;">.cook Wins · 14 (70%)</div>
+              <div class="blind-seg is-tie" style="width: 25%;">Tie · 5 (25%)</div>
+              <div class="blind-seg is-cube" style="width: 5%;">1</div>
+            </div>
+
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Test Axis</th>
+                    <th>Measured Result</th>
+                    <th>Why Adaptive <code>.cook</code> Prevailed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="td-strong">Multi-Frame Identifiability (G0.2)</td>
+                    <td class="td-mono-val">1.85 ΔE / 0.70% leak</td>
+                    <td>Extracting across K=15 scenes eliminates single-shot wall albedo leak (8.42× lower error than K=1).</td>
+                  </tr>
+                  <tr>
+                    <td class="td-strong">Melanin Shadow Guard (MST 7–10)</td>
+                    <td class="td-mono-val">0 ashy cyan faces</td>
+                    <td>Mask-scoped rejection keeps cyan night shadows on concrete while protecting dark skin hue corridors.</td>
+                  </tr>
+                  <tr>
+                    <td class="td-strong">Curly-Hair Edge Matting &amp; 60fps Video</td>
+                    <td class="td-mono-val">98.08% cut · 0.0035 ΔE</td>
+                    <td>Fast Guided Filter × OKLab gate removes halos; scene-cut-reset EMA eliminates intra-shot flicker.</td>
+                  </tr>
+                  <tr>
+                    <td class="td-strong">Host Exporter Verification</td>
+                    <td class="td-mono-val">20 / 20 PASS</td>
+                    <td>All 5 flagship recipes verified cleanly across <code>.dctl</code>, <code>.xmp</code>, <code>.clf</code>, and <code>.cube</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           04 · LICENSE & LEGAL HYGIENE FIREWALL
+           ================================================================ -->
+      <section class="section" id="hygiene">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">04 · Data Governance</span>
+              <h2>Three-track licensing firewall with zero pixel leakage.</h2>
+            </div>
+            <p class="section-lead">
+              A released <code>.cook</code> program contains pure low-dimensional optical parameters
+              (curves, matrices, and Gaussian lobes) — never pixels, never film titles, and never
+              proprietary look weights.
+            </p>
+          </div>
+
+          <div class="tri-grid" data-reveal>
+            <article class="tri-card">
+              <span class="card-num">ZONE 01 · PRIVATE RESEARCH</span>
+              <h3>Internal Cinema Calibration</h3>
+              <p>
+                Isolated internal study corpus used strictly for offline multi-frame identifiability
+                research and private non-indexed preview inspection. Never bundled into public weights
+                or exported recipes.
+              </p>
+              <div class="card-stat">
+                <span>Private · Unindexed</span>
+                <span>Isolated</span>
+              </div>
+            </article>
+
+            <article class="tri-card">
+              <span class="card-num">ZONE 02 · TRAINING &amp; EVAL</span>
+              <h3>CC0 / Open-License Calibration</h3>
+              <p>
+                Open-license RAW, LogC, Apple Log, and color-checker test suites used for public
+                benchmarks, reproducible parity checks, and open <code>ColorCritiqueBench</code>
+                evaluation.
+              </p>
+              <div class="card-stat">
+                <span>CC0 / Permissive</span>
+                <span>Reproducible</span>
+              </div>
+            </article>
+
+            <article class="tri-card">
+              <span class="card-num">ZONE 03 · PUBLIC ARTIFACTS</span>
+              <h3>Fail-Closed Export Sanitizer</h3>
+              <p>
+                Every public <code>.cook</code> file enforces <code>contains_copyrighted_pixels: false</code>
+                and passes an automated Zone-3 hygiene gate verified at 0 violations across 133 public
+                build artifacts.
+              </p>
+              <div class="card-stat">
+                <span>0 / 133 Leaks</span>
+                <span>Fail-Closed</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-foot" data-reveal>
+            <span>Next chapter: explore the curated 12-world cinema archive and 100K discovery architecture.</span>
+            <a class="btn-outline" href="/platform/">
+              Continue to Archive &amp; Platform <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script type="module" src="/src/pages/research.js"></script>
+  </body>
+</html>

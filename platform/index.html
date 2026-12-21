@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archive &amp; Platform — GRADEPOT</title>
+    <meta
+      name="description"
+      content="Curated 12-world cinema reference archive and Gradepot's 100,000-look local discovery platform: sub-5 ms Feeling Search, compressed URL sharing, and Git-backed remix trees."
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#archive">Skip to cinema archive</a>
+
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero" id="platform-top">
+        <div class="container">
+          <div class="page-hero-grid">
+            <div>
+              <span class="kicker">Open Platform · Discovery &amp; Sharing</span>
+              <h1>Curated Calm Front Door; 100K-Look Universe Underneath.</h1>
+            </div>
+            <p class="page-hero-lead">
+              Colorists should not wade through noisy marketplaces or paywalled LUT packs. Gradepot
+              combines a quiet editorial front door with local-first search across 100,000 open
+              <code>.cook</code> programs and instant zero-server sharing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           01 · PLATFORM ARCHITECTURE
+           ================================================================ -->
+      <section class="section" id="hub">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">01 · Platform Mechanics</span>
+              <h2>Zero-server sharing, sub-5 ms Feeling Search, and open remix trees.</h2>
+            </div>
+            <p class="section-lead">
+              Every <code>.cook</code> file weighs only a few kilobytes of structured JSON — enabling
+              instant browser-native search, URL-fragment sharing, and traceable creative provenance.
+            </p>
+          </div>
+
+          <div class="tri-grid" data-reveal>
+            <article class="tri-card">
+              <span class="card-num">DISCOVERY · &lt; 5 MS</span>
+              <h3>Client-Side Feeling Search</h3>
+              <p>
+                A <code>140 KB</code> boot shard indexes the top 1,500 curated looks at first paint,
+                backed by a <code>7.8 MB</code> OPFS binary index for 100,000 looks searchable offline
+                by perceptual palette, contrast density, temperature, and mood.
+              </p>
+              <div class="card-stat">
+                <span>140 KB Boot · 7.8 MB OPFS</span>
+                <span>0 Network Lag</span>
+              </div>
+            </article>
+
+            <article class="tri-card">
+              <span class="card-num">SHARING · ZERO BACKEND</span>
+              <h3>Compressed <code>#v1:</code> URL Fragments</h3>
+              <p>
+                Any custom or remixed <code>.cook</code> recipe compresses via raw deflate directly into
+                the URL fragment. Send a link to a director or DP and their browser evaluates the exact
+                node graph locally with zero uploads or accounts.
+              </p>
+              <div class="card-stat">
+                <span>~1.4 KB Deflated URL</span>
+                <span>Private by Default</span>
+              </div>
+            </article>
+
+            <article class="tri-card">
+              <span class="card-num">PROVENANCE · GIT LINEAGE</span>
+              <h3>Forkable Looks &amp; 64-Tile Sheets</h3>
+              <p>
+                Every shared look stores its parent recipe hash and node diff cleanly like source code.
+                Compare 64 live remixes against your plate simultaneously in <code>0.388 ms</code> via
+                the <code>atlas_64</code> WebGPU contact sheet kernel.
+              </p>
+              <div class="card-stat">
+                <span>0.388 ms · 64 Tiles</span>
+                <span>CC-BY / MIT Graph</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           02 · SEARCHABLE 12-WORLD REAL CINEMA ARCHIVE (36 HD STILLS)
+           ================================================================ -->
+      <section class="section" id="archive">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">02 · Internal Reference Archive</span>
+              <h2>Twelve cinema color worlds, thirty-six verified HD study stills.</h2>
+            </div>
+            <p class="section-lead">
+              Every still below is rendered at its native theatrical aspect ratio inside clean darkroom
+              matting with zero aspect distortion. Filter by chromatic family, search by cinematographer
+              or atmosphere, and click any plate to inspect all three scene stills.
+            </p>
+          </div>
+
+          <div class="archive-controls" data-reveal>
+            <div class="filter-bar" id="archive-filter-bar" role="group" aria-label="Filter by color family">
+              <button type="button" class="filter-btn is-active" data-family="all">All <span>12</span></button>
+              <button type="button" class="filter-btn" data-family="warm">Warm / Amber <span>3</span></button>
+              <button type="button" class="filter-btn" data-family="nocturnal">Nocturnal <span>4</span></button>
+              <button type="button" class="filter-btn" data-family="daylight">Daylight <span>3</span></button>
+              <button type="button" class="filter-btn" data-family="mono">Mono / Slate <span>2</span></button>
+            </div>
+
+            <label class="search-box">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="archive-search"
+                placeholder="Search film, DP, stock, or mood..."
+                aria-label="Search cinema archive"
+              />
+            </label>
+          </div>
+
+          <div class="archive-grid" id="platform-archive-grid"></div>
+
+          <div class="section-foot" data-reveal>
+            <span id="archive-count-note">Showing 12 of 12 curated cinema color worlds (36 verified HD stills).</span>
+            <a class="btn-solid" href="/studio/">
+              Open Local Evaluation Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script type="module" src="/src/pages/platform.js"></script>
+  </body>
+</html>

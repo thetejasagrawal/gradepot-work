@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GRADEPOT — Adaptive Color Platform, .cook Format &amp; Models</title>
+    <meta
+      name="description"
+      content="The first open approach to adaptive LUTs: scene-referred .cook color programs, fused 4K GPU kernels, and inspectable local color models."
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/real-frames/01-0-tex.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/real-frames/02-0-tex.webp" fetchpriority="high" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#premise">Skip to research overview</a>
+
+    <div id="site-header-mount"></div>
+
+    <main>
+      <!-- ================================================================
+           HERO — FULL-VIEWPORT 3D CURVED SPACE VIEW + CENTERED THESIS
+           ================================================================ -->
+      <section class="space-hero" id="reel" aria-label="3D Cinema Space View">
+        <canvas id="space-canvas" aria-label="Interactive 3D gallery of cinema color stills"></canvas>
+        <div class="hero-center-veil" aria-hidden="true"></div>
+
+        <!-- Intro fly-in typography (0 -> 2.8s) -->
+        <div class="intro-stage" id="intro-stage" aria-hidden="true">
+          <div class="intro-lines" id="intro-lines">
+            <span class="line-sm">GRADEPOT · FIRST APPROACH</span>
+            <span class="line-lg">ADAPTIVE <small>.COOK</small> COLOR PROGRAMS</span>
+            <span class="line-sm">36 CINEMA STILLS · 12 COLOR WORLDS</span>
+          </div>
+        </div>
+
+        <!-- Centered Platform + Models Hero Statement -->
+        <div class="hero-centerpiece" id="hero-centerpiece">
+          <span class="hero-kicker">First Approach · Adaptive .cook Platform &amp; Models</span>
+          <h1 class="hero-headline">Adaptive color for cinema and stills.</h1>
+          <p class="hero-sub">
+            Static <code>.cube</code> lookup tables freeze exposure and break skin. Gradepot replaces
+            them with scene-referred <code>.cook</code> programs, fused 4K GPU kernels, and inspectable
+            local color models.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn-solid" href="/cook/">
+              Read .cook spec <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn-outline" href="/models/">
+              Color models
+            </a>
+            <button
+              type="button"
+              class="index-trigger"
+              id="open-index-btn"
+              aria-expanded="false"
+              aria-controls="index-overlay"
+            >
+              <span class="plus-wrap" aria-hidden="true">
+                <svg viewBox="0 0 13 13" width="13" height="13">
+                  <line x1="6.5" y1="0" x2="6.5" y2="13" />
+                  <line x1="0" y1="6.5" x2="13" y2="6.5" />
+                </svg>
+              </span>
+              <span class="index-trigger-label">Index View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Centered Hover Film Title Overlay (swaps in on 3D raycast hover) -->
+        <div class="space-hover-overlay" id="space-hover-overlay" aria-live="polite">
+          <span class="hover-kicker" id="hover-kicker">001 · SODIUM AMBER</span>
+          <h2 class="hover-title" id="hover-title">BLADE RUNNER 2049</h2>
+          <p class="hover-desc" id="hover-desc"></p>
+          <div class="hover-meta-row">
+            <span id="hover-dp"></span>
+            <span id="hover-pipeline"></span>
+            <span class="dna-ribbon" id="hover-dna" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- GSAP Staggered Trailing Letter Cursor -->
+        <div class="trail-cursor" id="trail-cursor" aria-hidden="true"></div>
+
+        <!-- Index View Overlay with floating WebGL uWarpProgress hover shader behind -->
+        <div class="index-overlay" id="index-overlay" hidden>
+          <button type="button" class="back-space-btn" id="close-index-btn">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>
+              <strong>Space View</strong>
+              <small>Return to 3D</small>
+            </span>
+          </button>
+
+          <div class="index-scroll-wrap">
+            <ul class="index-list" id="index-list" role="list"></ul>
+          </div>
+        </div>
+
+        <!-- Hero Bottom Telemetry Bar -->
+        <div class="hero-bottom">
+          <div class="hero-bottom-left">
+            <span>Move pointer to orbit · Click any still to inspect</span>
+            <button type="button" class="corner-btn" id="toggle-3d-btn" aria-pressed="false">
+              Pause 3D
+            </button>
+          </div>
+          <div class="hero-bottom-right">
+            <span>12 Worlds · 36 Stills</span>
+            <a class="corner-scroll" href="#premise">
+              Scroll <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 01 — RESEARCH PREMISE: STATIC .CUBE vs ADAPTIVE .COOK
+           ================================================================ -->
+      <section class="section" id="premise">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">01 · Research Premise</span>
+              <h2>A <code>.cube</code> LUT is compiled machine code with the source code deleted.</h2>
+            </div>
+            <p class="section-lead">
+              For twenty years, digital color has been distributed as opaque 33³ RGB tables baked for
+              one camera, one exposure, and one display. Gradepot is our first approach to replacing
+              static tables with an open, scene-referred, adaptive color program.
+            </p>
+          </div>
+
+          <div class="metrics-strip" data-reveal>
+            <div class="metric-cell">
+              <span class="metric-val">2.40 ms</span>
+              <span class="metric-label">4K GPU pass (416 FPS · M1 Pro)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">0.109 ΔE</span>
+              <span class="metric-label">Max CPU / WebGPU parity drift</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">98.08%</span>
+              <span class="metric-label">Guided-filter hair halo reduction</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">14 / 1 / 5</span>
+              <span class="metric-label">Blind A/B wins (.cook / .cube / tie)</span>
+            </div>
+          </div>
+
+          <div class="spec-table-wrap" style="margin-top: clamp(2rem, 4vw, 3.25rem)" data-reveal>
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Failure Mode</th>
+                  <th>Static <code>.cube</code> LUT</th>
+                  <th>Adaptive <code>.cook v0.1.1</code></th>
+                </tr>
+              </thead>
+              <tbody id="failure-modes-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 02 — PINNED SCROLL-DRIVEN ADAPTIVE .COOK PIPELINE
+           ================================================================ -->
+      <section class="section" id="pipeline">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">02 · The Adaptive .cook Program</span>
+              <h2>Five deterministic stages from any sensor to any display.</h2>
+            </div>
+            <p class="section-lead">
+              Every <code>.cook</code> file is a plain JSON directed acyclic graph of physical and
+              perceptual operators. Scroll through the execution stages to inspect how scene telemetry
+              adapts the look before a single creative curve runs.
+            </p>
+          </div>
+
+          <div class="pipeline-scroll-grid">
+            <div class="pipeline-steps" id="pipeline-steps"></div>
+
+            <div class="pipeline-sticky-panel">
+              <div class="pipeline-schematic">
+                <svg
+                  class="schematic-svg"
+                  id="pipeline-svg"
+                  viewBox="0 0 560 278"
+                  role="img"
+                  aria-label="Adaptive .cook five-stage color pipeline schematic"
+                >
+                  <!-- Vertical signal spine -->
+                  <line class="sch-edge" x1="280" y1="42" x2="280" y2="236" />
+                  <!-- Stage 00 -->
+                  <g data-stage-node="0" class="is-active">
+                    <rect class="sch-node" x="62" y="10" width="436" height="36" rx="2" />
+                    <text class="sch-label" x="80" y="32">00 · UNICONVERT → ACES2065-1 (AP0)</text>
+                  </g>
+                  <!-- Stage 01 -->
+                  <g data-stage-node="1">
+                    <rect class="sch-node" x="62" y="64" width="436" height="36" rx="2" />
+                    <text class="sch-label" x="80" y="86">01 · STAGE 0B SCENE BALANCE &amp; SUNSET LOCK</text>
+                  </g>
+                  <!-- Stage 02 -->
+                  <g data-stage-node="2">
+                    <rect class="sch-node" x="62" y="118" width="436" height="36" rx="2" />
+                    <text class="sch-label" x="80" y="140">02 · ACTIVE COLOR SIGHT (37 µs WGSL)</text>
+                  </g>
+                  <!-- Stage 03 -->
+                  <g data-stage-node="3">
+                    <rect class="sch-node" x="62" y="172" width="436" height="36" rx="2" />
+                    <text class="sch-label" x="80" y="194">03 · FUSED 14-NODE ACEScct / OKLCH DAG</text>
+                  </g>
+                  <!-- Stage 04 -->
+                  <g data-stage-node="4">
+                    <rect class="sch-node" x="62" y="226" width="436" height="36" rx="2" />
+                    <text class="sch-label" x="80" y="248">04 · SWAPPABLE DRT &amp; HOST EXPORTERS</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="code-card">
+                <div class="code-head">
+                  <span id="stage-code-title">Stage 0A · Normalization</span>
+                  <span id="stage-code-metric">ACES2065-1</span>
+                </div>
+                <pre><code id="stage-code-body"></code></pre>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <a class="text-action" href="/cook/">
+                  Read full .cook specification <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="text-action" href="/cook/#nodes">
+                  Inspect 14 operators <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 03 — LIVE .COOK EVALUATOR ON FULL-HD CINEMA PLATES
+           ================================================================ -->
+      <section class="section" id="live-cook">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">03 · Live Evaluator</span>
+              <h2>Inspect real <code>.cook</code> graphs executing locally in your browser.</h2>
+            </div>
+            <p class="section-lead">
+              Every wipe below runs the real Phase 0 <code>.cook v0.1.1</code> evaluator directly in
+              client memory across full-HD cinema plates. Switch looks, drag the comparator, or inspect
+              the exact underlying JSON recipe.
+            </p>
+          </div>
+
+          <div class="two-col-spread" data-reveal>
+            <div>
+              <div class="wipe-toolbar">
+                <div class="recipe-pills" id="home-recipe-tabs" role="tablist" aria-label="Flagship .cook recipes"></div>
+                <div class="plate-switcher" id="home-plate-switcher" role="group" aria-label="Cinema test plates"></div>
+              </div>
+
+              <div class="wipe-stage" id="home-wipe-stage">
+                <img id="home-wipe-orig" src="/real-frames/10-1.webp" alt="Source cinema plate before .cook evaluation" width="1920" height="1038" />
+                <canvas id="home-wipe-canvas" aria-label="Graded cinema plate"></canvas>
+                <div class="wipe-divider" aria-hidden="true">
+                  <div class="wipe-handle"><i data-lucide="chevrons-left-right"></i></div>
+                </div>
+                <span class="wipe-tag left">Source Plate</span>
+                <span class="wipe-tag right" id="home-wipe-label">Sodium Dusk 2383</span>
+                <input
+                  type="range"
+                  id="home-wipe-range"
+                  min="0"
+                  max="100"
+                  value="52"
+                  aria-label="Before and after comparison split"
+                />
+              </div>
+
+              <div class="wipe-meta">
+                <span id="home-wipe-desc"></span>
+                <a class="text-action" href="/studio/">
+                  Open full Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="code-card">
+                <div class="code-head">
+                  <span id="home-cook-filename">sodium-dusk-2383-v1.cook</span>
+                  <span>.cook v0.1.1</span>
+                </div>
+                <pre><code id="home-cook-json"></code></pre>
+              </div>
+              <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <button type="button" class="btn-outline" id="home-download-cook">
+                  Download .cook <i data-lucide="download" aria-hidden="true"></i>
+                </button>
+                <a class="btn-ghost" href="/cook/#exporters">
+                  Resolve / Lightroom / OCIO bridge
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 04 — PLATFORM & MODELS ARCHITECTURE (MULTI-PAGE DIRECTORY)
+           ================================================================ -->
+      <section class="section" id="architecture">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">04 · Platform Architecture</span>
+              <h2>A complete stack: format, models, silicon, and open archive.</h2>
+            </div>
+            <p class="section-lead">
+              Gradepot is built as an integrated research platform rather than a single effect. Explore
+              each dedicated system below.
+            </p>
+          </div>
+
+          <div class="tri-grid" data-reveal>
+            <a class="tri-card" href="/models/">
+              <span class="card-num">SYSTEM 01 · MODELS</span>
+              <h3>Chef-1 &amp; UniConvert</h3>
+              <p>
+                A dual-system color brain pairing a sub-15 ms deterministic reflex layer with compact
+                local Chef-1 models (0.8B / 2B / 4B) that critique 10 optical axes and emit verified
+                <code>.cook</code> patches.
+              </p>
+              <div class="card-stat">
+                <span>10-Axis Audit · 562 MB</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </div>
+            </a>
+
+            <a class="tri-card" href="/research/">
+              <span class="card-num">SYSTEM 02 · RESEARCH</span>
+              <h3>Silicon Roofline &amp; Gates</h3>
+              <p>
+                Measured Apple M1 Pro WebGPU kernel timings, 14.0× VRAM collapse, K=15 multi-film
+                identifiability proofs, guided-filter matting hygiene, and blind founder A/B evaluation
+                across Gates G0.1–G0.6.
+              </p>
+              <div class="card-stat">
+                <span>6 / 6 Phase 0 Gates Pass</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </div>
+            </a>
+
+            <a class="tri-card" href="/platform/">
+              <span class="card-num">SYSTEM 03 · PLATFORM</span>
+              <h3>Archive &amp; 100K Discovery</h3>
+              <p>
+                A quiet curated front door backed by sub-5 ms client-side Feeling Search, zero-server
+                compressed URL sharing, Git-backed remix lineages, and 64-tile GPU contact sheets.
+              </p>
+              <div class="card-stat">
+                <span>12 Cinema Worlds · 36 Stills</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 05 — MUSEUM-FRAMED SELECTED CINEMA PLATES
+           ================================================================ -->
+      <section class="section" id="selected-stills">
+        <div class="section-rule" data-rule aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-title-group">
+              <span class="kicker">05 · Selected Study Plates</span>
+              <h2>Authentic cinema aspect ratios, matted cleanly with zero crops.</h2>
+            </div>
+            <p class="section-lead">
+              Six contrasting color worlds from the internal reference set — spanning 2.39:1 anamorphic
+              amber, 2.00:1 Nordic solstice daylight, and 1.78:1 silver-retention monochrome. Select any
+              plate to inspect all three scene stills and its palette DNA.
+            </p>
+          </div>
+
+          <div class="archive-grid" id="home-selected-grid"></div>
+
+          <div class="section-foot" data-reveal>
+            <span>Showing 6 of 12 curated color worlds (36 verified high-definition cinema stills).</span>
+            <a class="btn-outline" href="/platform/">
+              Explore full 12-world archive <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script type="module" src="/src/pages/home.js"></script>
+  </body>
+</html>

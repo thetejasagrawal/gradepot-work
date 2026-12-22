@@ -1,0 +1,137 @@
+/* ---- The bar ---- */
+.bar {
+  --u: max(100vw, 1160px);                              /* the menu's globe is measured in this: see scripts/bake-menu.mjs */
+  --deep: min(calc(var(--u) * 0.325), 66vh);            /* how far down it reaches */
+  --air: calc(var(--u) * 0.13);                         /* and how far its light goes beyond that */
+  position: fixed; z-index: 10; inset: 0 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 16px var(--edge);
+}
+/* One shade behind the bar, in the page's own ground, so its words can be read over anything: a breath
+   of it while the page rests at its top, nearly all of it once anything can pass underneath */
+.bar::before {
+  --g: var(--shade, #050507);
+  content: ''; position: absolute; inset: 0 0 -46px; z-index: -1; pointer-events: none; opacity: 0.2; will-change: opacity; transition: opacity 0.35s;
+  background: linear-gradient(var(--g) 40%, color-mix(in oklab, var(--g) 82%, transparent) 58%, color-mix(in oklab, var(--g) 34%, transparent) 80%, transparent);
+}
+:is(.is-moving, .is-over) .bar::before { opacity: 0.9; }
+.is-menu .bar::before { opacity: 0; }
+
+/* The pot stands on the line the name is written on, as tall as its G; only the steam rises above */
+.home { display: flex; align-items: baseline; gap: 14px; justify-self: start; }
+.brand { display: inline-flex; align-items: baseline; font-size: 25px; line-height: 38px; font-weight: 500; letter-spacing: -0.025em; }
+.brand svg { height: 1.36em; aspect-ratio: 66.25 / 86.21; margin: -1em 0.294em 0 0; overflow: visible; }
+#where { position: relative; display: block; min-width: 9em; font-size: 15px; }
+#where::before { content: '\200b'; }
+#where span { position: absolute; inset: 0 auto auto 0; white-space: nowrap; color: var(--soft); opacity: 0; transition: opacity 0.5s; }
+#where span.is-on { opacity: 1; transition-delay: 0.15s; }
+
+/* Three words with a menu under them, and one that is a page itself (.solo). Each is a layer of its own
+   from the start: made at the first hover, it held the page up for 50 ms */
+.bar nav { display: flex; gap: 4px; font-size: 16px; font-weight: 500; letter-spacing: -0.008em; }
+.group button, .solo a { display: block; padding: 7px 14px; font-weight: 500; letter-spacing: inherit; }
+.group button span, .solo b { font-weight: 500; opacity: 0.7; will-change: opacity; transition: opacity 0.3s; }
+.solo b { display: block; }
+.solo span { display: none; }
+:is(.is-over, .pale):not(.is-menu) :is(.group button span, .solo b) { opacity: 0.9; }
+.is-menu :is(.group button span, .solo b) { opacity: 0.6; }
+.bar :is(.group button:hover span, .group.is-open button span, .group button[data-here] span, .solo a:hover b, .solo a[aria-current] b) { opacity: 1; transition-duration: 0.08s; }
+@media (pointer: coarse) { .group button, .solo a { padding-block: 11px; } }
+.bar > .btn { justify-self: end; }
+#menu { display: none; }
+
+/* ---- The menu: a globe that comes down from the top of the screen, with its lower edge alight.
+   Everything that moves here is a transform or an opacity on a layer that is already painted, so the
+   graphics card moves it alone. The pictures are made by scripts/bake-menu.mjs ---- */
+#dusk { position: fixed; inset: 0; z-index: -3; background: #0a061c; opacity: 0; pointer-events: none; will-change: opacity; transition: opacity 0.18s; }
+.is-menu #dusk { opacity: 0.84; transition: opacity 0.38s; }
+#sky {
+  position: absolute; z-index: -2; pointer-events: none;
+  left: calc(50% - var(--u) * 0.56); top: calc(var(--deep) - var(--u) * 0.37); width: calc(var(--u) * 1.12); height: calc(var(--u) * 0.49);
+  transform: translate3d(0, calc(-1 * var(--deep) - var(--air)), 0); visibility: hidden; will-change: transform;
+  transition: transform 0.18s cubic-bezier(0.4, 0.1, 0.75, 0.75), visibility 0s 0.18s;
+}
+.is-menu #sky { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.16, 0.9, 0.24, 1); }
+/* before the pictures have come, and without them: the same globe in plain color */
+#sky:not(.is-lit)::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle calc(var(--u) * 0.76) at 50% calc(var(--u) * -0.39), #0d0714 72%, #2a0f45 84%, #8a2578 93%, #ee5a5c 97.6%, #ffb765 99.4%, #ffe6c0 99.85%, transparent 100%);
+}
+/* it turns a little all the time, about its own middle */
+#sky div { position: absolute; inset: 0; transform-origin: 50% -79.6%; will-change: transform; animation: sky-turn 26s ease-in-out infinite alternate paused; }
+.is-menu #sky div { animation-play-state: running; }
+@keyframes sky-turn { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+#sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% -79.6%; will-change: transform, opacity; opacity: 0; transition: opacity 0s, transform 0s; }
+#sky .is-at { opacity: 1; }
+#sky .is-left { transform: rotate(3deg); }
+#sky .is-right { transform: rotate(-3deg); }
+/* the face on top does the fading: a new one fades in over the old, or the old one out over the new */
+.is-menu #sky canvas { transition: opacity 0.38s cubic-bezier(0.2, 0.45, 0.3, 1), transform 0.75s var(--out); }
+.is-menu #sky .is-at.is-under { transition: opacity 0.06s, transform 0.75s var(--out); }
+.is-menu #sky .is-under:not(.is-at) { transition: opacity 0s 0.38s, transform 0.75s var(--out); }
+
+/* the pages, written on it */
+.pale.is-menu .bar { color: #fff; --ink: #fff; }
+.group ul {
+  position: absolute; inset: 0 0 auto; z-index: -1; height: var(--deep); padding: 0 var(--edge) calc(var(--deep) * 0.392);
+  list-style: none; display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--deep) * 0.155);
+  pointer-events: none;
+}
+.group.is-open ul { pointer-events: auto; }
+.group li { opacity: 0; transform: translate3d(0, 20px, 0); will-change: transform, opacity; transition: opacity 0.1s, transform 0.1s 0.1s; }
+.group.is-open li { opacity: 1; transform: none; transition: opacity 0.26s calc(var(--w, 0ms) + var(--d, 0ms)), transform 0.55s calc(var(--w, 0ms) + var(--d, 0ms)) var(--out); }
+.is-fresh { --w: 70ms; }
+.group li:nth-child(2) { --d: 30ms; }
+.group a { display: block; text-align: center; will-change: opacity; transition: opacity 0.2s; }
+.is-picked .group a:not(.is-at) { opacity: 0.5; }
+.group a b { display: block; font-size: min(calc(var(--deep) * 0.243), 168px); line-height: 0.95; font-weight: 500; letter-spacing: -0.055em; }
+.group a > span { display: block; margin-top: calc(var(--deep) * 0.026); font-size: clamp(14px, calc(var(--deep) * 0.045), 17px); line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; opacity: 0.86; }
+
+/* ---- Phones, and tablets held upright: the globe fills the screen and carries every page, down its dark
+   side. Heights are in svh, so it is all in view while the browser's own bars are showing ---- */
+@media (max-aspect-ratio: 95/100) {
+  .bar { --u: 100vw; --deep: calc(100svh - 13.5vw); --row: 9.8svh; grid-template-columns: 1fr auto; padding-block: 11px; }
+  .bar .early, #where, .group button { display: none; }
+  #menu { display: inline-block; }
+  #menu span { min-height: 44px; }
+  .brand { font-size: 23px; line-height: 44px; }
+  /* pictures begin right under the bar here, so the shade ends sooner */
+  .bar::before { bottom: -8px; }
+
+  .is-menu #dusk { opacity: 0.93; }
+  #sky { left: -6vw; top: calc(var(--deep) - 236vw); width: 112vw; height: 246vw; }
+  #sky div, #sky canvas { transform-origin: 50% 43.09%; }
+  #sky:not(.is-lit)::before { background: radial-gradient(circle 130vw at 50% 106vw, #0d0714 50%, #2a0f45 72%, #8a2578 86%, #ee5a5c 95%, #ffb765 98.8%, #ffe6c0 99.7%, transparent 100%); }
+  #sky .is-left { transform: rotate(2deg); }
+  #sky .is-right { transform: rotate(-2deg); }
+
+  .bar nav {
+    position: fixed; z-index: -1; inset: 0; padding: 67px var(--edge) 0; flex-direction: column; gap: 0;
+    visibility: hidden; pointer-events: none; transition: visibility 0s 0.18s;
+  }
+  .is-menu .bar nav { visibility: visible; pointer-events: auto; touch-action: none; transition: none; }
+  .group ul { position: static; height: auto; padding: 0; display: block; }
+  .bar nav a { display: flex; flex-direction: column; justify-content: center; height: var(--row); padding: 0; text-align: left; }
+  .bar nav a b { opacity: 1; font-size: calc(var(--row) * 0.47); line-height: 1.02; letter-spacing: -0.05em; margin-left: -0.04em; }
+  .bar nav .solo b { opacity: 1; }
+  .bar nav a > span { display: block; margin-top: calc(var(--row) * 0.03); font-size: clamp(14px, calc(var(--row) * 0.2), max(17px, 2.4vw)); line-height: 1.3; letter-spacing: -0.01em; opacity: 0.84; }
+  .bar nav a { will-change: opacity; transition: opacity 0.2s; }
+  .bar .is-picked a:not(.is-at) { opacity: 0.7; }
+  /* where you are now: a point of the page's own light after its name */
+  .bar nav a[aria-current] b::after { content: ''; display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.28em; vertical-align: 0.2em; border-radius: 50%; background: var(--c3); box-shadow: 0 0 0.4em 0.06em var(--c2); }
+
+  /* they come one after the other, from the top */
+  .group li, .solo { opacity: 0; transform: translate3d(0, 20px, 0); transition: opacity 0.1s, transform 0.1s 0.1s; }
+  .is-menu :is(.group li, .solo) { opacity: 1; transform: none; transition: opacity 0.24s calc(var(--n) * 18ms), transform 0.5s calc(var(--n) * 18ms) var(--out); }
+  .group:nth-child(1) li { --n: 0; }
+  .group:nth-child(1) li + li { --n: 1; }
+  .group:nth-child(2) li { --n: 2; }
+  .group:nth-child(2) li + li { --n: 3; }
+  .group:nth-child(3) li { --n: 4; }
+  .group:nth-child(3) li + li { --n: 5; }
+  .solo { --n: 6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sky, #dusk, #sky canvas, .group li, .solo { transition: none !important; animation: none !important; }
+  #sky div { animation: none; }
+}

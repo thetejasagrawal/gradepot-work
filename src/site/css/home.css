@@ -1,0 +1,110 @@
+/* ---- Home ---- */
+.home-recipe canvas, .home-time canvas, .home-light canvas, .home-fast canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.home-fast canvas { pointer-events: none; }
+.home-still { display: none; }
+.no-globe .home-still { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* The giant word is part of a sentence that runs through it: some of it over the letters that have no stem, the rest
+   under the line they stand on. --left --wide --line, set in home.js, are where the letters are */
+#home-name { --size: calc(var(--wide) * 0.049); }
+#cook-title { --size: calc(var(--wide) * 0.064); }        /* the introduction is the loudest */
+.home-say { font-size: var(--size); font-weight: 400; line-height: 1; letter-spacing: -0.042em; }
+.home-say br { display: none; }
+.home-over { position: absolute; left: calc(var(--left) + var(--wide) * 0.012); bottom: calc(100% - var(--line) + var(--wide) * 0.232 + 0.12em); }
+.home-under { position: absolute; right: calc(100% - var(--left) - var(--wide)); top: calc(var(--line) + 0.62em); text-align: right; }
+.home-under .row { justify-content: flex-end; margin-top: 26px; letter-spacing: 0; }
+.js .is-on .home-under.rise { transition-delay: 0.42s; }
+.home-word { position: absolute; opacity: 0; pointer-events: none; transition: opacity 0.6s; }
+/* the neon sign lies mirrored on a wet floor just where the words under it stand: a soft dark behind them */
+.home-wet .home-under::before { content: ''; position: absolute; z-index: -1; inset: -0.9em -1.6em; background: radial-gradient(closest-side, rgb(16 2 12 / 0.94), rgb(16 2 12 / 0.8) 45%, transparent); }
+
+/* The recipe: a soft dark behind the words on the left and the drawing on the right */
+.home-veil { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.9s; }
+.home-veil.left { background: radial-gradient(52vw 56vh at 0% 100%, rgb(5 6 9 / 0.78), rgb(5 6 9 / 0.5) 50%, transparent); }
+.home-veil.right { background: radial-gradient(58vw 62vh at 100% 96%, rgb(5 6 9 / 0.90), rgb(5 6 9 / 0.70) 48%, transparent); }
+.home-veil.is-on { opacity: 1; }
+.home-recipe .lead { max-width: 22em; }
+
+/* The license of the shot asks for this line. It stands over the footer */
+.home-credit { position: absolute; left: var(--edge); bottom: 58px; font-size: 14px; color: color-mix(in oklab, var(--ink) 82%, transparent); opacity: 0; transition: opacity 0.9s 0.5s; }
+.home-credit.is-on { opacity: 1; }
+.home-credit a { padding-block: 13px; }                     /* for a finger */
+.home-credit a:hover { color: var(--ink); }
+
+/* The clock: the year and one sentence, inside the dial. --x --y --r are where the light is */
+.home-dial { position: absolute; left: 0; top: 0; width: calc(var(--r) * 1.42); translate: calc(var(--x) - 50%) calc(var(--y) - var(--r) * 0.46); text-align: center; pointer-events: none; }
+.home-year { font-size: calc(var(--r) * 0.50); line-height: 0.92; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.7s; contain: layout paint; }
+.home-year.is-on { opacity: 1; }
+.home-dial .stack { margin-top: calc(var(--r) * 0.085); }
+.home-dial .lead { color: color-mix(in oklab, var(--ink) 88%, transparent); text-wrap: balance; }
+
+/* Light: the words stand where the graph is empty */
+.home-light .stack { position: absolute; inset: 13.5vh var(--edge) auto; justify-items: start; align-items: start; pointer-events: none; }
+.home-light .lead { max-width: 35em; margin-top: 20px; text-wrap: balance; }
+.home-light .home-mid { justify-self: center; text-align: center; }
+.home-light .home-mid .lead { margin-inline: auto; max-width: 29em; }
+.home-light .row { justify-content: center; margin-top: 24px; }
+.home-light .is-on .btn { pointer-events: auto; }
+
+/* Chef-1: the words lie on the quiet dark wood, left of the pan */
+.home-order { position: absolute; left: var(--edge); top: 51%; translate: 0 -50%; width: 40vw; }
+.home-order .lead { max-width: 23em; margin-top: 22px; color: color-mix(in oklab, var(--ink) 90%, transparent); }
+.home-order .row { margin-top: 28px; }
+
+/* ---- Phones, and tablets held upright: a design of its own. Words keep clear of the bar and its shade (--clear) ---- */
+@media (max-aspect-ratio: 95/100) {
+  .home-all .huge { font-size: clamp(46px, 8.6vw, 84px); }
+  .home-all .big { font-size: clamp(34px, 6.2vw, 64px); }
+  .home-all .mid { font-size: clamp(29px, 4.6vw, 48px); }
+  .home-all .lead { font-size: clamp(16.5px, 2.5vw, 22px); }
+  .home-say, .home-recipe, .home-time, .home-light, .home-chef, .home-fast { --clear: max(102px, 13svh); }
+  #cook { --len: 5.2 !important; }
+  #recipe { --len: 6.4 !important; }
+  #time { --len: 5.6 !important; }
+  [data-page="home"] #light { --len: 5 !important; }
+  #chef { --len: 1.7 !important; }
+  #yours { --len: 1.8 !important; }
+
+  #home-name { --size: calc(var(--wide) * 0.128); }
+  .home-say br { display: block; }
+  .home-over { left: var(--left); bottom: calc(100% - var(--line) + var(--wide) * 0.232 + 0.2em); }
+  .home-under { left: var(--left); right: var(--edge); top: calc(var(--line) + 0.5em); text-align: left; text-wrap: balance; line-height: 1.04; }
+  .home-under .row { justify-content: flex-start; margin-top: 30px; }
+  #cook-title { --size: calc(var(--wide) * 0.128); }
+  #cook-title .home-under { font-size: 1.36em; top: calc(var(--line) + 0.32em); max-width: 6em; line-height: 0.98; }
+  .home-wet .home-under { top: calc(var(--line) + var(--wide) * 0.36); }
+  .home-wet .home-under::before { content: none; }
+
+  .home-veil { display: none; }
+  /* where the screen is long the words are larger and stand a little higher, so the picture over them need not be a strip */
+  .home-recipe .stack { bottom: max(26px, (100svh - 760px) * 0.32); }
+  .home-all .home-recipe .big { font-size: clamp(36px, 6.3svh, 68px); }
+  .home-all .home-recipe .huge { font-size: clamp(40px, 7vw, 64px); }
+  .home-recipe .lead { max-width: 30em; margin-top: 10px; }
+  .home-step { min-height: calc(clamp(40px, 7vw, 64px) + 10px + 4.35em * 1.04); }
+
+  .home-dial { inset: 0; width: auto; translate: 0 0; }
+  .home-year { position: absolute; left: var(--x); top: var(--y); translate: -50% -52%; font-size: calc(var(--r) * 0.62); }
+  .home-dial .stack { position: absolute; inset: calc(var(--y) + var(--r) * 1.48) var(--edge) auto; margin: 0; }
+  .home-all .home-dial .lead { max-width: 21em; font-size: clamp(20px, 5.5vw, 34px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+
+  .home-light .stack { inset-block-start: var(--clear); }
+  .home-light .lead { margin-top: 14px; }
+  .home-light .row { margin-top: 20px; }
+
+  .home-order { inset: var(--clear) var(--edge) auto; width: auto; translate: 0 0; text-align: center; }
+  .home-order .lead { margin: 16px auto 0; text-wrap: balance; }
+  .home-order .row { justify-content: center; margin-top: 22px; }
+
+  .home-fast { padding-top: var(--clear); }
+  .home-credit { right: var(--edge); bottom: 134px; text-align: left; }
+}
+@media (max-width: 380px) {
+  .home-all #top .row { gap: 10px; }
+  .home-all #top .btn > span { padding: 0 16px; }
+}
+
+/* Without WebGL: a plain dark behind the drawings, and the word in the page's own type */
+.no-globe :is(#home-name, .home-time, .home-light, .home-fast) { background: #05060a; }
+.no-globe .home-word { left: var(--left); bottom: calc(100% - var(--line)); font-size: calc(var(--wide) * 0.44); font-weight: 700; line-height: 0.76; letter-spacing: -0.045em; }
+.no-globe .is-on .home-word { opacity: 1; }

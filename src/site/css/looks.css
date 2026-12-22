@@ -1,0 +1,83 @@
+/* ---- Looks ---- */
+/* The pictures lie still behind the words, over the light, at the size the light gives them (pages/looks.js) */
+.looks-stage { position: fixed; inset: 0; height: 100vh; height: 100lvh; pointer-events: none; }
+.looks-pic { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 3.5vmin; overflow: clip; transform-origin: 0 0; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+/* the light shows a picture 3% larger than its box: so do these, to lie exactly over it */
+.looks-pic img { position: absolute; inset: -1.5464%; width: 103.0928%; height: 103.0928%; object-fit: cover; }
+.looks-graded { opacity: 0; will-change: opacity; }
+.looks-pic i { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+/* behind the bar, and behind the words */
+.looks-pic i { background: linear-gradient(180deg, rgb(4 4 6 / 0.62), transparent 15%), var(--dim); }
+#looks-sodium, #looks-emerald { --dim: linear-gradient(0deg, rgb(3 4 7 / 0.88), rgb(3 4 7 / 0.55) 26%, transparent 58%); }
+#looks-golden { --dim: linear-gradient(270deg, rgb(8 7 6 / 0.8), rgb(8 7 6 / 0.66) 30%, transparent 62%); }
+#looks-silver { --dim: linear-gradient(90deg, rgb(2 2 3 / 0.86), rgb(2 2 3 / 0.66) 30%, transparent 58%); }
+#looks-editorial { --dim: linear-gradient(0deg, rgb(5 6 7 / 0.9), rgb(5 6 7 / 0.62) 24%, transparent 54%); }
+
+.looks-one { --len: 3.7; }
+.looks-pin { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.looks-pin > div { position: absolute; }
+.looks-name { left: var(--edge); bottom: 7.5vh; }
+.looks-name .lead { max-width: 25em; margin-top: 20px; color: color-mix(in oklab, #fff 88%, transparent); }
+.looks-say .line { max-width: 17em; font-size: clamp(21px, 1.95vw, 33px); line-height: 1.2; letter-spacing: -0.028em; text-wrap: pretty; }
+.looks-say .row { margin-top: 28px; gap: 10px; }
+.looks-say { z-index: 1; }
+.looks-fig { pointer-events: none; }
+
+/* the five names under the letters, on a phone: the one whose picture is in them is lit */
+.looks-five { display: none; }
+
+/* ---- On a wide screen each look has its own place for things ---- */
+@media (aspect-ratio > 95/100) {
+  /* a wide, low drawing under everything */
+  #sodium .looks-say { left: var(--edge); top: 15vh; width: 33vw; }
+  #sodium .looks-fig { left: 0; right: 0; width: auto; bottom: 0; height: 34vh; }
+  /* on the dark half of the picture itself */
+  #golden .looks-name { left: 47vw; bottom: auto; top: 13vh; }
+  #golden .looks-fig { left: 48vw; width: 48vw; top: 10vh; height: 50vh; }
+  #golden .looks-say { left: 66vw; bottom: 7.5vh; width: 31vw; }
+  #silver .looks-name { bottom: auto; top: 50%; translate: 0 -50%; }
+  #silver .looks-fig { left: calc(var(--edge) + 2vw); width: min(38vw, 56vh); top: 10vh; height: min(38vw, 56vh); }
+  #silver .looks-say { left: var(--edge); bottom: 6vh; width: 40vw; }
+  #editorial .looks-name { left: auto; right: var(--edge); text-align: right; }
+  #editorial .looks-name .lead { margin-left: auto; }
+  #editorial .looks-fig { left: var(--edge); width: 31vw; top: 12vh; height: min(31vw, 52vh); }
+  #editorial .looks-say { left: var(--edge); bottom: 9vh; width: 29vw; }
+  #emerald .looks-name { left: 0; right: 0; text-align: center; }
+  #emerald .looks-name .ln { display: inline-block; }
+  #emerald .looks-name .ln + .ln { margin-left: 0.24em; }
+  #emerald .looks-name .lead { margin-inline: auto; }
+  #emerald .looks-fig { left: 63vw; right: 0; width: auto; top: 6vh; height: 60vh; }
+  #emerald .looks-say { left: 67vw; bottom: 9vh; width: 29vw; }
+}
+
+/* without WebGL the pictures stand on black, and the title is set in type */
+.no-globe .looks-stage { background: #050507; }
+.no-globe .looks-top .sr-only { position: absolute; inset: 24vh 0 auto; width: auto; height: auto; overflow: visible; clip-path: none; text-align: center; font-size: 27vw; line-height: 0.9; letter-spacing: -0.05em; text-transform: lowercase; }
+
+.looks-credit { position: absolute; inset: auto var(--edge) 64px; font-size: 15px; color: var(--soft); text-align: center; }
+.looks-credit a { color: var(--ink); }
+
+/* ---- Looks on a tall screen: the picture, and the name under it; then a smaller picture, its drawing and its words.
+   --looks-h is how tall the picture is; drawn back it is 30% of the screen, 80px down (pages/looks.js) ---- */
+@media (max-aspect-ratio: 95/100) {
+  .looks-one { --len: 3; }
+  .word.looks-top .stack { inset: 41.5svh var(--edge) auto; }
+  .looks-five { display: grid; position: absolute; inset: auto var(--edge) 26px; text-align: center; }
+  .looks-five a { padding: 7px 0; font-size: clamp(25px, 4.6vw, 40px); line-height: 1.28; font-weight: 500; letter-spacing: -0.04em; opacity: 0.42; transition: opacity 0.9s; }
+  .looks-five .is-shown { opacity: 1; }
+  .looks-pic { height: var(--looks-h, 125vw); border-radius: 5vw; }
+  .looks-pic i { display: none; }
+  .looks-name, .looks-fig, .looks-say { inset-inline: var(--edge); }
+  .looks-name { top: calc(var(--looks-h, 125vw) + 26px); bottom: auto; }
+  .looks-name .ln { display: inline; }
+  .looks-name .ln + .ln::before { content: ' '; }
+  .looks-name .huge { font-size: min(11.4vw, 7svh); }
+  .looks-name .lead { max-width: 32em; margin: 10px 0 0; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.42; }
+  .looks-fig { top: calc(30svh + 90px); bottom: 184px; width: auto; height: auto; }
+  #sodium .looks-fig { inset-inline: 0; }
+  .looks-say { top: auto; bottom: 26px; }
+  .looks-say .line { max-width: none; font-size: clamp(19px, 2.9vw, 25px); line-height: 1.28; }
+  .looks-say .row { margin-top: 18px; gap: 8px; flex-wrap: nowrap; }
+  .looks-say .btn > span { min-height: 46px; padding-inline: min(14px, 2.5vw); font-size: 15px; white-space: nowrap; }
+  .looks-credit { bottom: 112px; font-size: 13.5px; text-align: left; text-wrap: balance; }
+}

@@ -1,393 +1,157 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GRADEPOT — Adaptive Color for Cinema and Stills</title>
-    <meta
-      name="description"
-      content="Open .cook color programs, 4K GPU kernels, and local color models."
-    />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="image" href="/real-frames/01-0-tex.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/real-frames/02-0-tex.webp" fetchpriority="high" />
+    <title>Gradepot · Color that reads the light</title>
+    <meta name="description" content="Gradepot is a new way to grade photos and film. Its looks are .cook files, a new file for color that reads the light in every shot." />
+<!--head-->
   </head>
-  <body id="top">
-    <a class="skip-link" href="#stress-test">Skip to content</a>
-
-    <div id="site-header-mount"></div>
-
-    <main>
-      <!-- ================================================================
-           HERO — 3D CURVED SPACE VIEW + CENTERED STATEMENT
-           ================================================================ -->
-      <section class="space-hero" id="reel" aria-label="3D Cinema Space View">
-        <canvas id="space-canvas" aria-label="Interactive 3D gallery of cinema stills"></canvas>
-        <div class="hero-center-veil" aria-hidden="true"></div>
-
-        <!-- Brief intro fly-in wordmark -->
-        <div class="intro-stage" id="intro-stage" aria-hidden="true">
-          <div class="intro-lines" id="intro-lines">
-            <span class="line-lg">GRADEPOT</span>
+  <body>
+<!--bar-->
+    <main id="main" class="home-all">
+      <section class="act" id="top" style="--len: 1.9">
+        <div class="pin hero">
+          <div data-on="-1 0.42">
+            <h1 class="huge"><span class="ln">Color that</span><span class="ln">reads the light</span></h1>
+            <p class="lead rise">Gradepot is a new way to grade photos and film. Its looks study each shot and adjust to it.</p>
+            <div class="row rise late">
+              <a class="btn" href="#end"><span>Get early access</span></a>
+              <a class="btn quiet" href="/looks/"><span>See the looks</span></a>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Centered Statement -->
-        <div class="hero-centerpiece" id="hero-centerpiece">
-          <h1 class="hero-headline">Adaptive color for cinema and stills.</h1>
-          <p class="hero-sub">
-            Open .cook looks, real-time 4K GPU kernels, and local color models replacing static .cube LUTs.
+      <section class="act" id="cook" data-where=".cook" style="--len: 6.2" aria-labelledby="cook-title">
+        <div class="pin" id="home-name">
+          <p class="home-say" data-on="0.004 0.15">
+            <span class="home-over rise">Most looks today <br>are a</span> <b class="home-word">.cube</b>
+            <span class="home-under rise">a fixed table, the same for every shot</span>
           </p>
-          <div class="hero-cta-row">
-            <a class="btn-solid" href="/cook/">
-              Explore .cook <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </a>
-            <a class="btn-outline" href="/models/">
-              Models
-            </a>
-            <button
-              type="button"
-              class="index-trigger"
-              id="open-index-btn"
-              aria-expanded="false"
-              aria-controls="index-overlay"
-            >
-              <span class="plus-wrap" aria-hidden="true">
-                <svg viewBox="0 0 13 13" width="13" height="13">
-                  <line x1="6.5" y1="0" x2="6.5" y2="13" />
-                  <line x1="0" y1="6.5" x2="13" y2="6.5" />
-                </svg>
-              </span>
-              <span class="index-trigger-label">Index View</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Centered Film Hover Overlay -->
-        <div class="space-hover-overlay" id="space-hover-overlay" aria-live="polite">
-          <span class="hover-kicker" id="hover-kicker">001 · SODIUM AMBER</span>
-          <h2 class="hover-title" id="hover-title">BLADE RUNNER 2049</h2>
-          <p class="hover-desc" id="hover-desc"></p>
-          <div class="hover-meta-row">
-            <span id="hover-dp"></span>
-            <span id="hover-pipeline"></span>
-            <span class="dna-ribbon" id="hover-dna" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <!-- GSAP Staggered Trailing Cursor -->
-        <div class="trail-cursor" id="trail-cursor" aria-hidden="true"></div>
-
-        <!-- Index View Overlay with floating WebGL uWarpProgress hover shader -->
-        <div class="index-overlay" id="index-overlay" hidden>
-          <button type="button" class="back-space-btn" id="close-index-btn">
-            <i data-lucide="arrow-left" aria-hidden="true"></i>
-            <span>
-              <strong>Space View</strong>
-              <small>Back to 3D</small>
-            </span>
-          </button>
-
-          <div class="index-scroll-wrap">
-            <ul class="index-list" id="index-list" role="list"></ul>
-          </div>
-        </div>
-
-        <!-- Quiet bottom scroll cue only -->
-        <div class="hero-bottom" style="justify-content: flex-end;">
-          <div class="hero-bottom-right">
-            <a class="corner-scroll" href="#stress-test">
-              Scroll <i data-lucide="arrow-down" aria-hidden="true"></i>
-            </a>
+          <h2 class="home-say" id="cook-title" data-on="0.212 0.405">
+            <span class="home-over rise">Introducing</span> <b class="home-word">.cook</b>
+            <span class="home-under rise">a new file for color</span>
+          </h2>
+          <p class="home-say" data-on="0.445 0.575">
+            <span class="home-over rise">Read a</span> <b class="home-word">.cook</b>
+            <span class="home-under rise">like a recipe</span>
+          </p>
+          <p class="home-say home-wet" data-on="0.62 0.765">
+            <span class="home-over rise">Put a</span> <b class="home-word">.cook</b>
+            <span class="home-under rise">on any shot, and it reads the light</span>
+          </p>
+          <div class="home-say" data-on="0.81 0.985">
+            <p><span class="home-over rise">We propose</span> <b class="home-word">.cook</b></p>
+            <div class="home-under rise"><p>as a new standard</p><div class="row"><a class="btn" href="/cook/"><span>Open a .cook</span></a></div></div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           01 — LIVE STATIC .CUBE vs. ADAPTIVE .COOK STRESS TEST
-           ================================================================ -->
-      <section class="section" id="stress-test">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Static LUTs break when light shifts. .cook adapts.</h2>
-            </div>
-            <p class="section-lead">
-              Push the exposure slider or split-tone intensity below. A static .cube table hard-clips
-              highlights and pushes cyan into dark skin; an adaptive .cook graph re-anchors middle grey
-              and locks the skin corridor.
-            </p>
-          </div>
-
-          <div data-reveal>
-            <div class="stress-bar">
-              <div class="recipe-pills" id="stress-presets" role="group" aria-label="Stress presets">
-                <button type="button" class="pill-tab" data-ev="1.45" data-cyan="0.7" aria-selected="true">+1.5 EV Overexposed</button>
-                <button type="button" class="pill-tab" data-ev="-1.35" data-cyan="0.75" aria-selected="false">-1.4 EV Underexposed</button>
-                <button type="button" class="pill-tab" data-ev="0.35" data-cyan="1.0" aria-selected="false">Heavy Cyan Skin Guard</button>
-                <button type="button" class="pill-tab" data-ev="0" data-cyan="0.55" aria-selected="false">Balanced</button>
-              </div>
-
-              <div class="stress-slider-wrap">
-                <label for="stress-ev-slider">Exposure Shift</label>
-                <input type="range" id="stress-ev-slider" min="-200" max="200" value="145" />
-                <output id="stress-ev-out" for="stress-ev-slider">+1.45 EV</output>
-              </div>
-            </div>
-
-            <div class="stress-stage" id="stress-stage">
-              <canvas id="stress-cube-canvas" aria-label="Static .cube LUT output"></canvas>
-              <canvas id="stress-cook-canvas" class="stress-cook-canvas" aria-label="Adaptive .cook output"></canvas>
-              <div class="wipe-divider" aria-hidden="true">
-                <div class="wipe-handle"><i data-lucide="chevrons-left-right"></i></div>
-              </div>
-              <span class="wipe-tag left">Static .cube LUT</span>
-              <span class="wipe-tag right">Adaptive .cook</span>
-              <input
-                type="range"
-                id="stress-split-range"
-                min="0"
-                max="100"
-                value="50"
-                aria-label="Compare static .cube and adaptive .cook"
-              />
-            </div>
-
-            <div class="stress-telemetry">
-              <div class="stress-side">
-                <strong>Static .cube</strong>
-                <span id="stress-cube-stat">Clipped highlights: —</span>
-              </div>
-              <div class="stress-side">
-                <strong>Adaptive .cook</strong>
-                <span id="stress-cook-stat" style="color: var(--status-ok);">Clipped highlights: —</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="metrics-strip" style="margin-top: clamp(2.25rem, 4.5vw, 3.5rem);" data-reveal>
-            <div class="metric-cell">
-              <span class="metric-val">2.40 ms</span>
-              <span class="metric-label">4K GPU pass (416 FPS)</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-val">0.109 ΔE</span>
-              <span class="metric-label">Max CPU / WebGPU drift</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-val">98.08%</span>
-              <span class="metric-label">Guided-filter halo cut</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-val">14 / 1 / 5</span>
-              <span class="metric-label">Blind wins (.cook / .cube / tie)</span>
+      <section class="act" id="recipe" data-where="The recipe" style="--len: 7.8" aria-labelledby="recipe-title">
+        <div class="pin steps home-recipe">
+          <img class="home-still" src="/pictures/recipe-6.webp" width="2560" height="1440" loading="lazy" decoding="async" alt="" />
+          <i class="home-veil left" data-on="0.075 0.995" aria-hidden="true"></i>
+          <i class="home-veil right" data-on="0.185 0.88" aria-hidden="true"></i>
+          <canvas id="home-recipe" role="img" aria-label="A drawing for each step, most of them tied by a fine line to a place in the picture: how much of the picture is at each brightness, red, green and blue drawn apart by a film print, a curve bending before white, 24 points round the color circle, with the yellows moving toward orange and the greens toward blue-green, stronger colors getting deeper, and on the same circle the shadows pulled toward slate and the lights toward amber."></canvas>
+          <div class="stack">
+            <div data-on="0.075 0.175" data-room="first"><h2 class="big" id="recipe-title"><span class="ln">One shot,</span><span class="ln">six steps</span></h2><p class="lead rise">This is Sodium Dusk being cooked. Every step is one line in the file.</p></div>
+            <div class="home-step" data-on="0.196 0.296" data-room="step"><h3 class="huge"><span class="ln">Exposure</span></h3><p class="lead rise">A third of a stop more light, and darker darks.</p></div>
+            <div class="home-step" data-on="0.311 0.411"><h3 class="huge"><span class="ln">Film print</span></h3><p class="lead rise">Each dye holds the others back a little, so the colors stand further apart.</p></div>
+            <div class="home-step" data-on="0.426 0.526"><h3 class="huge"><span class="ln">Tone</span></h3><p class="lead rise">Shadows lift out of black, and the brightest light bends before it turns white.</p></div>
+            <div class="home-step" data-on="0.541 0.641"><h3 class="huge"><span class="ln">Hue</span></h3><p class="lead rise">Yellows lean toward sodium and greens toward pine.</p></div>
+            <div class="home-step" data-on="0.656 0.756"><h3 class="huge"><span class="ln">Density</span></h3><p class="lead rise">A third more color, and a touch deeper where it is strongest, the way dye is.</p></div>
+            <div class="home-step" data-on="0.771 0.871"><h3 class="huge"><span class="ln">Split tone</span></h3><p class="lead rise">Two colors, pulled apart: slate in the shadows, amber in the lights.</p></div>
+            <div data-on="0.892 0.995" data-room="done">
+              <h3 class="big"><span class="ln">That is</span><span class="ln">Sodium Dusk</span></h3><p class="lead rise">You can change any line of it.</p>
+              <div class="row rise late"><a class="btn" href="/cook/"><span>Read the whole file</span></a></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           02 — LIVE .COOK GRAPH + REAL-TIME BROADCAST SCOPES
-           ================================================================ -->
-      <section class="section" id="live-cook">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Inspect every stage of a .cook look live.</h2>
-            </div>
-            <p class="section-lead">
-              A .cook file is an open node graph, not a locked 33³ cube. Switch recipes, toggle stages on
-              and off, and watch the live RGB parade and OKLCH skin-corridor scope respond in real time.
-            </p>
-          </div>
-
-          <div class="two-col-spread" data-reveal>
-            <div>
-              <div class="wipe-toolbar">
-                <div class="recipe-pills" id="home-recipe-tabs" role="tablist" aria-label="Flagship .cook looks"></div>
-                <div class="plate-switcher" id="home-plate-switcher" role="group" aria-label="Cinema stills"></div>
-              </div>
-
-              <div class="node-toggle-bar" id="home-node-toggles" role="group" aria-label="Toggle live .cook stages">
-                <button type="button" class="node-toggle-btn" data-node="grade" aria-pressed="true"><i></i>Print Curve</button>
-                <button type="button" class="node-toggle-btn" data-node="contrast" aria-pressed="true"><i></i>Density Contrast</button>
-                <button type="button" class="node-toggle-btn" data-node="warmth" aria-pressed="true"><i></i>Split Balance</button>
-                <button type="button" class="node-toggle-btn" data-node="grain" aria-pressed="false"><i></i>35mm Grain</button>
-              </div>
-
-              <div class="wipe-stage" id="home-wipe-stage">
-                <img id="home-wipe-orig" src="/real-frames/10-1.webp" alt="Source cinema still" width="1920" height="1038" />
-                <canvas id="home-wipe-canvas" aria-label="Graded cinema still"></canvas>
-                <div class="wipe-divider" aria-hidden="true">
-                  <div class="wipe-handle"><i data-lucide="chevrons-left-right"></i></div>
-                </div>
-                <span class="wipe-tag left">Source</span>
-                <span class="wipe-tag right" id="home-wipe-label">Sodium Dusk 2383</span>
-                <input
-                  type="range"
-                  id="home-wipe-range"
-                  min="0"
-                  max="100"
-                  value="52"
-                  aria-label="Before and after split"
-                />
-              </div>
-
-              <!-- Real-time RGB Parade + OKLCH Vectorscope -->
-              <div class="scope-pair">
-                <div class="scope-card">
-                  <canvas id="home-waveform" width="440" height="148" aria-label="Live RGB parade waveform"></canvas>
-                </div>
-                <div class="scope-card">
-                  <canvas id="home-vectorscope" width="290" height="148" aria-label="Live OKLCH vectorscope with skin corridor"></canvas>
-                </div>
-              </div>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 1rem;">
-              <div class="code-card">
-                <div class="code-head">
-                  <span id="home-cook-filename">sodium-dusk-2383-v1.cook</span>
-                  <span>v0.1.1</span>
-                </div>
-                <pre><code id="home-cook-json"></code></pre>
-              </div>
-              <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                <button type="button" class="btn-solid" id="home-download-cook">
-                  Download .cook <i data-lucide="download" aria-hidden="true"></i>
-                </button>
-                <a class="btn-outline" href="/cook/">
-                  Full .cook spec <i data-lucide="arrow-right" aria-hidden="true"></i>
-                </a>
-                <a class="btn-ghost" href="/studio/">
-                  Open Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-                </a>
-              </div>
+      <section class="act" id="time" data-where="History" style="--len: 6.4" aria-labelledby="time-title">
+        <div class="pin home-time">
+          <h2 class="sr-only" id="time-title">Color, from 1861 to today</h2>
+          <canvas id="home-time" role="img" aria-label="A clock with a tick for every year. As the hand passes 1950 to 2024 it leaves 122 films standing on the dial, each a ray in the film's own main colors with the strongest at the tip, longer where the color is stronger."></canvas>
+          <div class="home-dial" id="home-dial">
+            <p class="home-year" id="home-year" aria-hidden="true" data-on="0.02 0.975">1861</p>
+            <div class="stack">
+              <div data-on="0.03 0.15"><p class="lead rise">In 1861 James Clerk Maxwell made color out of three lights: one red, one green, one blue.</p></div>
+              <div data-on="0.185 0.305"><p class="lead rise">In 1907 the Lumière brothers made it out of tiny grains of dyed potato starch.</p></div>
+              <div data-on="0.345 0.465"><p class="lead rise">In 1932 Technicolor laid it down as three dyes. The stronger the dye, the darker the color.</p></div>
+              <div data-on="0.50 0.625"><p class="lead rise">Each ray is a film in its own main colors, the strongest at the tip. Longer means more colorful.</p></div>
+              <div data-on="0.655 0.785"><p class="lead rise">In 2000 a whole feature was graded on a computer, and a green summer turned to dry gold.</p></div>
+              <div data-on="0.83 0.965"><p class="lead rise">Today most looks are a fixed table. It does the same thing to every shot.</p></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           03 — VISUAL CHEF-1 MODEL CRITIC ON A REAL CINEMA STILL
-           ================================================================ -->
-      <section class="section" id="visual-models">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Local models that read light, not beauty scores.</h2>
+      <section class="act" id="light" data-where="Light" style="--len: 5.6" aria-labelledby="light-title">
+        <div class="pin home-light">
+          <canvas id="home-light" role="img" aria-label="Two lines from 3 stops too dark to 3 stops too bright. The middle of the picture goes from 27% to 91% of full lightness through a fixed table, and from 57% to 78% through the .cook. Then twenty lights: 14 pictures where the .cook was preferred, 5 too close to call and 1 for the fixed table. Then twenty lines falling: the typical color error of a look worked out from one frame is 15.6, and from fifteen scenes 1.9."></canvas>
+          <div class="stack">
+            <div data-on="0.03 0.505" data-room="light">
+              <h2 class="big" id="light-title"><span class="ln">A .cook looks</span><span class="ln">at the light first</span></h2>
+              <p class="lead rise">One shot, from too dark to too bright. A fixed table passes the mistake on. On this shot, the .cook takes two thirds of it back.</p>
             </div>
-            <p class="section-lead">
-              Chef-1 (0.8B to 4B, running locally) inspects ten optical axes on the image and emits
-              targeted .cook patches. Click any pin on the still, or apply the patch live.
-            </p>
-          </div>
-
-          <div class="two-col-spread" data-reveal>
-            <div class="visual-plate-wrap">
-              <div class="visual-plate-canvas-box" id="home-audit-box">
-                <canvas id="home-audit-canvas" aria-label="Chef-1 visual audit still"></canvas>
-                <button type="button" class="audit-pin is-defect is-active" data-pin="0" style="left: 53%; top: 38%;">
-                  <span class="pin-dot"></span> Skin Corridor
-                </button>
-                <button type="button" class="audit-pin is-warn" data-pin="3" style="left: 19%; top: 34%;">
-                  <span class="pin-dot"></span> Highlight Knee
-                </button>
-                <button type="button" class="audit-pin" data-pin="4" style="left: 28%; top: 76%;">
-                  <span class="pin-dot"></span> Shadow Floor
-                </button>
-                <button type="button" class="audit-pin" data-pin="8" style="left: 69%; top: 28%;">
-                  <span class="pin-dot"></span> Edge Hygiene
-                </button>
-              </div>
-              <div class="visual-plate-toolbar">
-                <span class="rack-label" id="home-patch-status">Viewing unpatched grade</span>
-                <button type="button" class="btn-solid" id="home-apply-patch-btn" aria-pressed="false">
-                  <i data-lucide="sparkles" aria-hidden="true"></i> Apply Chef-1 Patch
-                </button>
-              </div>
+            <div class="home-mid" data-on="0.555 0.755" data-room="votes">
+              <h2 class="big"><span class="ln">Twenty hard pictures,</span><span class="ln">judged blind</span></h2>
+              <p class="lead rise">One person’s eyes, not told which was which. It is a start, and it proves nothing yet.</p>
             </div>
-
-            <div class="audit-detail">
-              <div class="audit-head-row">
-                <div>
-                  <span class="kicker" id="ha-kicker" style="margin-bottom: 0.3rem;">AXIS 01 · DEFECT</span>
-                  <h3 id="ha-name">Skin Tones</h3>
-                </div>
-                <div class="audit-sev-wrap">
-                  <div class="audit-sev-track" aria-hidden="true">
-                    <div class="audit-sev-fill" id="ha-bar" style="width: 72%"></div>
-                  </div>
-                  <span id="ha-num">0.72</span>
-                </div>
-              </div>
-
-              <dl class="audit-dl">
-                <div>
-                  <dt>Measured Reading</dt>
-                  <dd id="ha-evidence" style="color: var(--ink);"></dd>
-                </div>
-                <div>
-                  <dt>Optical Guardrail</dt>
-                  <dd id="ha-grounding"></dd>
-                </div>
-              </dl>
-
-              <div>
-                <span class="rack-label" style="display: block; margin-bottom: 0.45rem;">Emitted .cook Patch</span>
-                <pre class="audit-patch"><code id="ha-patch"></code></pre>
-              </div>
-
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.5rem;">
-                <a class="text-action" href="/models/">
-                  All 10 audit axes &amp; UniConvert <i data-lucide="arrow-right" aria-hidden="true"></i>
-                </a>
-                <a class="text-action" href="/research/">
-                  4K silicon benchmarks <i data-lucide="arrow-right" aria-hidden="true"></i>
-                </a>
-              </div>
+            <div class="home-mid" data-on="0.79 0.995" data-room="falls">
+              <h2 class="big"><span class="ln">One frame</span><span class="ln">is not enough</span></h2>
+              <p class="lead rise">We worked out 20 looks again from test pictures alone. The typical color error fell from 15.6 to 1.9.</p>
+              <div class="row rise late"><a class="btn quiet" href="/research/"><span>See the research</span></a></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           04 — MUSEUM-MATTED CINEMA STILLS
-           ================================================================ -->
-      <section class="section" id="selected-stills">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Twelve cinema color worlds.</h2>
+      <section class="act" id="chef" data-where="Chef-1" style="--len: 2" aria-labelledby="chef-title">
+        <div class="pin home-chef">
+          <img class="home-still" src="/kitchen/table.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="A kitchen table seen from above: a copper pan full of moving color, and round it seven bowls of pigment, a board of cut oranges, a knife, a strip of film and a recipe card" />
+          <div class="home-order" data-on="0.02 0.97" data-room="chef">
+            <h2 class="big" id="chef-title"><span class="ln nb">Tell Chef<i class="dash">-</i>1</span><span class="ln">how it should feel</span></h2>
+            <p class="lead rise">It will be a small model that turns your words into a recipe. It is designed, and not trained yet.</p>
+            <div class="row rise late"><a class="btn" href="/models/"><span>Meet Chef-1</span></a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="fast" data-where="Speed" style="--len: 2" aria-labelledby="fast-title">
+        <div class="pin over home-fast">
+          <canvas id="home-fast" role="img" aria-label="On one scale: a whole look on a 4K frame takes 6.7 milliseconds, one frame at 120 a second lasts 8.3, and only carrying the picture in and out of memory fourteen times takes 12.4."></canvas>
+          <div data-on="0.0 1.02" data-room="fast">
+            <h2 class="huge" id="fast-title"><span class="ln">Under seven</span><span class="ln">milliseconds</span></h2>
+            <p class="lead rise">Every step of a look runs in one pass, so it keeps up with the picture. Timed on an M1 Pro.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="yours" data-where="On your computer" style="--len: 2.2" aria-labelledby="yours-title">
+        <div class="pin inside">
+          <div data-on="-0.12 1.08">
+            <h2 class="mid" id="yours-title"><span class="ln">Your pictures stay</span><span class="ln">on your computer</span></h2>
+            <p class="lead rise">Gradepot runs on your own graphics card, so nothing has to be sent anywhere.</p>
+            <p class="lead rise late">When you are done, a look goes out to Resolve, Lightroom or any editor that reads a .cube.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="end" style="--len: 1" aria-labelledby="end-title">
+        <div class="pin hero last">
+          <div data-on="-0.55 9" data-room="end">
+            <h2 class="huge" id="end-title"><span class="ln">Come grade with us</span></h2>
+            <p class="lead rise">Gradepot is still being made. Write to us and we will send you a build when there is one to try.</p>
+            <div class="row rise late">
+              <a class="btn" href="mailto:hey@gradepot.com?subject=Gradepot%20early%20access&amp;body=Hi%20Gradepot%2C%0A%0AI%20grade%20photos%20%2F%20film%20in%3A%20"><span>hey@gradepot.com</span></a>
             </div>
-            <p class="section-lead">
-              Shown in their native theatrical aspect ratios inside darkroom matting. Open any still to
-              inspect its full three-scene set, palette DNA, and matching .cook graph.
-            </p>
           </div>
-
-          <div class="archive-grid" id="home-selected-grid"></div>
-
-          <div class="section-foot" data-reveal>
-            <span>Six selected worlds.</span>
-            <a class="btn-outline" href="/platform/">
-              Browse all twelve <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p class="home-credit" data-on="-0.55 9">Footage from <a href="https://opencontent.netflix.com/">Meridian and Nocturne</a>, Netflix Open Content, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, graded with Gradepot</p>
+<!--foot-->
         </div>
       </section>
     </main>
-
-    <div id="site-footer-mount"></div>
-
-    <script type="module" src="/src/pages/home.js"></script>
+    <script type="module" src="/src/site/site.js"></script>
   </body>
 </html>

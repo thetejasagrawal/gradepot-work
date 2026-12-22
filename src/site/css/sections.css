@@ -1,0 +1,69 @@
+/* ---- Sections: each holds the screen while the globe does one thing ---- */
+main { position: relative; outline: none; }
+.act { height: calc(var(--len) * 100vh); height: calc(var(--len) * 100svh); }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+
+.hero { display: grid; justify-items: center; text-align: center; padding: 14.5vh var(--edge) 0; align-content: start; }
+.hero .lead { max-width: 30em; margin: 26px auto 0; }
+.hero .row { justify-content: center; margin-top: 28px; }
+
+.over { text-align: center; padding: 13.5vh var(--edge) 0; }
+.stack { display: grid; justify-items: center; }
+.stack > * { grid-area: 1 / 1; }
+.hero .lead, .over .lead, .inside .lead { text-wrap: balance; }
+.over .lead { max-width: 31em; margin: 24px auto 0; color: color-mix(in oklab, var(--ink) 84%, transparent); }
+
+/* the giant word: one line under it. The recipe: large steps over the picture, low on the left */
+.word .stack { position: absolute; inset: auto var(--edge) 11vh; text-align: center; }
+.line { font-size: clamp(25px, 2.7vw, 46px); line-height: 1.12; letter-spacing: -0.034em; text-wrap: balance; }
+.word .lead { max-width: 37em; margin: 14px auto 0; }
+.steps .stack { position: absolute; inset: auto var(--edge) 9vh; justify-items: start; align-items: end; }
+.steps h3 { font-weight: 400; }
+.steps .lead { max-width: 24em; margin-top: 18px; color: color-mix(in oklab, var(--ink) 90%, transparent); }
+.steps .row { margin-top: 26px; }
+
+.side { position: absolute; left: var(--edge); top: 50%; translate: 0 -50%; width: min(43vw, 720px); }
+.side .lead { max-width: 25em; margin-top: 26px; }
+.side.right { left: auto; right: var(--edge); width: min(45vw, 760px); }
+
+.inside { display: grid; place-items: center; text-align: center; }
+.inside > div { width: min(54vh, 32vw); }
+.inside .lead { margin-top: 20px; }
+.inside .lead + .lead { margin-top: 12px; }
+
+.flow { position: relative; padding: 24vh var(--edge); }
+.flow .big { margin-bottom: 0; }
+
+.last { padding-top: 13vh; }
+/* the light falls away under the footer, so its words can be read over any color */
+.last::before { content: ''; position: absolute; inset: auto 0 0; height: 30vh; pointer-events: none; background: linear-gradient(0deg, rgb(5 3 9 / 0.82), rgb(5 3 9 / 0.6) 32%, rgb(5 3 9 / 0.2) 70%, transparent); }
+footer { position: absolute; inset: auto var(--edge) 26px; display: flex; justify-content: space-between; gap: 24px; font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+footer a { color: inherit; display: inline-block; padding: 11px 0; margin: -11px 0; }
+/* the one pointed at comes forward, the rest step back */
+footer a span { opacity: 0.74; will-change: opacity; transition: opacity 0.4s; }
+footer nav:hover a:not(:hover) span { opacity: 0.56; }
+footer a:hover span, footer a:focus-visible span { opacity: 1; transition-duration: 0.08s; }
+
+@media (max-aspect-ratio: 95/100) {
+  .hero { padding-top: 15vh; }
+  .over { padding-top: 13vh; }
+  .over .lead { margin-top: 18px; }
+  .word .stack { inset: 64.5vh var(--edge) auto; }
+  .side, .side.right { left: var(--edge); right: var(--edge); width: auto; top: 13vh; translate: 0 0; }
+  .side .lead { margin-top: 16px; }
+  .side.right { top: auto; bottom: 4vh; }
+  .inside > div { width: 68vw; }
+  .inside .lead { font-size: 16px; margin-top: 14px; }
+  .flow { padding-block: 18vh; }
+  footer { flex-direction: column; gap: 14px; text-align: left; }
+  footer nav { gap: 21px 26px; }
+}
+@media (max-aspect-ratio: 95/100) and (max-height: 720px) { .side .lead { font-size: 16px; } }
+@media (max-height: 760px) and (min-aspect-ratio: 95/100) {
+  .hero { padding-top: 13vh; }
+  .huge { font-size: clamp(44px, 13vh, 100px); }
+  .hero .lead { margin-top: 16px; }
+  .hero .row { margin-top: 18px; }
+  .side .lead { margin-top: 16px; }
+}

@@ -1,210 +1,190 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Research — GRADEPOT</title>
-    <meta
-      name="description"
-      content="4K WebGPU kernel benchmarks on Apple Silicon, multi-scene identifiability, guided-filter edge matting, and blind A/B evaluations."
-    />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Research · Gradepot</title>
+    <meta name="description" content="What we have measured so far, and what we have not." />
+<!--head-->
   </head>
-  <body id="top">
-    <a class="skip-link" href="#kernels">Skip to benchmarks</a>
+  <body>
+<!--bar-->
+    <main id="main">
+      <div class="research-desk">
+      <div class="research-hold" aria-hidden="true">
+        <div>
+          <canvas id="films-points"></canvas>
+          <div id="hair-layers"></div>
+          <canvas id="board"></canvas>
+        </div>
+      </div>
 
-    <div id="site-header-mount"></div>
-
-    <main>
-      <section class="page-hero" id="research-top">
-        <div class="container">
-          <div class="page-hero-grid">
-            <div>
-              <h1>Benchmarks and proofs.</h1>
-            </div>
-            <p class="page-hero-lead">
-              Live Apple M1 Pro 4K WebGPU kernel timings, VRAM bandwidth collapse, multi-scene look
-              identifiability, and blind A/B grading evaluations.
-            </p>
+      <section class="act" id="top" style="--len: 2.7">
+        <div class="pin hero">
+          <div data-on="-1 0.22">
+            <h1 class="huge"><span class="ln">What we have</span><span class="ln">measured</span></h1>
+            <p class="lead rise">Gradepot is young. These are the tests we have run, what they showed, and where they stop.</p>
           </div>
+          <div class="side research-left" data-on="0.42 1.06" data-head="top">
+            <h2 class="big"><span class="ln">Every color a screen can show</span><span class="ln">fits inside one globe</span></h2>
+            <p class="lead rise">Black at the foot, white at the top, and the hues in a ring round the middle. The shape inside is the real one. It bulges where a screen is strongest.</p>
+          </div>
+          <div class="sr-only" role="img" aria-label="A globe drawn as a construction: twelve circles, one for each hue, rings of equal lightness, and an axis from black to white. Inside it stands the solid of every color a screen can show."></div>
         </div>
       </section>
 
-      <!-- ================================================================
-           VISUAL 4K GPU ROOFLINE + 14x VRAM COLLAPSE
-           ================================================================ -->
-      <section class="section" id="kernels">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>4K GPU roofline on Apple M1 Pro.</h2>
-            </div>
-            <p class="section-lead">
-              Fusing active .cook nodes into one register-resident shader cuts 4K VRAM traffic from
-              1,858 MB down to 132.7 MB — clearing the 120 Hz budget with room to spare.
-            </p>
+      <section class="act" id="films" data-where="Films" style="--len: 4.4" aria-labelledby="films-title">
+        <div class="pin">
+          <div class="research-field" id="strands"></div>
+          <div class="sr-only" role="img" aria-label="122 films from 1950 to 2024, each a strand of its own colors. Films of one year stand side by side; the higher a strand, the more of its color is warm. They are spread all the way from cool to warm in every decade."></div>
+          <div class="research-top" data-on="0.02 0.40" data-head="films">
+            <h2 class="big" id="films-title"><span class="ln">122 films, each in</span><span class="ln">its own colors</span></h2>
+            <p class="lead rise">We measured 7,540 stills. Every strand is one film, from its darkest color up to its lightest, shown one stop brighter than it is. We chose these films ourselves, so this is not all of cinema.</p>
           </div>
-
-          <div class="metrics-strip" data-reveal>
-            <div class="metric-cell">
-              <span class="metric-val">14.0×</span>
-              <span class="metric-label">4K VRAM reduction</span>
+          <div class="side research-plan" data-on="0.45 1.04">
+            <div data-head="plan">
+            <h2 class="big"><span class="ln">One film, from above</span><span class="ln">and from the side</span></h2>
+            <p class="lead rise">The circle says which way its colors lean, and how far. Under it are the same colors from dark to light. The bigger the dot, the more of the film it fills.</p>
             </div>
-            <div class="metric-cell">
-              <span class="metric-val">4.73×</span>
-              <span class="metric-label">Fusion speedup</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-val">2.40 ms</span>
-              <span class="metric-label">4K editorial pass (416 FPS)</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-val">0.109 ΔE</span>
-              <span class="metric-label">Max CPU / WebGPU drift</span>
-            </div>
-          </div>
-
-          <!-- Benchmark bars with real 120 Hz (8.33ms) and 60 Hz (16.67ms) deadline lines -->
-          <div class="roofline-wrap" style="margin-top: 2.25rem;" data-reveal>
-            <div class="roofline-deadline" style="left: 26.5%;">
-              <span>120 Hz · 8.33 ms</span>
-            </div>
-            <div class="roofline-deadline" style="left: 53%;">
-              <span>60 Hz · 16.67 ms</span>
-            </div>
-            <div class="bench-bars" id="gpu-bench-bars" style="border-top: 0; padding-top: 0;"></div>
-          </div>
-
-          <!-- Visual 14.0x VRAM Traffic Collapse -->
-          <div class="vram-collapse" data-reveal>
-            <div>
-              <span class="rack-label">Unfused 14-Pass Pipeline · 1,858 MB / 4K frame</span>
-              <div class="vram-blocks" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <div data-foot="plan">
+              <div class="pick rise late" id="picks">
+                <button type="button" aria-pressed="true">Most colorful</button>
+                <button type="button" aria-pressed="false">Warmest</button>
+                <button type="button" aria-pressed="false">Coolest</button>
               </div>
-            </div>
-            <span style="font-size: 1.4rem; color: var(--ink); font-weight: 300;">14.0× →</span>
-            <div>
-              <span class="rack-label" style="color: var(--ink);">cook_mega_fused · 132.7 MB / 4K frame</span>
-              <div class="vram-blocks is-fused" aria-hidden="true">
-                <span></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="secondary-kernels" data-reveal>
-            <article class="kernel-mini">
-              <span class="km-time">37 µs</span>
-              <span class="km-name">sight_reduce.wgsl</span>
-              <p>Single-pass log2 luminance, OKLCH vectorscope, and MST skin telemetry.</p>
-            </article>
-            <article class="kernel-mini">
-              <span class="km-time">0.388 ms</span>
-              <span class="km-name">atlas_64.wgsl</span>
-              <p>64 simultaneous live look variants rendered into one 2048×2048 GPU sheet.</p>
-            </article>
-            <article class="kernel-mini">
-              <span class="km-time">1.467 ms</span>
-              <span class="km-name">guided_filter.wgsl</span>
-              <p>Fast guided edge matting × OKLab gate removing 98.08% of hair halos.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           BLIND A/B EYE-TEST & IDENTIFIABILITY
-           ================================================================ -->
-      <section class="section" id="blind">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>14 wins, 5 ties, 1 loss against static LUTs.</h2>
-            </div>
-            <p class="section-lead">
-              Blind A/B evaluation across 20 torture plates — ARRI LogC3, Apple Log, 32-bit EXR, deep
-              skin shadows, bimodal sunsets, and 60fps pans.
-            </p>
-          </div>
-
-          <div class="blind-panel" data-reveal>
-            <div class="blind-bar" role="img" aria-label="14 wins for .cook, 5 ties, 1 for .cube">
-              <div class="blind-seg is-cook" style="width: 70%;">.cook · 14 (70%)</div>
-              <div class="blind-seg is-tie" style="width: 25%;">Tie · 5 (25%)</div>
-              <div class="blind-seg is-cube" style="width: 5%;">1</div>
-            </div>
-
-            <div class="tier-visual-grid">
-              <div class="tier-card" style="background: var(--pure-black);">
-                <div class="tier-top">
-                  <h3>Multi-Scene Extraction</h3>
-                  <span style="font-size: 11px; color: var(--status-ok);">8.42× cleaner</span>
-                </div>
-                <span class="tier-size">15.58 → 1.85 ΔE</span>
-                <div class="tier-bar-track"><div class="tier-bar-fill" style="width: 12%; background: var(--status-ok);"></div></div>
-                <p style="font-size: 12px; color: var(--ink-muted);">Fitting across K=15 scenes cuts wall-color leakage from 27.6% down to 0.70%.</p>
-              </div>
-
-              <div class="tier-card" style="background: var(--pure-black);">
-                <div class="tier-top">
-                  <h3>Edge Matting &amp; 60fps</h3>
-                  <span style="font-size: 11px; color: var(--status-ok);">0.0035 ΔE flicker</span>
-                </div>
-                <span class="tier-size">98.08%</span>
-                <div class="tier-bar-track"><div class="tier-bar-fill" style="width: 98%; background: var(--status-ok);"></div></div>
-                <p style="font-size: 12px; color: var(--ink-muted);">Fast guided filter removes curly-hair halos with exact 1-frame cut snap.</p>
-              </div>
-
-              <div class="tier-card" style="background: var(--pure-black);">
-                <div class="tier-top">
-                  <h3>Host Exports</h3>
-                  <span style="font-size: 11px; color: var(--status-ok);">20 / 20 PASS</span>
-                </div>
-                <span class="tier-size">4 Hosts</span>
-                <div class="tier-bar-track"><div class="tier-bar-fill" style="width: 100%; background: var(--status-ok);"></div></div>
-                <p style="font-size: 12px; color: var(--ink-muted);">Every flagship .cook exports cleanly to .dctl, .xmp, .clf, and .cube.</p>
-              </div>
+              <p class="lead rise late" id="film-says" aria-live="polite"></p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           VERIFICATION GATES G0.1 - G0.6
-           ================================================================ -->
-      <section class="section" id="gates">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Six verification gates.</h2>
-            </div>
-            <p class="section-lead">
-              Every engineering milestone measured end-to-end before launch.
-            </p>
+      <section class="act" id="apart" data-where="A look, taken apart" style="--len: 9" aria-labelledby="apart-title">
+        <div class="pin">
+          <div class="sr-only" role="img" aria-label="Eleven charts of color hanging on one axis: as shot, then after each of the ten steps of Sodium Dusk. The gap before each chart is how far its step moved the colors, in Delta E 2000."></div>
+          <div class="research-top" data-on="-0.02 0.115" data-head="apart">
+            <h2 class="big" id="apart-title"><span class="ln">Sodium Dusk,</span><span class="ln">taken apart</span></h2>
+            <p class="lead rise">A look is ten steps in a row. We ran one chart of colors through our engine and stopped after each. The gaps are to scale: the wider the gap, the further that step moves the colors, in <span class="nb">Delta E 2000.</span></p>
           </div>
-
-          <div class="gate-list" id="phase0-gate-list" data-reveal></div>
-
-          <div class="section-foot" data-reveal>
-            <span>Next: live look contact sheets and the 12-world cinema archive.</span>
-            <a class="btn-outline" href="/platform/">
-              Browse archive <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </a>
+          <div class="stack research-steps" data-head="step">
+              <div data-on="0.1300 0.1985"><h3 class="big"><span class="ln">Exposure</span></h3><p class="lead rise">A third of a stop brighter and a little cooler, with more contrast round the middle.</p><p class="lead rise late">It moves the chart by <span data-move="0">0.0</span>.</p></div>
+              <div data-on="0.1990 0.2675"><h3 class="big"><span class="ln">Halation</span></h3><p class="lead rise">A red glow round anything brighter than white, the way light bounces off the back of film. Only the brightest patches feel it.</p><p class="lead rise late">It moves the chart by <span data-move="1">0.0</span>.</p></div>
+              <div data-on="0.2680 0.3365"><h3 class="big"><span class="ln">Film print</span></h3><p class="lead rise">The contrast of a print, and dyes that hold each other back.</p><p class="lead rise late">It moves the chart by <span data-move="2">0.0</span>.</p></div>
+              <div data-on="0.3370 0.4055"><h3 class="big"><span class="ln">Tone curve</span></h3><p class="lead rise">The darkest and the brightest parts are eased in, so neither ends in a hard edge.</p><p class="lead rise late">It moves the chart by <span data-move="3">0.0</span>.</p></div>
+              <div data-on="0.4060 0.4745"><h3 class="big"><span class="ln">Hue</span></h3><p class="lead rise">Greens lean to pine, blues to slate, yellows to street light. Grays stay where they are.</p><p class="lead rise late">It moves the chart by <span data-move="4">0.0</span>.</p></div>
+              <div data-on="0.4750 0.5435"><h3 class="big"><span class="ln">Density</span></h3><p class="lead rise">Color gets richer by getting heavier, not brighter.</p><p class="lead rise late">It moves the chart by <span data-move="5">0.0</span>.</p></div>
+              <div data-on="0.5440 0.6125"><h3 class="big"><span class="ln">Split tone</span></h3><p class="lead rise">Shadows go to slate and highlights to amber.</p><p class="lead rise late">It moves the chart by <span data-move="6">0.0</span>.</p></div>
+              <div data-on="0.6130 0.6815"><h3 class="big"><span class="ln">Skin</span></h3><p class="lead rise">Skin tones and nothing else: a little lighter, with a fifth less color.</p><p class="lead rise late">It moves the chart by <span data-move="7">0.0</span>.</p></div>
+              <div data-on="0.6820 0.7505"><h3 class="big"><span class="ln">Background</span></h3><p class="lead rise">Everything that is not skin: a little darker and a little cooler.</p><p class="lead rise late">It moves the chart by <span data-move="8">0.0</span>.</p></div>
+              <div data-on="0.7510 0.8195"><h3 class="big"><span class="ln">Grain</span></h3><p class="lead rise">Strongest in the middle tones, finer in the dark and in the light.</p><p class="lead rise late">It moves the chart by <span data-move="9">0.0</span>.</p></div>
+          </div>
+          <div class="research-top" data-on="0.865 1.04" data-head="apart">
+            <h2 class="big"><span class="ln">Six of the ten</span><span class="ln">fold into one</span></h2>
+            <p class="lead rise">Six steps look at one color at a time, so they become a single table. Halation, skin, background and grain have to see the whole picture, and stay outside it.</p>
           </div>
         </div>
       </section>
+
+      <section class="act" id="scenes" data-where="Learning a look" style="--len: 3" aria-labelledby="scenes-title">
+        <div class="pin">
+          <div class="sr-only" role="img" aria-label="Twenty rays round a center, one for each look. After one frame their ends stand 15.6 away from it, with 15 scenes 1.9, and with 35 scenes 1.6. Those are the middle values, in Delta E 2000."></div>
+          <div class="side research-left" data-on="-0.12 1.04" data-head="scenes">
+            <h2 class="big" id="scenes-title"><span class="ln">One frame cannot</span><span class="ln">teach you a look</span></h2>
+            <p class="lead rise">We made 20 looks and worked them out again from pictures. From one frame, 28% of the color of the walls leaked into the look. From 15 different scenes, less than 1% did.</p>
+            <p class="lead rise late">The look is in the middle. Each ray is one of the 20, as long as its colors were off, in <span class="nb">Delta E 2000.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="speed" data-where="Speed" style="--len: 2.4" aria-labelledby="speed-title">
+        <div class="pin">
+          <div class="sr-only" role="img" aria-label="Four times drawn to scale against one frame, which lasts 8.3 milliseconds at 120 a second. Carrying a 4K picture in and out fourteen times takes 12.4 and runs past it. A full film look in one pass takes 6.7, Silver Noir 2.5 and Editorial Clean 2.4."></div>
+          <div class="research-top" data-on="-0.12 1.04" data-head="speed">
+            <h2 class="big" id="speed-title"><span class="ln">Done before the</span><span class="ln">next frame is due</span></h2>
+            <p class="lead rise">Drawn to scale, and slowed down 300 times. Every bar is time on the graphics chip of one Apple M1 Pro.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="light" data-where="Bringing the light back" style="--len: 4.8" aria-labelledby="light-title">
+        <div class="pin">
+          <div class="side research-light" data-on="-0.12 1.04">
+            <h2 class="big" id="light-title" data-head="light"><span class="ln">Fix the mistake,</span><span class="ln">keep the sunset</span></h2>
+            <div data-foot="light">
+            <ol class="names in-row rise" id="cases">
+              <li><button type="button"><b>A sunset, left alone</b><i>Sunset</i><span>Low sun and blue shade, 205 mireds apart, the unit camera filters are marked in. It saw two lights and moved the color by nothing.</span></button></li>
+              <li><button type="button"><b>A wrong white balance, put right</b><i>Warm cast</i><span>One even cast over the whole picture, 66 mireds too warm. It moved it by 59, and 6 were left.</span></button></li>
+              <li><button type="button"><b>A dark night, kept dark</b><i>Night</i><span>Most of it sits 1.9 stops under middle gray, on purpose. It moved by less than a hundredth of a stop.</span></button></li>
+              <li><button type="button"><b>A shot too dark, brought up</b><i>Too dark</i><span>Camera footage 2.35 stops under. It came up by 1.9, to within a tenth of a stop of where it should be.</span></button></li>
+            </ol>
+            <p class="lead rise late">These four are test pictures we drew. Real photographs passed the same checks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="skin" data-where="Skin" style="--len: 2.3" aria-labelledby="skin-title">
+        <div class="pin">
+          <div class="sr-only" role="img" aria-label="Ten plumb lines, one for each skin tone from the lightest to the darkest, swung by as many degrees as Sodium Dusk turned its hue: 7.5, 7.3, 0.9, 3.2, 2.3, 6.5, 6.6, 1.7, 4.2 and 7.4. The first two and the last two went towards yellow, the others towards red. Our limit is 8."></div>
+          <div class="research-top" data-on="-0.12 1.04" data-head="skin">
+            <h2 class="big" id="skin-title"><span class="ln">Skin should still</span><span class="ln">look like skin</span></h2>
+            <p class="lead rise">Ten skin tones, the Monk scale, put through Sodium Dusk. Each line swings as far as the look turned its hue, left to red and right to yellow. We allow 8 degrees, and the most any of them turned was 7.5. We tested flat colors, not faces.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="hair" data-where="Hair" style="--len: 2.8" aria-labelledby="hair-title">
+        <div class="pin">
+          <div class="sr-only" role="img" aria-label="Curly hair against an evening sky, cut through at its edge, and above it the brightness of the sky along the cut. With a rough mask it stands up in a step beside the hair. With a mask that follows the hair it lies flat."></div>
+          <div class="side research-left" data-on="-0.12 1.04" data-head="hair">
+            <h2 class="big" id="hair-title"><span class="ln">No halo</span><span class="ln">round the hair</span></h2>
+            <p class="lead rise">Darken a sky and a rough mask leaves a pale edge round the head. A mask that follows every curl took away 98% of it. The hair here is a drawing. The brightness beside it is what we measured, on a test shape.</p>
+            <div class="pick rise late" id="masks">
+              <button type="button" aria-pressed="true">Rough mask</button>
+              <button type="button" aria-pressed="false">Follows the hair</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="blind" data-where="By eye" style="--len: 3" aria-labelledby="blind-title">
+        <div class="pin">
+          <div class="sr-only" role="img" aria-label="By eye: 14 for the .cook, 5 too close to call, 1 for the .cube. By our own measure: 15 for the .cook, 3 ties, 2 for the .cube, where we had asked for 17."></div>
+          <div class="research-top" data-head="blind">
+            <h2 class="big" id="blind-title" data-on="-0.12 1.04"><span class="ln">Twenty hard pictures,</span><span class="ln">side by side</span></h2>
+            <div class="stack">
+              <div data-on="-0.12 0.47"><p class="lead rise">One of us compared a .cook with the same look baked into a .cube, without being told which was which. Deep shade, sunsets, neon, raw camera files. That is one person’s eyes. It proves nothing yet.</p></div>
+              <div data-on="0.50 1.04"><p class="lead rise">Then we let our own measure judge the same twenty. The .cook won 15. We had asked it for 17, so it missed the target we set ourselves.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="not" data-where="Not done yet" style="--len: 1.7" aria-labelledby="not-title">
+        <div class="pin">
+          <div class="research-not" data-on="-0.2 1.04" data-foot="not">
+            <h2 class="big" id="not-title"><span class="ln">What we have</span><span class="ln">not done</span></h2>
+            <ul class="rise">
+              <li><span class="nb">Chef-1</span> is not trained, so nothing here was judged by it.</li>
+              <li>Speed has been timed on one computer.</li>
+              <li>Exports match our own renderer by the numbers. We still have to check them by eye inside Resolve and Lightroom.</li>
+              <li>Nobody outside the team has taken the side-by-side test.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="end" style="--len: 1" aria-labelledby="end-title">
+        <div class="pin hero last">
+          <div data-on="-0.55 9">
+            <h2 class="huge" id="end-title"><span class="ln">Help us test it</span></h2>
+            <p class="lead rise">If you grade for a living, we would like your eyes on this.</p>
+            <div class="row rise late">
+              <a class="btn" href="mailto:hey@gradepot.com?subject=Testing%20Gradepot"><span>hey@gradepot.com</span></a>
+            </div>
+          </div>
+<!--foot-->
+        </div>
+      </section>
+      </div>
     </main>
-
-    <div id="site-footer-mount"></div>
-
-    <script type="module" src="/src/pages/research.js"></script>
+    <script type="module" src="/src/site/site.js"></script>
   </body>
 </html>

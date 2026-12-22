@@ -1,0 +1,16 @@
+/* The styles of every page: what they share first, then one file for each */
+@import './css/base.css';
+@import './css/sections.css';
+@import './css/buttons.css';
+@import './css/controls.css';
+@import './css/arrive.css';
+@import './css/bar.css';
+@import './css/figures.css';
+@import './css/home.css';
+@import './css/looks.css';
+@import './css/paint.css';
+@import './css/cook.css';
+@import './css/models.css';
+@import './css/science.css';
+@import './css/research.css';
+@import './css/about.css';

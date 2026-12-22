@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>How color works · Gradepot</title>
+    <meta name="description" content="Light, magenta, memory, and why a grade has to look at the picture first." />
+<!--head-->
+  </head>
+  <body>
+<!--bar-->
+    <main id="main">
+      <div class="science-sky">
+        <div class="science-hold"><canvas id="prism" aria-hidden="true"></canvas></div>
+        <section class="act" id="top" style="--len: 1.7">
+          <div class="pin hero">
+            <div data-on="-1 0.45">
+              <h1 class="huge"><span class="ln">How color works</span></h1>
+              <p class="lead rise">You need a light, something for it to land on, and somebody looking. Color happens somewhere between the three.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="act science-dark" id="white" data-where="Light" style="--len: 5.4" aria-labelledby="white-title">
+          <div class="pin over">
+            <div class="stack">
+              <div class="science-aside" data-on="-0.1 0.17">
+                <h2 class="big" id="white-title"><span class="ln">Lay every color</span><span class="ln">on top of the others</span><span class="ln">and you get white</span></h2>
+              </div>
+              <div class="science-bend" data-on="0.36 0.70" data-head="glass">
+                <h2 class="big"><span class="ln">Glass bends each color</span><span class="ln">by its own amount</span></h2>
+                <p class="lead rise">So the white comes apart. Isaac Newton did this with a prism in a dark room, and wrote it down in a letter published in 1672. <span class="by-point">Move across the screen</span><span class="by-touch">Slide a finger across</span> to turn the glass.</p>
+              </div>
+              <div class="science-bend" data-on="0.76 1.05" data-head="glass">
+                <h2 class="big"><span class="ln">Put them back</span><span class="ln">and it is white again</span></h2>
+                <p class="lead rise">Newton did that too. Behind the prism he held a lens and a sheet of paper. Where all the colors met on the paper, there was white.</p>
+              </div>
+            </div>
+            <p class="tag science-red" id="red" hidden></p>
+            <p class="tag science-violet" id="violet" hidden></p>
+            <div class="sr"><label>Turn the prism <input type="range" id="turn" min="0" max="1" step="0.01" value="0.4" /></label></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="act science-dark" id="eye" data-where="The eye" style="--len: 5" aria-labelledby="eye-title">
+        <div class="pin">
+          <div class="fig science-eye"><canvas id="cones" role="img" aria-label="Three glowing curves, one for each kind of cone in the eye, over the rainbow from violet to red. The rainbow then bends round into a horseshoe that holds every color, closed by a straight edge of magenta."></canvas></div>
+          <div class="stack science-words">
+            <div data-on="-0.12 0.42" data-head="cones">
+              <h2 class="big" id="eye-title"><span class="ln">Your eye asks</span><span class="ln">three questions</span></h2>
+              <p class="lead rise">It has three kinds of cone, and each one answers with a single number: how much. Everything you call a color is worked out from those three.</p>
+            </div>
+            <div data-on="0.52 1.04" data-head="map">
+              <h2 class="big"><span class="ln">One color is not</span><span class="ln">in the rainbow</span></h2>
+              <p class="lead rise">Bend the rainbow round and its two ends do not meet. The straight edge that joins them is magenta. No single wavelength looks like it. You see it when red and blue arrive together with very little green.</p>
+            </div>
+          </div>
+          <p class="sr-only" id="eye-says" aria-live="off"></p>
+        </div>
+      </section>
+
+      <div class="science-sky">
+        <div class="science-hold"><canvas id="solid" role="img" aria-label="Thousands of points of color. First a disc of HSL color, whose surface rises and falls because equal numbers do not look equally light. Then Oklab, which is almost flat. Then every color a screen can show, as a slowly turning solid."></canvas></div>
+        <section class="act science-dark" id="ruler" data-where="Measuring it" style="--len: 3.6" aria-labelledby="ruler-title">
+          <div class="pin">
+            <div class="stack science-words low" data-foot="disc">
+              <div data-on="-0.12 0.44">
+                <h2 class="big" id="ruler-title"><span class="ln">Equal numbers</span><span class="ln">do not look equal</span></h2>
+                <p class="lead rise">This is HSL, the numbers in most color pickers. Every color round its edge says it is 50% light. Here each one stands as high as it really looks: yellow at 97, blue at 32.</p>
+              </div>
+              <div data-on="0.56 1.02">
+                <h2 class="big"><span class="ln">Now they do,</span><span class="ln">or very nearly</span></h2>
+                <p class="lead rise">This is Oklab, which Björn Ottosson published in 2020 to sit closer to what people see. The same ruler, and the whole edge stays between 68 and 72. Gradepot shifts hues here, so changing a color does not change its light.</p>
+              </div>
+            </div>
+            <p class="tag science-peak" id="peak0" aria-hidden="true"></p>
+            <p class="tag science-peak" id="peak1" aria-hidden="true"></p>
+          </div>
+        </section>
+
+        <section class="act science-dark" id="every" data-where="Every color" style="--len: 3.4" aria-labelledby="every-title">
+          <div class="pin">
+            <div class="science-every" data-on="-0.1 1.04" data-foot="solid">
+              <h2 class="big" id="every-title"><span class="ln">Every color</span><span class="ln">a screen can show</span></h2>
+              <p class="lead rise">All 16.7 million of them make this shape, light at the top and dark at the bottom. Here are 17,161. Choose a look to see where it moves every one.</p>
+              <div class="pick rise" id="looks">
+                <button type="button" aria-pressed="true" data-look="-1">Untouched</button>
+                <button type="button" aria-pressed="false" data-look="0">Sodium Dusk</button>
+                <button type="button" aria-pressed="false" data-look="1">Golden Daylight</button>
+                <button type="button" aria-pressed="false" data-look="2">Silver Noir</button>
+                <button type="button" aria-pressed="false" data-look="3">Editorial Clean</button>
+                <button type="button" aria-pressed="false" data-look="4">Neon Emerald</button>
+              </div>
+              <p class="lead rise" id="kept" aria-live="polite">All of the color, just as it is.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="act science-dark" id="memory" data-where="Memory" style="--len: 2.4" aria-labelledby="memory-title">
+        <div class="pin">
+          <div class="side science-memory" data-on="-0.12 1.04">
+            <div data-head="memory">
+            <h2 class="big" id="memory-title" data-head="trying"><span class="ln">You remember</span><span class="ln">colors wrong</span></h2>
+            <div class="science-study">
+              <p class="lead rise">In a study from 1960, 50 people were asked for the colors of ten familiar things. For all ten, the color they remembered was different from the real one.</p>
+              <p class="lead rise">So a picture can be measured, correct, and still look wrong to you.</p>
+            </div>
+            </div>
+            <div class="science-try rise late" id="try" data-foot="memory trying">
+              <p class="lead" id="try-says" aria-live="polite">See how well you do.</p>
+              <div class="slides" id="try-slides" hidden>
+                <label class="slide">Which color <input type="range" id="try-hue" min="-60" max="60" step="0.5" value="0" /></label>
+                <label class="slide">How strong <input type="range" id="try-chroma" min="0.4" max="1.6" step="0.01" value="1" /></label>
+              </div>
+              <button type="button" class="btn" id="try-go"><span>Show me a color</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="act science-dark" id="reads" data-where="Reading a picture" style="--len: 5" aria-labelledby="reads-title">
+        <div class="pin">
+          <div class="fig"><canvas id="pixels" aria-hidden="true"></canvas><img class="science-shot" id="shot" src="/pictures/recipe-0.webp" width="2560" height="1440" alt="A detective at his desk, lit by a warm desk lamp and by daylight through blinds." decoding="async" loading="lazy" /><canvas id="scope" role="img" aria-label="Every pixel of the picture as a point of light: first under its own column, as high as it is bright, then on a wheel of colors."></canvas></div>
+          <div class="side right" data-on="-0.06 1.04" data-foot="reads">
+            <h2 class="big" id="reads-title"><span class="ln">So Gradepot</span><span class="ln">looks before it acts</span></h2>
+            <ol class="names in-row rise" id="read-list">
+              <li><button type="button"><b>How bright it is</b><i>Brightness</i><span>It finds the middle of the picture, and brings a dark or bright shot toward it before the look begins. <strong id="told0"></strong></span></button></li>
+              <li><button type="button"><b>What color the light is</b><i>Light</i><span>A lamp is orange and shade is blue. It measures the light so the look starts from the same place. <strong id="told1"></strong></span></button></li>
+              <li><button type="button"><b>What was meant</b><i>Intent</i><span>A sunset should be orange. When it finds two kinds of light in one picture, it leaves more of them alone. <strong id="told2"></strong></span></button></li>
+              <li><button type="button"><b>Where the skin is</b><i>Skin</i><span>Ten skin tones, from the lightest to the darkest, sit inside one slice of the wheel. Skin gets a mask of its own, so it can be graded apart from the room.</span></button></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="end" style="--len: 1" aria-labelledby="end-title">
+        <div class="pin hero last">
+          <div data-on="-0.55 9">
+            <h2 class="huge" id="end-title"><span class="ln">Now write it down</span></h2>
+            <p class="lead rise">Everything a look decides goes into a file you can open and read.</p>
+            <div class="row rise late">
+              <a class="btn" href="/cook/"><span>See the format</span></a>
+            </div>
+          </div>
+          <p class="science-credit">Footage from Meridian, <a href="https://opencontent.netflix.com/" target="_blank" rel="noopener">Netflix Open Content</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+<!--foot-->
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/site/site.js"></script>
+  </body>
+</html>

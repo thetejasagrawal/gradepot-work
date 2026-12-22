@@ -1,0 +1,32 @@
+/* ---- Buttons: a plain surface with one soft shadow, and a light that waits behind it. Pointing turns the light up,
+   and it follows the pointer (buttons.js). It is one painted disc, moved and faded, so nothing is painted again while
+   it moves ---- */
+.btn {
+  position: relative; display: inline-block; padding: 0; vertical-align: top; border-radius: 10px;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.55);
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.btn > span {
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--key);
+  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: inherit;
+  color: var(--key-ink); font-size: 16.5px; font-weight: 550; letter-spacing: -0.012em; white-space: nowrap;
+  transition: scale 0.5s var(--out), color 0.1s;
+}
+.btn > span::before {
+  content: ''; position: absolute; z-index: -1; left: -190px; top: -190px; width: 380px; height: 380px; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--c3) 86%, transparent), color-mix(in oklab, var(--c2) 58%, transparent) 38%, color-mix(in oklab, var(--c1) 34%, transparent) 72%, color-mix(in oklab, var(--c1) 20%, transparent));
+  transform: translate3d(var(--x, 60px), var(--y, 24px), 0); opacity: 0; transition: opacity 0.45s;
+}
+.btn:hover > span::before, .btn:focus-visible > span::before, .btn:has(:focus-visible) > span::before { opacity: 1; will-change: transform, opacity; transition-duration: 0.09s; }
+.btn:active > span { scale: 0.975; transition-duration: 0.1s; }
+.btn.small > span { min-height: 38px; padding: 0 16px; font-size: 15px; }
+.btn.quiet { box-shadow: none; }
+.btn.quiet > span { color: var(--ink); background: color-mix(in oklab, var(--ink) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent); }
+.btn.quiet > span::before { background: radial-gradient(closest-side, color-mix(in oklab, var(--c2) 78%, transparent), color-mix(in oklab, var(--c1) 50%, transparent) 60%, color-mix(in oklab, var(--c1) 30%, transparent)); }
+.btn input[type='file'] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.btn:has(:focus-visible), .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 10px; }
+.btn[disabled] { opacity: 0.45; pointer-events: none; }
+/* a finger does not hover: the light goes out again when it lifts */
+@media (hover: none) { .btn:hover:not(:active) > span::before { opacity: 0; } }
+
+.row { display: flex; flex-wrap: wrap; gap: 14px; }

@@ -1,0 +1,5 @@
+/* ---- Figures: graphs, scopes and dials. A drawing is a canvas in a box; its words are in the page's own type ---- */
+.fig { position: relative; display: block; width: 100%; }
+.fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+/* names on a drawing that are easier to keep sharp, and to read aloud, as words */
+.fig .tag { position: absolute; font-size: 15px; font-weight: 450; letter-spacing: -0.01em; color: var(--soft); white-space: nowrap; pointer-events: none; }

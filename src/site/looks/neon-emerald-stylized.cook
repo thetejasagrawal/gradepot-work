@@ -1,0 +1,496 @@
+{
+  "cook_version": "0.1.1",
+  "id": "cook:gradepot/neon-emerald-stylized-v1",
+  "meta": {
+    "name": "Neon Emerald · Stylized Night",
+    "summary": "Stylized fluorescent-emerald & molten-amber nocturnal look powered by localized OKLab GLUT Gaussian color regions, crimson halation, and AgX Punchy highlight compression.",
+    "authors": [
+      {
+        "name": "gradepot Color Lab",
+        "role": "researcher",
+        "handle": "@gradepot"
+      }
+    ],
+    "license": "CC0-1.0",
+    "created_at": "2026-12-21T15:00:00Z",
+    "updated_at": "2026-12-22T12:00:00Z",
+    "tags": [
+      "stylized",
+      "emerald",
+      "neon",
+      "cyberpunk",
+      "glut",
+      "halation"
+    ],
+    "target_media": "both",
+    "compatibility": {
+      "min_engine_version": "0.1.1",
+      "ocio_v2_exportable": true,
+      "ocio_v2_6_clf_exportable": true,
+      "dctl_pure_color_exportable": true,
+      "xmp_profile_approximable": true,
+      "requires_spatial_ops": true,
+      "requires_semantic_masks": false
+    }
+  },
+  "pipeline": {
+    "scene_linear_space": "ACES2065-1",
+    "working_space": "ACEScct",
+    "working_space_interop_id": "acescct_ap1_scene",
+    "perceptual_space": "OKLCH",
+    "middle_grey_linear": 0.18,
+    "output_transform": {
+      "drt": "AgX_Punchy",
+      "target_display": "sRGB_100nit",
+      "surround": "dark",
+      "peak_luminance_nits": 100.0,
+      "chroma_compression": 1.05,
+      "highlight_desaturation": 0.8
+    }
+  },
+  "normalization": {
+    "default_idt": "auto_from_metadata",
+    "display_referred_fallback": {
+      "inverse_eotf": "ACES_2.0_Inverse_SDR",
+      "max_inverse_lift_ev": 1.5,
+      "highlight_reconstruction_mode": "soft_rolloff_only"
+    },
+    "auto_anchor": {
+      "enabled": true,
+      "exposure_anchor": {
+        "mode": "subject_key_weighted",
+        "target_key_ev": -0.3,
+        "max_correction_ev": 2.5,
+        "preserve_intentional_key_bias": 0.55
+      },
+      "white_balance_anchor": {
+        "mode": "skin_illuminant_consensus",
+        "target_cct_kelvin": 5600.0,
+        "target_duv": 0.0,
+        "max_shift_mired": 120.0,
+        "preserve_practical_cast": 0.7
+      },
+      "dynamic_range_probe": {
+        "black_floor_percentile": 0.5,
+        "highlight_ceiling_percentile": 99.5,
+        "clip_threshold_linear": 0.98
+      }
+    },
+    "stage_0b_scene_balance": {
+      "enabled": true,
+      "preserve_original_lighting": 0.9,
+      "illuminant_bimodality_threshold_mired": 45.0,
+      "exposure_rescue_ev_bounds": [
+        -2.5,
+        2.5
+      ],
+      "wb_rescue_mired_bounds": [
+        -120.0,
+        120.0
+      ],
+      "noir_key_preservation_floor_ev": -1.5
+    }
+  },
+  "sight_requirements": {
+    "signals": [
+      "luminance_histogram_log2",
+      "vectorscope_oklch",
+      "skin_mst_corridor",
+      "illuminant_estimation",
+      "highlight_headroom",
+      "edge_luminance_gradient"
+    ],
+    "semantic_masks": [
+      {
+        "id": "mask_skin",
+        "target_class": "skin",
+        "feather_pct_height": 1.2,
+        "confidence_min": 0.55,
+        "required": false,
+        "matting_mode": "fast_guided_filter",
+        "guided_radius_px_at_4k": 16,
+        "guided_eps": 0.001,
+        "color_spill_sigma_oklab": 0.085,
+        "rim_wrap_px": 4.0,
+        "rim_wrap_strength": 0.12
+      },
+      {
+        "id": "mask_background",
+        "target_class": "background",
+        "feather_pct_height": 2.2,
+        "confidence_min": 0.5,
+        "required": false,
+        "matting_mode": "fast_guided_filter",
+        "guided_radius_px_at_4k": 16,
+        "guided_eps": 0.001,
+        "color_spill_sigma_oklab": 0.085,
+        "rim_wrap_px": 6.0,
+        "rim_wrap_strength": 0.18
+      }
+    ],
+    "video_temporal": {
+      "smoothing_mode": "scene_cut_reset_ema",
+      "ema_halflife_sec": 1.25,
+      "scene_cut_threshold": 0.35,
+      "max_param_slew_per_sec": 0.4,
+      "mask_tracking": "optical_flow_guided",
+      "flow_occlusion_blend_alpha": 0.85
+    }
+  },
+  "graph": {
+    "execution_order": "serial_array",
+    "nodes": [
+      {
+        "id": "node_primary_anchor",
+        "stage": "primary",
+        "operator_class": "point_color",
+        "type": "primary_exposure_balance",
+        "label": "Electric Night Contrast",
+        "enabled": true,
+        "opacity": 1.0,
+        "blend_mode": "normal",
+        "working_space_override": "ACEScct",
+        "mask_ref": null,
+        "rationale": "A little more light, more contrast and a cooler middle, to leave room for the amber.",
+        "params": {
+          "exposure_ev": 0.15,
+          "contrast": 1.14,
+          "pivot_cct": 0.38,
+          "temp_mired": -14,
+          "tint_duv": 0.0,
+          "lift_rgb": [
+            -0.006,
+            0.004,
+            0.004
+          ],
+          "gamma_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "gain_rgb": [
+            1.02,
+            1.0,
+            0.99
+          ],
+          "offset_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "node_halation_neon",
+        "stage": "optical_physics",
+        "operator_class": "spatial_optical",
+        "type": "optical_halation",
+        "label": "Neon Crimson Base Halation",
+        "enabled": true,
+        "opacity": 1.0,
+        "blend_mode": "screen",
+        "working_space_override": "Linear_AP1",
+        "mask_ref": null,
+        "rationale": "A warm ring of light round lamps, as if it had bounced off the back of the film.",
+        "params": {
+          "threshold_linear": 0.95,
+          "strength": 0.8,
+          "radius_pct_height": 3.2,
+          "scatter_rgb_tint": [
+            1.0,
+            0.42,
+            0.06
+          ],
+          "secondary_bloom_ratio": 0.5,
+          "apply_before_print_curve": true
+        }
+      },
+      {
+        "id": "node_glut_regions",
+        "stage": "color_sculpt",
+        "operator_class": "point_color",
+        "type": "gaussian_color_regions",
+        "label": "Localized Emerald & Amber GLUT Lobes",
+        "enabled": true,
+        "opacity": 0.95,
+        "blend_mode": "normal",
+        "working_space_override": "OKLCH",
+        "mask_ref": null,
+        "rationale": "Continuous 3D Gaussian lobes in OKLab pull fluorescent greens into deep jade and tungsten accents into molten amber.",
+        "params": {
+          "space": "OKLab",
+          "regions": [
+            {
+              "label": "Fluorescent Jade Shadows",
+              "center": [
+                0.34,
+                -0.03,
+                0.0
+              ],
+              "sigma": [
+                0.16,
+                0.08,
+                0.08
+              ],
+              "delta": [
+                0.0,
+                -0.026,
+                -0.004
+              ],
+              "weight": 1.0
+            },
+            {
+              "label": "Molten Neon Amber",
+              "center": [
+                0.8,
+                0.03,
+                0.07
+              ],
+              "sigma": [
+                0.24,
+                0.09,
+                0.09
+              ],
+              "delta": [
+                0.0,
+                0.04,
+                0.05
+              ],
+              "weight": 1.0
+            }
+          ]
+        }
+      },
+      {
+        "id": "node_split_tone",
+        "stage": "color_sculpt",
+        "operator_class": "point_color",
+        "type": "split_tone",
+        "label": "Jade Shadows / Amber Practicals",
+        "enabled": true,
+        "opacity": 1.0,
+        "blend_mode": "color",
+        "working_space_override": "OKLCH",
+        "mask_ref": null,
+        "rationale": "Jade in the shadows against hot amber in the lights. The deepest blacks stay black.",
+        "params": {
+          "shadow_hue_oklch_deg": 178,
+          "shadow_chroma": 0.05,
+          "highlight_hue_oklch_deg": 66,
+          "highlight_chroma": 0.075,
+          "balance_pivot_cct": 0.53,
+          "crossover_softness": 0.32,
+          "protect_deep_blacks": 0.78,
+          "midtone_hue_oklch_deg": 172,
+          "midtone_chroma": 0.012
+        }
+      }
+    ],
+    "play_controls": [
+      {
+        "id": "play_emerald_push",
+        "label": "Emerald Stylization",
+        "domain": "mood",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.95,
+        "bindings": [
+          {
+            "node_id": "node_glut_regions",
+            "param_path": "opacity",
+            "scale": 1.0,
+            "offset": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "adaptation": {
+    "solver_mode": "deterministic_closed_form",
+    "exposure_pivot_rule": {
+      "enabled": true,
+      "anchor_signal": "subject_key_ev",
+      "coupling_alpha": 0.7,
+      "deadband_ev": 0.2,
+      "min_ev_clamp": -2.0,
+      "max_ev_clamp": 2.0
+    },
+    "skin_protection": {
+      "enabled": true,
+      "mode": "creative_override_allowed",
+      "oklch_hue_corridor_deg": [
+        40.0,
+        82.0
+      ],
+      "max_hue_drift_from_native_deg": 7.5,
+      "chroma_ratio_bounds": [
+        0.85,
+        1.18
+      ],
+      "melanin_shadow_guard": {
+        "enabled": true,
+        "ita_threshold_deg": 10.0,
+        "max_shadow_tint_attenuation": 0.85,
+        "min_shadow_luma_lift_preservation": 0.85,
+        "mask_absent_global_fallback_scale": 0.2
+      },
+      "user_creative_bias": {
+        "warmth_shift_deg": 0.0,
+        "richness_chroma_scale": 1.04,
+        "sheen_highlight_lift": 0.08
+      }
+    },
+    "highlight_headroom_rule": {
+      "enabled": true,
+      "min_shoulder_knee_ev": 1.1,
+      "max_shoulder_knee_ev": 5.5,
+      "clip_safety_margin_ev": 0.4,
+      "desaturate_near_clip": 0.8
+    },
+    "background_separation_rule": {
+      "enabled": true,
+      "target_key_delta_ev": -0.4,
+      "max_bg_chroma_scale": 1.1,
+      "bg_hue_opponency_strength": 0.35,
+      "protect_subject_edge_halo": true
+    },
+    "gamut_guardrail": {
+      "method": "ACES2_powerP_constant_hue",
+      "threshold_pct": 0.82,
+      "limit_pct": 1.25,
+      "power_p": 1.2
+    },
+    "continuity_solver": {
+      "enabled": true,
+      "reference_keyframe_policy": "scene_median",
+      "max_intershot_luma_delta_ev": 0.25,
+      "max_intershot_skin_delta_e_ok": 0.025,
+      "match_weight_exposure": 0.85,
+      "match_weight_wb": 0.75,
+      "match_weight_contrast": 0.6
+    }
+  },
+  "intent": {
+    "emotional_profile": {
+      "valence": -0.1,
+      "arousal": 0.65,
+      "temperature_feel": "split_warm_cool",
+      "mood_tags": [
+        "stylized",
+        "electric",
+        "neon",
+        "hypnotic"
+      ],
+      "narrative_use_cases": [
+        "music_video",
+        "cyberpunk_night",
+        "neon_corridor"
+      ]
+    },
+    "teaching_breakdown": {
+      "creative_thesis": "Deliberately breaks natural neutral-skin orthodoxy via fluorescent emerald-jade GLUT lobes paired with crimson halation for heightened neon dreamscapes.",
+      "key_tradeoffs": [
+        "Explicit creative_override_allowed permits stylized green practical casts on faces inside neon corridors."
+      ],
+      "intentional_rule_breaks": [
+        {
+          "rule": "Neutral skin tint avoidance",
+          "reason": "Deliberate fluorescent-green stylized cinema homage where practical green tube light washes across the frame.",
+          "protected_node_id": "node_glut_regions"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "origin": "human_authored",
+    "rationale_source": "human_recorded",
+    "source_domain": "analytical_film_physics",
+    "confidence": {
+      "overall": 0.95,
+      "highlight_extrapolation": 0.96,
+      "skin_generalization": 0.94
+    },
+    "parent_recipe_id": null,
+    "model_id": null,
+    "training_rights": {
+      "redistributable_open_source": true,
+      "contains_copyrighted_pixels": false
+    }
+  },
+  "malleability_profile": {
+    "macro_controls_enabled": true,
+    "safe_overdrive_max": 1.9,
+    "morph_compatibility_class": "stylized_nonlinear",
+    "lockable_stages": [
+      "primary",
+      "color_sculpt",
+      "optical_physics"
+    ],
+    "skin_magnet_default": 0.35,
+    "sunset_lock_default": 0.9
+  },
+  "thumbnail_hint": {
+    "recommended_plate_class": "nocturnal_neon",
+    "palette_oklab_5": [
+      [
+        0.00075,
+        0.0,
+        0.0
+      ],
+      [
+        0.27737,
+        -0.0644,
+        0.0342
+      ],
+      [
+        0.56226,
+        -0.04352,
+        0.04132
+      ],
+      [
+        0.78914,
+        -0.00547,
+        0.12046
+      ],
+      [
+        0.99786,
+        -0.00019,
+        0.00209
+      ]
+    ],
+    "palette_hex_5": [
+      "#000000",
+      "#003215",
+      "#657e5a",
+      "#d5b858",
+      "#fffefd"
+    ],
+    "palette_weights_5": [
+      0.24,
+      0.18,
+      0.22,
+      0.2,
+      0.16
+    ],
+    "tone_sparkline_16": [
+      0.0,
+      0.0,
+      0.0,
+      0.0176,
+      0.0519,
+      0.1028,
+      0.1833,
+      0.3049,
+      0.462,
+      0.6312,
+      0.7847,
+      0.8998,
+      0.9685,
+      0.9972,
+      1.0,
+      1.0
+    ],
+    "skin_safe_badge": false,
+    "physical_tag": "Halation"
+  }
+}

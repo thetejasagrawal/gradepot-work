@@ -1,0 +1,22 @@
+/* ---- Arriving: words come up out of the dark, and go the same way. Only opacity and movement, which cost nothing ---- */
+.ln { display: block; }
+.js .ln, .js .rise { opacity: 0; translate: 0 18px; transition: opacity 0.3s, translate 0.45s; }
+.js .is-on .ln, .js .is-on .rise, .js .rise.is-on { opacity: 1; translate: 0 0; transition: opacity 0.9s 0.1s, translate 1.2s 0.1s var(--out); }
+.js .is-on .ln + .ln { transition-delay: 0.18s; }
+.js .is-on .rise { transition-delay: 0.26s; }
+.js .is-on .line.rise { transition-delay: 0.2s; }
+.js .is-on .ln + .ln + .ln { transition-delay: 0.26s; }
+.js .is-on .rise.late { transition-delay: 0.38s; }
+.js [data-on]:not(.is-on) a, .js [data-on]:not(.is-on) .btn { pointer-events: none; }
+.js [data-see].rise.is-on { transition-delay: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .ln, .js .rise { translate: 0 0 !important; transition: opacity 0.3s !important; }
+}
+
+/* ---- From one page to another: the old page stays as a still window over the new one until its words have gone ---- */
+main { transition: opacity 0.5s; }
+main.is-coming { opacity: 0; transition: none; }
+main.is-held { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+main.is-going { opacity: 0; translate: 0 -14px; transition: opacity 0.36s ease-out, translate 0.5s cubic-bezier(0.4, 0, 0.7, 0.4); }
+@keyframes arrive { from { opacity: 0; translate: 0 14px; } }

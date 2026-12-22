@@ -1,0 +1,217 @@
+/* ---- .cook ---- */
+/* The title: words over and under the giant word, which the light writes (cook.js says where) */
+.cook-title { --mid: 47.5vh; --half: min(13.86vw, 21vh); text-align: center; }
+.cook-title .huge { position: absolute; inset-inline: var(--edge); font-size: min(6.4vw, 10.6vh); }
+.cook-title .ln:first-child { bottom: calc(100% - var(--mid) + var(--half) + 0.02em); }
+.cook-title .cook-is { top: calc(var(--mid) + var(--half) + 0.14em); }
+.js .is-on .cook-is { transition-delay: 0.5s; }
+/* on a dark ground the sign is reflected where these words are: a soft dark place behind them */
+.cook-is::before { content: ''; position: absolute; z-index: -1; inset: -0.35em -0.6em -0.5em; background: radial-gradient(closest-side, rgb(8 2 10 / 0.92), rgb(8 2 10 / 0.74) 55%, transparent); opacity: 0; transition: opacity 0.5s; }
+.js:not(.pale) .cook-is::before { opacity: 1; }
+.cook-ours { position: absolute; inset: auto var(--edge) 5.2vh; text-align: center; }
+.cook-ours span { display: block; }
+
+/* The file as a sheet of light. The lines that come forward stand in the page as text: the light only draws them */
+.cook-over { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cook-said { position: absolute; left: var(--edge); top: 50%; translate: 0 -50%; width: min(47vw, 860px); }
+.cook-lines { font-size: clamp(24px, 2.55vw, 44px); font-weight: 560; line-height: 1.34; letter-spacing: -0.012em; white-space: pre-line; color: transparent; }
+.cook-said .lead { max-width: 24em; margin-top: 24px; }
+.no-globe .is-on .cook-lines { color: var(--ink); }
+.no-globe .cook-over { object-fit: cover; object-position: 66% 50%; opacity: 0.3; }
+
+/* Every color, step by step */
+.cook-sky #cook-cloud { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cook-low { position: absolute; left: var(--edge); bottom: 8.5vh; width: min(52vw, 900px); }
+.cook-low h3 { font-weight: 400; }
+.cook-low .ln { white-space: nowrap; }
+.cook-low .lead { max-width: 25em; margin-top: 20px; color: color-mix(in oklab, var(--ink) 84%, transparent); }
+.cook-stack { display: grid; align-items: end; }
+.cook-stack > li { grid-area: 1 / 1; }
+.cook-small { position: absolute; right: var(--edge); bottom: 8.5vh; width: clamp(240px, 25vw, 440px); opacity: 0; transition: opacity 0.7s; }
+.cook-small.is-on { opacity: 1; }
+.cook-small canvas { display: block; width: 100%; height: clamp(180px, 32vh, 380px); }
+.cook-key { min-height: 1.4em; margin-top: 8px; font-size: 15px; line-height: 1.4; text-align: center; color: var(--soft); text-wrap: balance; }
+.cook-side { position: absolute; left: var(--edge); top: 50%; translate: 0 -50%; width: min(36vw, 600px); }
+.cook-side .lead { max-width: 23em; margin-top: 24px; }
+
+/* The bench. The canvas is larger than the picture, so that the picture can light what is round it */
+.cook-kitchen { padding: 11.5vh var(--edge) 9vh; min-height: 100vh; overflow: clip; }
+.cook-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 40px; }
+.cook-head .pick { margin-top: 0; }
+.cook-table { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(330px, 1fr); gap: 14px clamp(30px, 3.6vw, 64px); margin-top: 34px; }
+.cook-stage { position: relative; width: 100%; align-self: start; padding-bottom: clamp(100px, 16.5vh, 190px); }
+.cook-stage::before { content: ''; display: block; aspect-ratio: 16 / 9; }
+#cook-bench { position: absolute; left: -24vw; top: -26vh; width: calc(100% + 48vw); height: calc(100% + 44vh); pointer-events: none; }
+.cook-still { position: absolute; inset: 0 0 auto; width: 100%; border-radius: 12px; }
+.cook-press { position: absolute; inset: 0 0 auto; aspect-ratio: 16 / 9; display: flex; align-items: end; padding: 18px 20px; border-radius: 12px; text-align: left; font-size: 16px; font-weight: 500; letter-spacing: -0.012em; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.cook-press span { opacity: 0; transition: opacity 0.5s; text-shadow: 0 0 14px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0 / 0.7); }
+.cook-press:hover span, .cook-press:focus-visible span { opacity: 1; }
+.cook-press[aria-pressed='true'] span { opacity: 0; transition-duration: 0.15s; }
+.cook-credit { grid-column: 1; font-size: 14px; line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+.cook-hand { grid-area: 1 / 2 / 3 / 3; position: relative; display: flex; flex-direction: column; min-height: calc(10 * clamp(38px, 5.15vh, 50px) + 178px); /* room for ten steps from the start: the page must not grow when they arrive */ }
+.cook-steps[hidden], .cook-why[hidden] { display: none; }
+.cook-steps li { display: grid; grid-template-columns: minmax(7.4em, 0.95fr) 1fr; align-items: center; gap: 14px; height: clamp(38px, 5.15vh, 50px); --c1: color-mix(in oklab, var(--lamp) 45%, #000); --c2: var(--lamp); --c3: color-mix(in oklab, var(--lamp) 70%, #fff); animation: arrive 0.8s calc(var(--n) * 40ms) var(--out) backwards; }
+.cook-steps button { display: flex; align-items: center; gap: 13px; height: 100%; font-size: clamp(19px, 1.55vw, 25px); letter-spacing: -0.028em; text-align: left; opacity: 0.86; transition: opacity 0.35s; }
+.cook-steps button i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 18px 4px color-mix(in oklab, var(--lamp) 55%, transparent); transition: opacity 0.35s, scale 0.5s var(--out); }
+.cook-steps li.is-read button, .cook-steps button:hover { opacity: 1; }
+.cook-steps [aria-pressed='false'] { opacity: 0.42; }
+.cook-steps [aria-pressed='false'] i { opacity: 0.35; scale: 0.6; }
+.cook-steps .is-idle button { opacity: 0.42; }
+.cook-steps .is-idle i { opacity: 0.25; }
+.cook-steps .is-idle input { visibility: hidden; }
+.cook-why { min-height: 5.8em; margin-top: 20px; max-width: 27em; font-size: 17px; line-height: 1.42; color: var(--soft); text-wrap: pretty; }
+.cook-kitchen .raw { position: absolute; inset: 0 0 58px; margin: 0; height: auto; max-height: none; font-size: 13px; }
+.cook-kitchen .raw[hidden] { display: none; }
+.cook-hand .row { margin-top: auto; padding-top: 18px; gap: 10px; }
+.cook-hand .btn[hidden] { display: none; }
+
+/* One frame at three exposures, twice */
+.cook-adapt { display: flex; flex-direction: column; justify-content: flex-end; }
+.cook-adapt-words { display: flex; justify-content: space-between; align-items: end; gap: 40px; padding: 0 var(--edge); margin-bottom: auto; margin-top: 11.5vh; }
+.cook-adapt-words .lead { max-width: 27em; }
+.cook-rows { display: grid; gap: 14px; padding-right: var(--edge); }
+/* its name, the three pictures, and under them the line */
+.cook-three { position: relative; display: grid; grid-template: min(22.5vh, 16vw) 9vh / 15.4vw repeat(3, minmax(0, 1fr)); column-gap: 6px; opacity: 0; transition: opacity 1s; }
+.cook-three + .cook-three { transition-delay: 0.25s; }
+.is-on > .cook-three { opacity: 1; }
+.cook-three img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 60% 32%; }
+.cook-three canvas { grid-area: 2 / 2 / 3 / 5; width: 100%; height: 100%; }
+.cook-three .line { grid-area: 1 / 1 / 2 / 2; align-self: end; padding-left: var(--edge); }
+.cook-note { padding: 16px var(--edge) 22px; font-size: 15px; line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+
+/* One light, five files */
+.cook-out > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cook-out-words { position: absolute; left: var(--edge); top: 13vh; width: min(36vw, 600px); }
+.cook-out-words .lead { max-width: min(20em, 25.5vw); margin-top: 22px; }
+.cook-ways { position: absolute; left: 52vw; right: var(--edge); top: 12vh; height: 74vh; display: grid; grid-auto-rows: 1fr; }
+.cook-ways > div { display: grid; grid-template-columns: 6.4rem 1fr 3.4rem; align-items: center; gap: 24px; }
+.cook-ways dt { font-size: clamp(28px, 2.9vw, 48px); line-height: 1; letter-spacing: -0.04em; }
+.cook-ways dd { font-size: 17px; line-height: 1.38; color: var(--soft); text-wrap: pretty; }
+.cook-ways b { display: block; font-weight: 500; color: var(--ink); }
+.cook-ways .cook-off { font-size: clamp(24px, 2.1vw, 34px); letter-spacing: -0.03em; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cook-out .cook-note { position: absolute; left: 52vw; right: var(--edge); bottom: 0; padding-left: 0; }
+
+/* Paint: the tray, and what is in the painting now */
+.canvas .hello { transition: opacity 0.7s, translate 1.1s var(--out); }
+.canvas .hello .lead { margin: 22px auto 0; color: inherit; }
+.is-wet .hello { opacity: 0; filter: none; translate: 0 -14px; }
+.cook-tools { display: grid; grid-template-columns: 104px auto minmax(0, 1fr); grid-template-areas: 'scope paints five' 'scope wells row'; gap: 12px clamp(24px, 3vw, 52px); padding: 13px 16px 13px 14px; }
+.cook-tools .pick { grid-area: paints; flex-wrap: nowrap; align-self: center; }
+.cook-tools .wells { grid-area: wells; align-self: center; }
+.cook-tools .row { grid-area: row; margin: 0; justify-content: flex-end; flex-wrap: nowrap; }
+.cook-scope { grid-area: scope; position: relative; width: 104px; height: 104px; }
+.cook-scope::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #06050a; }
+.cook-scope::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 90deg, oklch(0.72 0.17 360), oklch(0.72 0.17 315), oklch(0.72 0.17 270), oklch(0.72 0.17 225), oklch(0.72 0.17 180), oklch(0.72 0.17 135), oklch(0.72 0.17 90), oklch(0.72 0.17 45), oklch(0.72 0.17 0)); mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); }
+.cook-scope canvas { position: absolute; z-index: 1; inset: 4px; width: 96px; height: 96px; }
+.cook-five { grid-area: five; position: relative; height: 46px; border-radius: 8px; overflow: clip; contain: strict; }
+.cook-five button { position: absolute; inset: 0; text-align: left; padding: 0 12px; font-size: 14px; font-weight: 500; opacity: 0; transition: opacity 0.4s; }
+.cook-five span { opacity: 0; transition: opacity 0.25s; }
+.cook-five button:hover span, .cook-five button:focus-visible span { opacity: 1; }
+.cook-five button:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #000; }
+.cook-told { position: absolute; right: 16px; bottom: calc(100% + 12px); padding: 8px 13px; border-radius: 8px; font-size: 15px; color: #fff; background: rgb(0 0 0 / 0.72); }
+.cook-told:empty { display: none; }
+.cook-tools[hidden] { display: none; }
+.cook-from { position: absolute; inset: auto var(--edge) 64px; font-size: 15px; color: var(--soft); text-align: center; }
+.cook-from a { color: var(--ink); }
+.cook-wide { font-style: normal; }
+/* without WebGL the light cannot write the word, so the page does, over the still globe (base.css) */
+.no-globe .cook-title { --mid: 36vh; --half: min(11vw, 16.5vh); }
+.no-globe .cook-name { inset: calc(var(--mid) - var(--half)) 0 auto; width: auto; height: auto; overflow: visible; clip-path: none; font-size: calc(var(--half) * 2); line-height: 0.86; letter-spacing: -0.05em; }
+.no-globe .cook-credit { visibility: hidden; }     /* there is no drawing for it to explain */
+.no-globe #intro, .no-globe .cook-sky, .no-globe .cook-kitchen, .no-globe .cook-adapt, .no-globe .cook-out { background: #050409; }
+
+@media (max-aspect-ratio: 95/100) {
+  :root { --read: clamp(16px, 2.5vw, 21px); --small: clamp(14px, 2.05vw, 17px); }          /* reading text and small print, from a phone up to a tablet */
+  :is(.cook-side, .cook-kitchen, .cook-adapt, .cook-out) .big { font-size: clamp(34px, 6.6vw, 62px); }
+  #intro { --len: 7.4 !important; }
+  #steps { --len: 6.6 !important; }
+  #adapt, #out { --len: 1.45 !important; }
+  .cook-side, .cook-adapt, .cook-out { --clear: max(11vh, 94px); }          /* below the shade of the bar */
+  .cook-title, .cook-ours { --mid: 38vh; --half: 15vw; }
+  .no-globe .cook-title { --mid: 30vh; --half: 15vw; }
+  .no-globe .cook-title .cook-is { top: calc(var(--mid) + var(--half) + 0.1em); }
+  .cook-title .huge { font-size: 16.4vw; }
+  .cook-title .cook-is { font-size: 12.4vw; }
+  .cook-ours { top: calc(var(--mid) + var(--half) + 30vw + 24px); bottom: auto; font-size: var(--read); }
+  .cook-said { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: 5vh; translate: 0 0; }
+  .cook-lines { font-size: min(5vw, 36px); }
+  .cook-said .lead { margin-top: 14px; font-size: var(--read); }
+  .cook-low { right: var(--edge); width: auto; bottom: 5vh; }
+  .cook-low .huge { font-size: 11.2vw; }
+  .cook-low .lead { margin-top: 12px; font-size: var(--read); min-height: 5.6em; }
+  .cook-small { inset: 46vh var(--edge) auto; width: auto; }
+  .cook-small canvas { height: 20vh; }
+  .cook-key { font-size: var(--small); margin-top: 2px; }
+  .cook-side { right: var(--edge); width: auto; top: var(--clear); translate: 0 0; }
+  .cook-side .lead { margin-top: 14px; font-size: var(--read); }
+  /* the bench: picture, steps and the slider of the one being read, all on one screen */
+  .cook-kitchen { padding-top: 78px; min-height: 0; }
+  .cook-head { display: block; }
+  .cook-head .pick { gap: 0 18px; margin-top: 4px; }
+  .cook-head .pick button { min-height: 44px; font-size: 17px; }
+  .cook-table { display: block; margin-top: 8px; }
+  .cook-stage { margin: 0 calc(var(--edge) * -0.5) 42px; width: calc(100% + var(--edge)); padding-bottom: 0; }
+  #cook-bench { left: -10vw; width: calc(100% + 20vw); top: -9vh; height: calc(100% + 18vh); }
+  .cook-press { padding: 0; }
+  .cook-press span { position: absolute; left: calc(var(--edge) * 0.5); top: calc(100% + 10px); opacity: 1; font-size: var(--small); font-weight: 400; color: var(--soft); text-shadow: none; }
+  .cook-hand { min-height: 342px; }
+  .cook-steps { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .cook-steps[hidden] { display: none; }
+  .cook-steps li { display: contents; }
+  .cook-steps button { height: 44px; gap: 9px; font-size: clamp(18px, 2.7vw, 23px); opacity: 0.68; }
+  .cook-steps li.is-read button { opacity: 1; }
+  .cook-steps input { display: none; }
+  .cook-steps li.is-read input { display: block; order: 1; flex: 1 0 100%; min-height: 44px; }
+  .cook-why { margin-top: 8px; font-size: var(--read); min-height: 5.7em; }
+  .cook-kitchen .raw { position: static; height: 52vh; }
+  .cook-hand .row { gap: 8px; }
+  .cook-hand .btn > span { min-height: 44px; padding: 0 14px; }
+
+  /* three pictures side by side, and the line under them */
+  .cook-adapt { justify-content: flex-start; }
+  .cook-adapt-words { display: block; margin: var(--clear) 0 14px; }
+  .cook-adapt-words .lead { margin-top: 10px; font-size: var(--read); }
+  .cook-rows { gap: 8px; margin: auto 0; padding: 0; }
+  .cook-three { grid-template: auto 12.6vh 8.2vh / repeat(3, minmax(0, 1fr)); column-gap: 3px; }
+  .cook-three .line { grid-area: 1 / 1 / 2 / 4; padding: 0 var(--edge) 5px; font-size: clamp(20px, 3vw, 28px); }
+  .cook-three img { grid-row: 2; }
+  .cook-three canvas { grid-area: 3 / 1 / 4 / 4; }
+  .cook-note { font-size: var(--small); padding: 10px var(--edge) 14px; }
+
+  /* the files stand under the light, one beam each */
+  .cook-out-words { right: var(--edge); width: auto; top: var(--clear); }
+  .cook-out-words .lead { margin-top: 10px; font-size: var(--read); max-width: none; }
+  .cook-ways { left: 22vw; top: 38.5vh; height: 51.5vh; }
+  .cook-ways > div { grid-template-columns: 1fr 2.6rem; gap: 3px 12px; align-content: center; }
+  .cook-ways dt { font-size: clamp(22px, 3.8vw, 34px); }
+  .cook-ways dd { font-size: var(--small); line-height: 1.3; grid-row: 2; }
+  .cook-ways .cook-off { grid-area: 1 / 2 / 3 / 3; font-size: clamp(20px, 3.4vw, 30px); align-self: center; }
+  .cook-out .cook-note { left: 0; padding-left: var(--edge); }
+
+  .cook-wide { display: none; }
+  .cook-credit { display: none; }
+  .cook-from { bottom: 134px; text-align: left; text-wrap: balance; }
+
+  /* Paint: as little tray as will hold everything, so most of the screen is paint */
+  .cook-tools { grid-template-columns: 60px minmax(0, 1fr); grid-template-areas: 'paints paints' 'scope five' 'wells wells' 'row row'; gap: 6px 10px; padding: 4px 14px 12px; inset: auto 8px 8px; }
+  .cook-tools .pick { justify-content: space-between; gap: 0; }
+  .cook-tools .pick button { min-height: 44px; font-size: clamp(15px, 4.15vw, 24px); letter-spacing: -0.03em; }
+  .cook-scope { width: 60px; height: 60px; }
+  .cook-scope canvas { width: 52px; height: 52px; }
+  .cook-five { height: 60px; }
+  .cook-tools .wells { justify-content: space-between; gap: 0; }
+  .cook-tools .wells button { width: 36px; height: 36px; margin: 4px; position: relative; }
+  .cook-tools .wells button::after { content: ''; position: absolute; inset: -4px; }
+  .cook-tools .row { gap: 6px; }
+  .cook-tools .row .btn { flex: auto; }
+  .cook-tools .row .btn > span { min-height: 44px; }
+}
+/* a short phone, or one with the browser's bars out */
+@media (max-aspect-ratio: 95/100) and (max-height: 700px) {
+  .cook-side, .cook-adapt, .cook-out { --clear: 84px; }
+  .cook-adapt-words { margin-bottom: 10px; }
+  .cook-three { grid-template-rows: auto 11.4vh 7.6vh; }
+  .cook-ways { top: 39vh; height: 48vh; }
+  .cook-ways > div { gap: 0 12px; }
+  .cook-note { padding-top: 6px; padding-bottom: 10px; }
+}

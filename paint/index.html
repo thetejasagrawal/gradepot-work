@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Paint · Gradepot</title>
+    <meta name="description" content="Stir watercolor, neon, pastel, print and pixels with your hand, on the engine behind Gradepot." />
+<!--head-->
+  </head>
+  <body>
+<!--bar-->
+    <main id="main">
+      <section class="act" id="top" style="--len: 1">
+        <div class="pin canvas" id="easel">
+          <div class="hello" data-on="-1 300">
+            <h1 class="huge"><span class="ln">Put your hand</span><span class="ln">in the color</span></h1>
+            <p class="lead rise">Stir, and see its five main colors change below.</p>
+          </div>
+          <div class="tools cook-tools rise" data-on="-1 300">
+            <div class="cook-scope"><canvas id="cook-scope" role="img" aria-label="Every color in the painting now: gray in the middle, stronger colors nearer the edge"></canvas></div>
+            <div class="pick" id="paints" role="group" aria-label="Paint"></div>
+            <div class="wells" id="wells" role="group" aria-label="Colors"></div>
+            <div class="cook-five" id="cook-five" role="group" aria-label="The five main colors in the painting now. Press one to copy it"></div>
+            <div class="row">
+              <button type="button" class="btn small" id="save"><span>Save<i class="cook-wide">&nbsp;the picture</i></span></button>
+              <button type="button" class="btn small quiet" id="fresh"><span>Start again</span></button>
+              <label class="btn small quiet"><span>Your photo</span><input type="file" id="own" accept="image/*" /></label>
+            </div>
+            <p id="told" class="cook-told" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="act" id="end" style="--len: 1" aria-labelledby="end-title">
+        <div class="pin hero last">
+          <div data-on="-0.55 9">
+            <h2 class="huge" id="end-title"><span class="ln">Now see it</span><span class="ln">on film</span></h2>
+            <p class="lead rise">Five looks to start from, each with its .cook to take away.</p>
+            <div class="row rise late">
+              <a class="btn" href="/looks/"><span>See the looks</span></a>
+            </div>
+          </div>
+<!--foot-->
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/site/site.js"></script>
+  </body>
+</html>

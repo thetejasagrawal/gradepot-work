@@ -1,0 +1,17 @@
+/* ---- Paint: the whole screen is wet ---- */
+.canvas { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.hello { position: absolute; inset: 17vh var(--edge) auto; text-align: center; pointer-events: none; transition: opacity 0.9s, filter 0.9s; }
+.is-wet .hello { opacity: 0; filter: blur(14px); }
+.tools { position: absolute; inset: auto var(--edge) 22px; padding: 13px 13px 13px 20px; border-radius: 14px; background: color-mix(in oklab, var(--ground, #0b0910) 94%, transparent); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 34px; cursor: default; touch-action: pan-y; }
+.tools .pick { margin: 0; gap: 2px 20px; }
+.tools .pick button { font-size: clamp(18px, 1.6vw, 25px); font-weight: 500; letter-spacing: -0.03em; opacity: 0.62; }
+.tools .pick button:hover { opacity: 0.95; }
+.tools .pick [aria-pressed='true'] { opacity: 1; }
+.tools .row { gap: 10px; }
+.wells { display: flex; gap: 10px; }
+.wells[hidden] { display: none; }
+.wells button { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(from 200deg, var(--w)); box-shadow: 0 0 0 0 var(--ink); transition: scale 0.5s var(--out), box-shadow 0.4s; }
+.wells button:hover { scale: 1.12; }
+.wells [aria-pressed='true'] { box-shadow: 0 0 0 2.5px var(--ink); }
+
+@media (max-aspect-ratio: 95/100) { .tools { bottom: 18px; gap: 14px; } }

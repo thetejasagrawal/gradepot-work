@@ -1,0 +1,492 @@
+{
+  "cook_version": "0.1.1",
+  "id": "cook:gradepot/editorial-clean-portrait-v1",
+  "meta": {
+    "name": "Editorial Clean · Neutral Studio",
+    "summary": "Crisp, color-accurate modern editorial grade with pure neutral whites, OpenDRT silky highlight rolloff, subtle neutral-preserving 3x3 clarity matrix, and zero heavy color cast.",
+    "authors": [
+      {
+        "name": "gradepot Color Lab",
+        "role": "researcher",
+        "handle": "@gradepot"
+      }
+    ],
+    "license": "CC0-1.0",
+    "created_at": "2026-12-21T15:00:00Z",
+    "updated_at": "2026-12-22T12:00:00Z",
+    "tags": [
+      "editorial",
+      "clean",
+      "neutral",
+      "commercial",
+      "skin_safe"
+    ],
+    "target_media": "both",
+    "compatibility": {
+      "min_engine_version": "0.1.1",
+      "ocio_v2_exportable": true,
+      "ocio_v2_6_clf_exportable": true,
+      "dctl_pure_color_exportable": true,
+      "xmp_profile_approximable": true,
+      "requires_spatial_ops": false,
+      "requires_semantic_masks": true
+    }
+  },
+  "pipeline": {
+    "scene_linear_space": "ACES2065-1",
+    "working_space": "ACEScct",
+    "working_space_interop_id": "acescct_ap1_scene",
+    "perceptual_space": "OKLCH",
+    "middle_grey_linear": 0.18,
+    "output_transform": {
+      "drt": "OpenDRT_v1.1",
+      "target_display": "sRGB_100nit",
+      "surround": "average",
+      "peak_luminance_nits": 100.0,
+      "chroma_compression": 1.0,
+      "highlight_desaturation": 0.8
+    }
+  },
+  "normalization": {
+    "default_idt": "auto_from_metadata",
+    "display_referred_fallback": {
+      "inverse_eotf": "ACES_2.0_Inverse_SDR",
+      "max_inverse_lift_ev": 1.5,
+      "highlight_reconstruction_mode": "soft_rolloff_only"
+    },
+    "auto_anchor": {
+      "enabled": true,
+      "exposure_anchor": {
+        "mode": "subject_key_weighted",
+        "target_key_ev": 0.05,
+        "max_correction_ev": 2.5,
+        "preserve_intentional_key_bias": 0.55
+      },
+      "white_balance_anchor": {
+        "mode": "skin_illuminant_consensus",
+        "target_cct_kelvin": 5600.0,
+        "target_duv": 0.0,
+        "max_shift_mired": 120.0,
+        "preserve_practical_cast": 0.7
+      },
+      "dynamic_range_probe": {
+        "black_floor_percentile": 0.5,
+        "highlight_ceiling_percentile": 99.5,
+        "clip_threshold_linear": 0.98
+      }
+    },
+    "stage_0b_scene_balance": {
+      "enabled": true,
+      "preserve_original_lighting": 0.75,
+      "illuminant_bimodality_threshold_mired": 45.0,
+      "exposure_rescue_ev_bounds": [
+        -2.5,
+        2.5
+      ],
+      "wb_rescue_mired_bounds": [
+        -120.0,
+        120.0
+      ],
+      "noir_key_preservation_floor_ev": -1.6
+    }
+  },
+  "sight_requirements": {
+    "signals": [
+      "luminance_histogram_log2",
+      "vectorscope_oklch",
+      "skin_mst_corridor",
+      "illuminant_estimation",
+      "highlight_headroom",
+      "edge_luminance_gradient"
+    ],
+    "semantic_masks": [
+      {
+        "id": "mask_skin",
+        "target_class": "skin",
+        "feather_pct_height": 1.2,
+        "confidence_min": 0.55,
+        "required": false,
+        "matting_mode": "fast_guided_filter",
+        "guided_radius_px_at_4k": 16,
+        "guided_eps": 0.001,
+        "color_spill_sigma_oklab": 0.085,
+        "rim_wrap_px": 4.0,
+        "rim_wrap_strength": 0.12
+      },
+      {
+        "id": "mask_background",
+        "target_class": "background",
+        "feather_pct_height": 2.2,
+        "confidence_min": 0.5,
+        "required": false,
+        "matting_mode": "fast_guided_filter",
+        "guided_radius_px_at_4k": 16,
+        "guided_eps": 0.001,
+        "color_spill_sigma_oklab": 0.085,
+        "rim_wrap_px": 6.0,
+        "rim_wrap_strength": 0.18
+      }
+    ],
+    "video_temporal": {
+      "smoothing_mode": "scene_cut_reset_ema",
+      "ema_halflife_sec": 1.25,
+      "scene_cut_threshold": 0.35,
+      "max_param_slew_per_sec": 0.4,
+      "mask_tracking": "optical_flow_guided",
+      "flow_occlusion_blend_alpha": 0.85
+    }
+  },
+  "graph": {
+    "execution_order": "serial_array",
+    "nodes": [
+      {
+        "id": "node_primary_anchor",
+        "stage": "primary",
+        "operator_class": "point_color",
+        "type": "primary_exposure_balance",
+        "label": "Clean Studio Neutral Anchor",
+        "enabled": true,
+        "opacity": 1.0,
+        "blend_mode": "normal",
+        "working_space_override": "ACEScct",
+        "mask_ref": null,
+        "rationale": "Opens the picture a third of a stop and adds contrast in the middle. No tint at all.",
+        "params": {
+          "exposure_ev": 0.35,
+          "contrast": 1.24,
+          "pivot_cct": 0.42,
+          "temp_mired": 0,
+          "tint_duv": 0.0,
+          "lift_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gamma_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "gain_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offset_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive_bindings": [
+          {
+            "param_path": "params.exposure_ev",
+            "solver_signal": "exposure_pivot_delta_ev",
+            "gain": 0.8,
+            "clamp": [
+              -1.8,
+              1.8
+            ]
+          }
+        ]
+      },
+      {
+        "id": "node_clarity_matrix",
+        "stage": "color_sculpt",
+        "operator_class": "point_color",
+        "type": "color_matrix_3x3",
+        "label": "Neutral-Preserving Chroma Separation",
+        "enabled": true,
+        "opacity": 1.0,
+        "blend_mode": "normal",
+        "working_space_override": "Linear_AP1",
+        "mask_ref": null,
+        "rationale": "Pulls red, green and blue further apart. Every row adds up to one, so whites and grays do not move.",
+        "params": {
+          "matrix": [
+            [
+              1.24,
+              -0.15,
+              -0.09
+            ],
+            [
+              -0.05,
+              1.12,
+              -0.07
+            ],
+            [
+              -0.04,
+              -0.14,
+              1.18
+            ]
+          ],
+          "preserve_neutral": true
+        }
+      },
+      {
+        "id": "node_hd_curve",
+        "stage": "film_chemistry",
+        "operator_class": "point_color",
+        "type": "tone_curve",
+        "label": "Clean Commercial Roll-off",
+        "enabled": true,
+        "opacity": 1.0,
+        "blend_mode": "normal",
+        "working_space_override": "ACEScct",
+        "mask_ref": null,
+        "rationale": "Preserves subtle highlight texture on studio cycloramas and bridal/fashion whites.",
+        "params": {
+          "curve_model": "parametric_hd",
+          "toe_strength": 0.5,
+          "toe_length_ev": 2.0,
+          "shoulder_strength": 0.7,
+          "shoulder_knee_ev": 2.6,
+          "gamma_slope": 1.06,
+          "black_floor_cct": 0.06,
+          "white_ceiling_cct": 0.98
+        }
+      },
+      {
+        "id": "node_skin_corridor",
+        "stage": "semantic",
+        "operator_class": "semantic_mask",
+        "type": "semantic_layer",
+        "label": "Studio Skin Clarity & Sheen",
+        "enabled": true,
+        "opacity": 1.0,
+        "blend_mode": "normal",
+        "working_space_override": "OKLCH",
+        "mask_ref": "mask_skin",
+        "rationale": "Protects faithful MST 1-10 skin tones with healthy natural specular sheen.",
+        "params": {
+          "target_mask_ref": "mask_skin",
+          "exposure_ev": 0.04,
+          "contrast": 0.98,
+          "oklch_chroma_scale": 1.02,
+          "skin_sheen_specularity": 0.06,
+          "shadow_tint_rejection": 0.0,
+          "shadow_luma_preserve": 0.0
+        },
+        "adaptive_bindings": [
+          {
+            "param_path": "params.oklch_hue_shift_deg",
+            "solver_signal": "skin_hue_correction_deg",
+            "gain": 1.0,
+            "clamp": [
+              -8.0,
+              8.0
+            ]
+          },
+          {
+            "param_path": "params.shadow_luma_preserve",
+            "solver_signal": "melanin_shadow_luma_preserve",
+            "gain": 1.0,
+            "clamp": [
+              0.0,
+              0.85
+            ]
+          }
+        ]
+      }
+    ],
+    "play_controls": [
+      {
+        "id": "play_clarity",
+        "label": "Color Separation",
+        "domain": "mood",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0,
+        "bindings": [
+          {
+            "node_id": "node_clarity_matrix",
+            "param_path": "opacity",
+            "scale": 1.0,
+            "offset": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "adaptation": {
+    "solver_mode": "deterministic_closed_form",
+    "exposure_pivot_rule": {
+      "enabled": true,
+      "anchor_signal": "subject_key_ev",
+      "coupling_alpha": 0.7,
+      "deadband_ev": 0.2,
+      "min_ev_clamp": -2.0,
+      "max_ev_clamp": 2.0
+    },
+    "skin_protection": {
+      "enabled": true,
+      "mode": "relative_undertone_corridor",
+      "oklch_hue_corridor_deg": [
+        40.0,
+        82.0
+      ],
+      "max_hue_drift_from_native_deg": 7.5,
+      "chroma_ratio_bounds": [
+        0.85,
+        1.18
+      ],
+      "melanin_shadow_guard": {
+        "enabled": true,
+        "ita_threshold_deg": 10.0,
+        "max_shadow_tint_attenuation": 0.85,
+        "min_shadow_luma_lift_preservation": 0.85,
+        "mask_absent_global_fallback_scale": 0.2
+      },
+      "user_creative_bias": {
+        "warmth_shift_deg": 0.0,
+        "richness_chroma_scale": 1.04,
+        "sheen_highlight_lift": 0.08
+      }
+    },
+    "highlight_headroom_rule": {
+      "enabled": true,
+      "min_shoulder_knee_ev": 1.1,
+      "max_shoulder_knee_ev": 5.5,
+      "clip_safety_margin_ev": 0.4,
+      "desaturate_near_clip": 0.8
+    },
+    "background_separation_rule": {
+      "enabled": true,
+      "target_key_delta_ev": -0.1,
+      "max_bg_chroma_scale": 1.1,
+      "bg_hue_opponency_strength": 0.35,
+      "protect_subject_edge_halo": true
+    },
+    "gamut_guardrail": {
+      "method": "ACES2_powerP_constant_hue",
+      "threshold_pct": 0.82,
+      "limit_pct": 1.25,
+      "power_p": 1.2
+    },
+    "continuity_solver": {
+      "enabled": true,
+      "reference_keyframe_policy": "scene_median",
+      "max_intershot_luma_delta_ev": 0.25,
+      "max_intershot_skin_delta_e_ok": 0.025,
+      "match_weight_exposure": 0.85,
+      "match_weight_wb": 0.75,
+      "match_weight_contrast": 0.6
+    }
+  },
+  "intent": {
+    "emotional_profile": {
+      "valence": 0.3,
+      "arousal": -0.2,
+      "temperature_feel": "neutral",
+      "mood_tags": [
+        "editorial",
+        "clean",
+        "luxury",
+        "accurate"
+      ],
+      "narrative_use_cases": [
+        "studio_fashion",
+        "commercial_portrait"
+      ]
+    },
+    "teaching_breakdown": {
+      "creative_thesis": "Demonstrates restraint: crisp OpenDRT rolloff and neutral-preserving separation let wardrobe, lighting, and true skin tones speak without stylized color wash.",
+      "key_tradeoffs": [
+        "Deliberately avoids dramatic split-toning so product and complexion colors stay faithful."
+      ]
+    }
+  },
+  "provenance": {
+    "origin": "human_authored",
+    "rationale_source": "human_recorded",
+    "source_domain": "analytical_film_physics",
+    "confidence": {
+      "overall": 0.95,
+      "highlight_extrapolation": 0.96,
+      "skin_generalization": 0.94
+    },
+    "parent_recipe_id": null,
+    "model_id": null,
+    "training_rights": {
+      "redistributable_open_source": true,
+      "contains_copyrighted_pixels": false
+    }
+  },
+  "malleability_profile": {
+    "macro_controls_enabled": true,
+    "safe_overdrive_max": 1.85,
+    "morph_compatibility_class": "universal_acescct",
+    "lockable_stages": [
+      "primary",
+      "film_chemistry",
+      "color_sculpt",
+      "semantic"
+    ],
+    "skin_magnet_default": 0.95,
+    "sunset_lock_default": 0.75
+  },
+  "thumbnail_hint": {
+    "recommended_plate_class": "studio_editorial",
+    "palette_oklab_5": [
+      [
+        0.00168,
+        -0.0,
+        0.0
+      ],
+      [
+        0.24281,
+        -0.0528,
+        0.02164
+      ],
+      [
+        0.57892,
+        -0.0,
+        0.0
+      ],
+      [
+        0.83606,
+        0.01969,
+        0.07607
+      ],
+      [
+        0.99143,
+        0.0,
+        0.0
+      ]
+    ],
+    "palette_hex_5": [
+      "#000000",
+      "#002815",
+      "#7a7a7a",
+      "#e7c390",
+      "#fcfcfc"
+    ],
+    "palette_weights_5": [
+      0.24,
+      0.18,
+      0.22,
+      0.2,
+      0.16
+    ],
+    "tone_sparkline_16": [
+      0.0,
+      0.0,
+      0.0,
+      0.0083,
+      0.0459,
+      0.0949,
+      0.1735,
+      0.3003,
+      0.4778,
+      0.6818,
+      0.8478,
+      0.9353,
+      0.9731,
+      0.9887,
+      0.9952,
+      0.9979
+    ],
+    "skin_safe_badge": true,
+    "physical_tag": "OpenDRT v1.1"
+  }
+}

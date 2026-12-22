@@ -1,307 +1,168 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>.cook Format — GRADEPOT</title>
-    <meta
-      name="description"
-      content="The .cook v0.1.1 open adaptive color format: 14 typed physical and perceptual operators in ACES2065-1, ACEScct, and OKLCH."
-    />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>.cook · Gradepot</title>
+    <meta name="description" content="Introducing .cook, our proposal for a new standard for color: one small text file that holds a whole look, as steps you can read and change." />
+<!--head-->
   </head>
-  <body id="top">
-    <a class="skip-link" href="#inspector">Skip to .cook inspector</a>
+  <body>
+<!--bar-->
+    <main id="main">
+      <section class="act" id="top" style="--len: 1.75">
+        <div class="pin word">
+          <h1 class="cook-title" data-on="-1 0.58"><span class="huge ln">Introducing</span> <span class="sr-only cook-name">.cook</span> <span class="huge ln cook-is">a new standard <span class="nb">for color</span></span></h1>
+          <p class="lead cook-ours" data-on="-1 0.58"><span class="rise late">One small text file with a whole look in it. It is our proposal for how looks should be written down.</span></p>
+        </div>
+      </section>
 
-    <div id="site-header-mount"></div>
-
-    <main>
-      <section class="page-hero" id="spec-top">
-        <div class="container">
-          <div class="page-hero-grid">
-            <div>
-              <h1>The .cook format.</h1>
-            </div>
-            <p class="page-hero-lead">
-              An open, scene-referred JSON color graph replacing static 33³ .cube tables. Every file
-              carries camera normalization, skin guardrails, optical physics, and a swappable display
-              transform.
-            </p>
+      <section class="act" id="intro" data-where="The file" style="--len: 10" aria-labelledby="intro-title">
+        <div class="pin">
+          <canvas id="cook-letters" class="cook-over" role="img" aria-label="The Sodium Dusk shot, drawn in the words of its own .cook file"></canvas>
+          <div class="cook-low" data-on="-0.02 0.115">
+            <h2 class="huge" id="intro-title"><span class="ln">Today a look</span><span class="ln">is a table</span></h2>
+            <p class="lead rise">A .cube file is 35,937 rows of numbers. These are 1,089 of them, each in the color it gives. You can’t read it, and it does the same thing to every shot.</p>
+          </div>
+          <div class="cook-low" data-on="0.278 0.36">
+            <h2 class="huge"><span class="ln">This is a .cook</span></h2>
+            <p class="lead rise" id="file-words">All of Sodium Dusk, word for word. The letters take their color from the picture they make.</p>
+          </div>
+          <div class="cook-said" data-on="0.415 0.488"><p class="cook-lines"></p><p class="lead rise">Every step has a name and its numbers. This one opens the picture by a third of a stop.</p></div>
+          <div class="cook-said" data-on="0.555 0.638"><p class="cook-lines"></p><p class="lead rise">And it says why it is there.</p></div>
+          <div class="cook-said" data-on="0.695 0.771"><p class="cook-lines"></p><p class="lead rise">It can treat a face and a wall differently.</p></div>
+          <div class="cook-said" data-on="0.833 0.905"><p class="cook-lines"></p><p class="lead rise">And it says how far it may move to suit your shot. Here, up to two stops darker or brighter.</p></div>
+          <div class="cook-low" data-on="0.945 1.3">
+            <h2 class="huge"><span class="ln">That is all of it</span></h2>
+            <p class="lead rise"><strong data-size="cook">21,052</strong> bytes that open in any text editor. It is version 0.1.1, so it is early and it will change.</p>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           LIVE RECIPE INSPECTOR + REAL-TIME SCOPES (VISUAL FIRST)
-           ================================================================ -->
-      <section class="section" id="inspector">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Read the graph, watch the scopes, download .cook.</h2>
-            </div>
-            <p class="section-lead">
-              Switch between five .cook v0.1.1 looks on real HD cinema stills, inspect the compact or
-              raw JSON graph, and watch the live RGB parade and OKLCH vectorscope respond.
-            </p>
+      <section class="act" id="steps" data-where="Step by step" style="--len: 9" aria-labelledby="steps-title">
+        <div class="pin cook-sky">
+          <canvas id="cook-cloud" aria-hidden="true"></canvas>
+          <div class="cook-low" data-on="-0.03 0.09">
+            <h2 class="huge" id="steps-title"><span class="ln">What a look does</span><span class="ln">to every color</span></h2>
+            <p class="lead rise">Each point is a color a screen can show. Alike colors stand together, light ones at the top. Now put Sodium Dusk on them, one step at a time.</p>
           </div>
-
-          <div class="two-col-spread" data-reveal>
-            <div>
-              <div class="wipe-toolbar">
-                <div class="recipe-pills" id="cook-recipe-tabs" role="tablist" aria-label="Flagship .cook looks"></div>
-                <div class="plate-switcher" id="cook-plate-switcher" role="group" aria-label="Cinema stills"></div>
-              </div>
-
-              <div class="wipe-stage" id="cook-wipe-stage">
-                <img id="cook-wipe-orig" src="/real-frames/07-0.webp" alt="Source cinema still" width="1920" height="1008" />
-                <canvas id="cook-wipe-canvas" aria-label="Graded cinema still"></canvas>
-                <div class="wipe-divider" aria-hidden="true">
-                  <div class="wipe-handle"><i data-lucide="chevrons-left-right"></i></div>
-                </div>
-                <span class="wipe-tag left">Source</span>
-                <span class="wipe-tag right" id="cook-wipe-label">Sodium Dusk 2383</span>
-                <input
-                  type="range"
-                  id="cook-wipe-range"
-                  min="0"
-                  max="100"
-                  value="50"
-                  aria-label="Before and after split"
-                />
-              </div>
-
-              <div class="scope-pair">
-                <div class="scope-card">
-                  <canvas id="cook-waveform" width="440" height="148" aria-label="Live RGB parade"></canvas>
-                </div>
-                <div class="scope-card">
-                  <canvas id="cook-vectorscope" width="290" height="148" aria-label="Live OKLCH vectorscope"></canvas>
-                </div>
-              </div>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 1rem;">
-              <div class="code-card">
-                <div class="code-head">
-                  <span id="cook-file-label">sodium-dusk-2383-v1.cook</span>
-                  <div style="display: flex; gap: 0.45rem;">
-                    <button type="button" class="pill-tab" id="cook-view-compact" aria-selected="true">Compact</button>
-                    <button type="button" class="pill-tab" id="cook-view-full" aria-selected="false">Full JSON</button>
-                  </div>
-                </div>
-                <pre><code id="cook-code-view"></code></pre>
-              </div>
-              <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                <button type="button" class="btn-solid" id="cook-download-btn">
-                  Download .cook <i data-lucide="download" aria-hidden="true"></i>
-                </button>
-                <a class="btn-outline" href="/studio/">
-                  Open in Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
+          <ol class="cook-low cook-stack">
+              <li data-on="0.106 0.210">
+                <h3 class="huge"><span class="ln">Exposure</span></h3>
+                <p class="lead rise">The middle opens a little and the contrast steepens round it. Dusk, not darkness.</p>
+              </li>
+              <li data-on="0.224 0.328">
+                <h3 class="huge"><span class="ln">Film print</span></h3>
+                <p class="lead rise">The colors of a cinema print. Dark parts get darker and lean cool, bright parts lean warm.</p>
+              </li>
+              <li data-on="0.342 0.446">
+                <h3 class="huge"><span class="ln">Tone</span></h3>
+                <p class="lead rise">The very top bends over, so a lamp keeps its shape. The very bottom lifts, so black is never a hole.</p>
+              </li>
+              <li data-on="0.460 0.564">
+                <h3 class="huge"><span class="ln">Hue</span></h3>
+                <p class="lead rise">Yellows lean toward street light and greens toward teal. From above you can see the wheel turn.</p>
+              </li>
+              <li data-on="0.578 0.682">
+                <h3 class="huge"><span class="ln">Density</span></h3>
+                <p class="lead rise">Color gets richer without getting brighter, the way dye does when you add more of it.</p>
+              </li>
+              <li data-on="0.696 0.800">
+                <h3 class="huge"><span class="ln">Split tone</span></h3>
+                <p class="lead rise">Shadows cool off and highlights warm up. That is the dusk in Sodium Dusk.</p>
+              </li>
+          </ol>
+          <div class="cook-small" data-on="0.106 0.8">
+            <canvas id="cook-small" role="img" aria-label="What this step does, drawn from the look itself: faint before, bright after"></canvas>
+            <p class="cook-key" id="cook-key"></p>
+          </div>
+          <div class="cook-side" data-on="0.885 1.3">
+            <h2 class="big"><span class="ln">Saved as a .cube,</span><span class="ln">the steps are gone</span></h2>
+            <p class="lead rise">What is left is a grid of 33 by 33 by 33 colors, each with its answer. It still works. It just can’t be taken apart.</p>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           14-NODE OPERATOR CATALOG
-           ================================================================ -->
-      <section class="section" id="nodes">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Fourteen typed operators.</h2>
+      <section class="act flow cook-kitchen" id="file" data-where="Cook it" aria-labelledby="file-title">
+        <div class="cook-head">
+          <h2 class="big" id="file-title" data-see><span class="ln">Now cook it yourself</span></h2>
+          <div class="pick rise" data-see role="group" aria-label="Looks" id="pick"></div>
+        </div>
+        <div class="cook-table rise" data-see>
+          <div class="cook-stage" id="cook-stage">
+            <canvas id="cook-bench" role="img" aria-label="A shot graded with the look"></canvas>
+            <button type="button" class="cook-press" id="cook-press" aria-pressed="false"><span>Hold the picture to see the shot without it</span></button>
+          </div>
+          <div class="cook-hand">
+            <ol id="cook-steps" class="cook-steps" aria-label="The steps, and how strong each one is"></ol>
+            <p id="cook-why" class="cook-why" aria-live="polite"></p>
+            <pre id="raw" class="raw" tabindex="0" hidden data-lenis-prevent></pre>
+            <div class="row">
+              <button type="button" class="btn small" id="download"><span>Download<i class="cook-wide">&nbsp;the .cook</i></span></button>
+              <button type="button" class="btn small quiet" id="flip" aria-pressed="false"><span>Show the file</span></button>
+              <button type="button" class="btn small quiet" id="cook-back" hidden><span>Put it back</span></button>
             </div>
-            <p class="section-lead">
-              A look declares only the nodes it uses. At runtime, active point operators fuse into one
-              register-resident GPU shader with zero intermediate VRAM round-trips.
-            </p>
           </div>
-
-          <div class="filter-bar" id="node-filter-bar" role="group" aria-label="Filter operators" data-reveal>
-            <button type="button" class="filter-btn is-active" data-op="all">All <span>14</span></button>
-            <button type="button" class="filter-btn" data-op="point_color">point_color <span>9</span></button>
-            <button type="button" class="filter-btn" data-op="semantic_mask">semantic_mask <span>1</span></button>
-            <button type="button" class="filter-btn" data-op="spatial_optical">spatial_optical <span>4</span></button>
-          </div>
-
-          <div class="node-grid" id="cook-node-grid" data-reveal></div>
+          <p class="cook-credit">The light under it is the same picture: bright parts high, dark parts low.</p>
         </div>
       </section>
 
-      <!-- ================================================================
-           FOUNDING COLOR SPACE INVARIANTS
-           ================================================================ -->
-      <section class="section" id="math">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Scene-linear physics first; perceptual craft second.</h2>
+      <section class="act" id="adapt" data-where="Any shot" style="--len: 1.7" aria-labelledby="adapt-title">
+        <div class="pin cook-adapt">
+          <div class="cook-adapt-words" data-on="-0.45 1.25">
+            <h2 class="big" id="adapt-title"><span class="ln">It fits itself</span><span class="ln">to the shot</span></h2>
+            <p class="lead rise">One frame, too dark, right and too bright. The .cook sets its own exposure first, so here all three come out close.</p>
+          </div>
+          <div class="cook-rows" data-on="-0.45 1.25">
+            <div class="cook-three">
+              <img src="/data/cook-light-table-0.webp" width="1200" height="676" loading="lazy" decoding="async" alt="The dark shot through the table: almost black">
+              <img src="/data/cook-light-table-1.webp" width="1200" height="676" loading="lazy" decoding="async" alt="The right exposure through the table: a man driving at night">
+              <img src="/data/cook-light-table-2.webp" width="1200" height="676" loading="lazy" decoding="async" alt="The bright shot through the table: his face is washed out">
+              <canvas id="cook-line-table" aria-hidden="true"></canvas>
+              <p class="line">A .cube</p>
             </div>
-            <p class="section-lead">
-              Every operator runs in the color space where its math stays exact — unbounded linear light
-              for exposure and halation, ACEScct for curves, OKLCH for skin and hue.
-            </p>
+            <div class="cook-three">
+              <img src="/data/cook-light-cook-0.webp" width="1200" height="676" loading="lazy" decoding="async" alt="The dark shot through the recipe: his face can be seen">
+              <img src="/data/cook-light-cook-1.webp" width="1200" height="676" loading="lazy" decoding="async" alt="The right exposure through the recipe">
+              <img src="/data/cook-light-cook-2.webp" width="1200" height="676" loading="lazy" decoding="async" alt="The bright shot through the recipe: his face looks the same as in the other two">
+              <canvas id="cook-line-cook" aria-hidden="true"></canvas>
+              <p class="line">The .cook</p>
+            </div>
           </div>
-
-          <div class="math-grid" data-reveal>
-            <article class="math-card">
-              <span class="math-kicker">AP0 → AP1</span>
-              <h3>Neutral-Invariant Primaries</h3>
-              <pre class="math-eq">Y_lin ∈ [0, +∞)  (ACES2065-1)
-Σ_j M_ij = 1.000000  (∀ i ∈ R,G,B)</pre>
-              <p>
-                Unbounded floating-point light preserves specular highlights above 1.0. Unit row sums
-                guarantee neutral greys never drift under channel crosstalk.
-              </p>
-            </article>
-
-            <article class="math-card">
-              <span class="math-kicker">ACEScct (S-2016-001)</span>
-              <h3>18% Middle-Grey Anchor</h3>
-              <pre class="math-eq">x > 0.0078125: (log2(x) + 9.72) / 17.52
-x = 0.18 (18% grey) → 0.413588</pre>
-              <p>
-                Sensitometric curves operate in C¹ continuous log space with a linear shadow toe,
-                eliminating negative singularities under steep print contrast.
-              </p>
-            </article>
-
-            <article class="math-card">
-              <span class="math-kicker">OKLCH · MST 1–10</span>
-              <h3>Melanin Shadow Guard</h3>
-              <pre class="math-eq">h_skin ∈ [40°, 82°]  (OKLCH)
-MST 7–10 cyan bleed limit &lt; 0.015</pre>
-              <p>
-                Split-toning and color regions run in OKLab so hue stays orthogonal to lightness while
-                masked skin corridors reject cyan shadow bleed on deep skin.
-              </p>
-            </article>
-          </div>
+          <p class="cook-note" data-on="-0.3 1.25">The line is how bright each comes out. Silver Noir, on a frame we made 2.5 stops darker and brighter.<i class="cook-wide"> How far a recipe moves depends on the shot.</i></p>
         </div>
       </section>
 
-      <!-- ================================================================
-           .CUBE UPGRADER & 4-HOST BRIDGE
-           ================================================================ -->
-      <section class="section" id="upgrader">
-        <div class="section-rule" data-rule aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-title-group">
-              <h2>Upgrade legacy .cube LUTs and export anywhere.</h2>
+      <section class="act" id="out" data-where="Taking it with you" style="--len: 1.7" aria-labelledby="out-title">
+        <div class="pin cook-out">
+          <canvas id="cook-beams" aria-hidden="true"></canvas>
+          <div class="cook-out-words" data-on="-0.45 1.25">
+            <h2 class="big" id="out-title"><span class="ln">Take it to the</span><span class="ln">editor you use</span></h2>
+            <p class="lead rise">Only the .cook keeps everything. The number is how far each file’s color lands from it. Under 1 is hard to see.</p>
+          </div>
+          <dl class="cook-ways" data-on="-0.35 1.25">
+            <div><dt>.cook</dt><dd><b>Gradepot</b> Every step, fitted to each shot.</dd><dd class="cook-off">0</dd></div>
+            <div><dt>.dctl</dt><dd><b>DaVinci Resolve Studio</b> Not close yet. Use the .cube.</dd><dd class="cook-off" data-off="dctl">9.5</dd></div>
+            <div><dt>.xmp</dt><dd><b>Lightroom, Camera Raw</b> With an amount slider.</dd><dd class="cook-off" data-off="xmp">0.1</dd></div>
+            <div><dt>.clf</dt><dd><b>Nuke, Flame, Baselight</b> In the Academy’s format.</dd><dd class="cook-off" data-off="clf">0.2</dd></div>
+            <div><dt>.cube</dt><dd><b>Nearly everything else</b> No glow, no grain, no faces.</dd><dd class="cook-off" data-off="cube">0.2</dd></div>
+          </dl>
+          <p class="cook-note" data-on="-0.3 1.25">Sodium Dusk, 1,000 colors, checked by computer. Not yet checked by eye in Resolve or Lightroom.</p>
+        </div>
+      </section>
+
+      <section class="act" id="end" style="--len: 1" aria-labelledby="end-title">
+        <div class="pin hero last">
+          <div data-on="-0.55 9">
+            <h2 class="huge" id="end-title"><span class="ln">See all five looks</span></h2>
+            <p class="lead rise">Each one on a real shot, with its .cook to take home.</p>
+            <div class="row rise late">
+              <a class="btn" href="/looks/"><span>See the looks</span></a>
             </div>
-            <p class="section-lead">
-              Decompile static .cube tables into editable .cook graphs with optional 17³ Zstd residual
-              parity, morph looks cleanly along Lie-group geodesics, and export natively to Resolve,
-              Lightroom, and OCIO.
-            </p>
           </div>
-
-          <div class="tri-grid" style="margin-bottom: 2.5rem;" data-reveal>
-            <article class="tri-card">
-              <h3>Parametric Decomposition</h3>
-              <p>
-                Fits primary balance, PCHIP tone curves, row-sum-1 3×3 matrix, split-tone, and OKLab
-                regions directly to an existing .cube lattice.
-              </p>
-              <div class="card-stat">
-                <span>Editable DAG</span>
-                <span>~0.8–1.6 ΔE</span>
-              </div>
-            </article>
-
-            <article class="tri-card">
-              <h3>17³ Zstd Residual Exact Mode</h3>
-              <p>
-                Appends a compact residual delta for studios needing sub-0.5 ΔE parity with a legacy
-                show LUT while keeping adaptive exposure and skin protection.
-              </p>
-              <div class="card-stat">
-                <span>Exact Match</span>
-                <span>&lt; 0.50 ΔE</span>
-              </div>
-            </article>
-
-            <article class="tri-card">
-              <h3>Geodesic Look Morphing</h3>
-              <p>
-                Blends curves via monotonic PCHIP splines, 3×3 matrices via Lie-group expm/logm, and
-                OKLab Gaussian lobes via Hungarian pairing.
-              </p>
-              <div class="card-stat">
-                <span>Zero Banding</span>
-                <span>Smooth Blend</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="spec-table-wrap" id="exporters" data-reveal>
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th>Format</th>
-                  <th>Host</th>
-                  <th>Output</th>
-                  <th>Verified</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="td-strong">.cook</td>
-                  <td>Gradepot WebGPU / Metal / OFX</td>
-                  <td>Full JSON DAG + Stage 0B + Guided Skin Mask + Spatial Optical</td>
-                  <td class="td-mono-val">Native</td>
-                </tr>
-                <tr>
-                  <td class="td-strong">.dctl</td>
-                  <td>DaVinci Resolve Studio</td>
-                  <td>Analytical ACEScct GPU shader (unbounded float)</td>
-                  <td class="td-mono-val">5 / 5 PASS</td>
-                </tr>
-                <tr>
-                  <td class="td-strong">.xmp</td>
-                  <td>Lightroom Classic &amp; ACR</td>
-                  <td>Enhanced Profile with 32³ float32 AGRD table + Amount slider</td>
-                  <td class="td-mono-val">5 / 5 PASS</td>
-                </tr>
-                <tr>
-                  <td class="td-strong">.clf</td>
-                  <td>Nuke, Houdini, Flame, Baselight</td>
-                  <td>OpenColorIO 2.6 Academy Common LUT Format XML</td>
-                  <td class="td-mono-val">5 / 5 PASS</td>
-                </tr>
-                <tr>
-                  <td class="td-strong">.cube</td>
-                  <td>On-set Monitors &amp; Legacy NLEs</td>
-                  <td>Baked 33³ / 65³ monitor fallback lattice</td>
-                  <td class="td-mono-val">5 / 5 PASS</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="section-foot" data-reveal>
-            <span>Next: local color intelligence — Chef-1 and UniConvert.</span>
-            <a class="btn-outline" href="/models/">
-              Color models <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p class="cook-from">Footage from Meridian, Sparks and Nocturne, <a href="https://opencontent.netflix.com/" target="_blank" rel="noopener">Netflix Open Content</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Graded by us.</p>
+<!--foot-->
         </div>
       </section>
     </main>
-
-    <div id="site-footer-mount"></div>
-
-    <script type="module" src="/src/pages/cook.js"></script>
+    <script type="module" src="/src/site/site.js"></script>
   </body>
 </html>

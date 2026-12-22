@@ -252,7 +252,7 @@ export function mountChrome(activeKey, { transparentTop = false } = {}) {
                   <div class="footer-col">
                     <h3>Platform</h3>
                     <ul>
-                      <li><a href="/">3D Space View</a></li>
+                      <li><a href="/">Home</a></li>
                       <li><a href="/platform/">Cinema Archive</a></li>
                       <li><a href="/studio/">Grading Studio</a></li>
                       <li><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></li>

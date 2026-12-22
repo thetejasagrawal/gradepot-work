@@ -1,0 +1,62 @@
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('/landing/host-grotesk.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+/* The globe's own colors, set from site.js as it moves */
+@property --c1 { syntax: '<color>'; inherits: true; initial-value: #b43cc8; }
+@property --c2 { syntax: '<color>'; inherits: true; initial-value: #f0535a; }
+@property --c3 { syntax: '<color>'; inherits: true; initial-value: #ffb765; }
+:root {
+  --black: #050507;
+  --white: #fff;
+  --ink: #fff;
+  --soft: color-mix(in oklab, var(--ink) 74%, transparent);
+  --key: #fff;
+  --key-ink: #0b0910;
+  --edge: clamp(20px, 2.8vw, 44px);
+  --out: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* over a light ground everything that is written turns dark, and buttons turn round */
+.pale { --ground: #f4ece2; --ink: #17111f; --soft: color-mix(in oklab, var(--ink) 78%, transparent); --key: #17111f; --key-ink: #fff; }
+.is-menu .bar { --key: #fff; --key-ink: #0b0910; }
+html { background: var(--black); color: var(--white); -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 17px/1.5 'Host Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  color: var(--ink); transition: color 0.1s;          /* quick: halfway between dark and light, words are the gray of the ground */
+}
+a { color: inherit; text-decoration: none; }
+ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+::selection { background: #ffb36b; color: #16060a; }
+
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr:focus-within { clip-path: none; width: auto; height: auto; overflow: visible; left: var(--edge); bottom: 88px; z-index: 5; padding: 10px 14px; background: #000c; border-radius: 8px; }
+.sr input { margin-left: 12px; vertical-align: middle; }
+.skip:focus { position: fixed; z-index: 20; top: 14px; left: 14px; padding: 10px 14px; background: #fff; color: #000; border-radius: 8px; }
+
+#globe { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- Type ---- */
+h1, h2 { font-weight: 400; text-wrap: balance; }
+.huge { font-size: clamp(46px, 7vw, 122px); line-height: 1; letter-spacing: -0.048em; }
+.big { font-size: clamp(34px, 4.1vw, 70px); line-height: 1.04; letter-spacing: -0.042em; }
+.mid { font-size: clamp(29px, 3.1vw, 52px); line-height: 1.06; letter-spacing: -0.038em; }
+.lead { font-size: clamp(17px, 1.32vw, 21px); line-height: 1.45; letter-spacing: -0.008em; color: var(--soft); text-wrap: pretty; }
+.lead strong { color: var(--white); font-weight: 500; }
+.nb { white-space: nowrap; }
+/* the dash in Chef-1: large type is set tight, and it would touch the letters on either side */
+.dash { font-style: normal; margin: 0 0.01em 0 0.07em; }     /* as far from the arm of the f as from the flag of the 1 */
+
+/* ---- Without WebGL 2: a still half globe ---- */
+.no-globe #globe { display: none; }
+.no-globe body { background: radial-gradient(circle 62vw at 50% calc(66vh + 62vw), #ffe2b0 0, #1c0c3a 0, #6b1c86 78%, #f0535a 92%, #ffb765 97%, #ffe9c4 100%, transparent 100.3%) fixed; }

@@ -1,0 +1,64 @@
+{
+ "sodium-dusk-2383": {
+  "exposure_ev": 0.0,
+  "nodes": {
+   "primary_exposure_balance": {
+    "lift_rgb": [
+     -0.0097,
+     -0.0037,
+     0.0063
+    ],
+    "gamma_rgb": [
+     1.0422,
+     1.0422,
+     1.0422
+    ]
+   },
+   "tone_curve": {
+    "toe_strength": 1.1916,
+    "shoulder_strength": 1.55,
+    "shoulder_knee_ev": 1.7015625000000003,
+    "black_floor_cct": 0.09153
+   }
+  }
+ },
+ "golden-daylight-400": {
+  "exposure_ev": 0.0,
+  "nodes": {
+   "tone_curve": {
+    "shoulder_strength": 0.9093,
+    "shoulder_knee_ev": 2.308106538
+   }
+  }
+ },
+ "silver-noir-enr": {
+  "exposure_ev": 0.0901,
+  "nodes": {
+   "primary_exposure_balance": {
+    "lift_rgb": [
+     0.01329,
+     0.01329,
+     0.01629
+    ],
+    "gamma_rgb": [
+     1.0976000000000001,
+     1.0976000000000001,
+     1.0976000000000001
+    ]
+   }
+  }
+ },
+ "editorial-clean-portrait": {
+  "exposure_ev": -0.2873,
+  "nodes": {
+   "tone_curve": {
+    "shoulder_strength": 1.25,
+    "shoulder_knee_ev": 1.1700000000000002
+   }
+  }
+ },
+ "neon-emerald-stylized": {
+  "exposure_ev": 0.4704,
+  "nodes": {}
+ }
+}

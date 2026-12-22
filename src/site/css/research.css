@@ -1,0 +1,81 @@
+/* Research */
+/* the drawing board, and the two pictures that lie under it, stay while the sections pass over them */
+.research-desk { position: relative; }
+.research-hold { position: absolute; inset: 0; pointer-events: none; }
+.research-hold > div { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.research-hold > div > *, #hair-layers canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+#hair-layers canvas { transition: opacity 0.8s ease; }
+.research-desk > .act { position: relative; }
+#films-points, #hair-layers { visibility: hidden; }
+.research-field { position: absolute; inset: 0; touch-action: pan-y; }
+
+/* words over a drawing that fills the screen: the heading to the left, what it means to the right of it */
+.research-top { position: absolute; inset: 13.5vh var(--edge) auto; display: grid; grid-template-columns: 1fr min(38vw, 560px); gap: 0 5vw; align-items: start; text-align: left; pointer-events: none; }
+/* words that are not there yet are in nobody's way */
+.js .side.research-plan:not(.is-on), .js .side.research-plan:not(.is-on) button { pointer-events: none; }
+.research-top .lead { margin-top: 6px; }
+.research-top .stack { justify-items: start; }
+/* words beside it */
+.research-left { width: min(42vw, 680px); text-align: left; pointer-events: none; }
+.hero .research-left .lead, .research-left .lead { max-width: 27em; margin: 24px 0 0; }
+.research-left .lead + .lead { margin-top: 12px; }
+.research-left .pick { pointer-events: auto; }
+.research-plan .pick { gap: 0 24px; }
+.research-steps { position: absolute; left: var(--edge); top: 20vh; width: min(37vw, 560px); justify-items: start; text-align: left; }
+.research-steps h3 { font-weight: 400; }
+.research-steps .lead { max-width: 23em; margin-top: 20px; }
+.research-steps .lead + .lead { margin-top: 10px; }
+
+#cases [aria-pressed='true'] span { max-height: 8em; }
+#cases span { text-wrap: pretty; }
+
+.research-not { position: absolute; right: var(--edge); top: 50%; translate: 0 -50%; width: min(48vw, 780px); }
+.research-not ul { list-style: none; padding: 0; display: grid; gap: 20px; margin-top: 38px; }
+.research-not li { font-size: clamp(19px, 1.7vw, 27px); line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
+
+/* Phones, and any screen held upright: the words take one end and the drawing has the rest (`room` in pages/research.js) */
+/* On a phone a list of names is four words in a row, and what the chosen one says is under them. Science has one too */
+.in-row i { display: none; }
+@media (max-aspect-ratio: 95/100) {
+  .research-top, .side.research-left, .side.research-plan, .side.research-light { inset: 88px var(--edge) auto; display: block; width: auto; max-width: 640px; translate: 0 0; }
+  #main .research-desk .lead { font-size: clamp(16px, 2.2vw, 20px); line-height: 1.4; }
+  .research-top .lead, #main .research-left .lead, .research-plan .lead { max-width: none; margin-top: 10px; }
+  .research-top .stack { display: grid; }
+  #main .research-left .lead + .lead { margin-top: 8px; }
+
+  .side.research-plan, .side.research-light { bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .research-desk .pick { gap: 0 22px; margin-top: 6px; }
+  .research-desk .pick button { min-height: 44px; }
+  .research-plan #film-says { min-height: 1.4em; margin-top: 0; }
+
+  /* under the sheet that has come forward */
+  .research-steps { top: calc(80px + 53.4vw + 16px); right: var(--edge); width: auto; }
+  .research-steps .lead { max-width: 34em; margin-top: 6px; }
+  .research-steps .lead + .lead { margin-top: 4px; }
+
+  .names.in-row { position: relative; display: flex; justify-content: space-between; margin: 0; padding-bottom: 6.2em; font-size: clamp(16px, 2.2vw, 20px); }
+  .in-row button { min-height: 44px; }
+  .in-row b { display: none; }
+  .in-row i { display: block; font-style: normal; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -0.02em; opacity: 0.5; transition: opacity 0.5s; }
+  .in-row [aria-pressed='true'] i { opacity: 1; }
+  .names.in-row button > span { position: absolute; left: 0; right: 0; top: 44px; margin: 0; max-width: 34em; max-height: none; font-size: inherit; line-height: 1.4; transition: opacity 0.4s; pointer-events: none; }
+  #main .research-light .lead { max-width: 34em; margin: 0; }
+
+  .research-not { left: var(--edge); right: var(--edge); top: auto; bottom: 26px; width: auto; max-width: 640px; translate: 0 0; }
+  .research-not ul { gap: 10px; margin-top: 16px; }
+  .research-not li { font-size: clamp(17px, 2.4vw, 22px); }
+
+  /* a thumb goes further than a wheel, and there is less to see at once */
+  #films { --len: 3.8 !important; }
+  #apart { --len: 7.6 !important; }
+  #scenes, #blind { --len: 2.6 !important; }
+  #speed, #skin { --len: 1.9 !important; }
+  [data-page="research"] #light { --len: 4 !important; }
+  #hair { --len: 2.4 !important; }
+}
+/* a finger that goes across the plumb lines pushes them; one that goes down the page scrolls it */
+#skin .pin { touch-action: pan-y; }
+
+/* without a graphics card the page's sunset would sit behind these words */
+.no-globe .research-hold > div { background: #07060c; }
+.no-globe.pale .research-hold > div { background: oklch(0.86 0.17 88); }

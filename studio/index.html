@@ -1,170 +1,50 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Studio — GRADEPOT</title>
-    <meta
-      name="description"
-      content="Evaluate adaptive .cook looks with live RGB waveform and OKLCH vectorscope directly in browser memory."
-    />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Studio · Gradepot</title>
+    <meta name="description" content="Try five Gradepot looks on your own photo. It stays on your computer." />
+<!--head-->
+    <link rel="stylesheet" href="/src/site/css/studio.css" />
   </head>
-  <body id="top">
-    <a class="skip-link" href="#studio-desk">Skip to studio</a>
-
-    <div id="site-header-mount"></div>
-
-    <main>
-      <section class="page-hero" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
-        <div class="container">
-          <div class="page-hero-grid">
-            <div>
-              <h1>Grading studio.</h1>
+  <body>
+<!--bar-->
+    <main id="main">
+      <section class="act flow" id="top" aria-labelledby="studio-title">
+        <h1 class="sr-only" id="studio-title">Gradepot studio</h1>
+        <div class="studio">
+          <div class="desk" id="desk">
+            <canvas id="graded" role="img" aria-label="The graded photo"></canvas>
+            <canvas id="before" aria-hidden="true"></canvas>
+            <input type="range" id="wipe" min="0" max="100" step="0.1" value="50" aria-label="Before and after" />
+            <div class="wipe" aria-hidden="true"><i></i></div>
+            <p class="drop">Drop your photo here</p>
+          </div>
+          <div class="rack">
+            <div id="look-pick" class="pick tall" role="group" aria-label="Looks"></div>
+            <div class="slides">
+              <label class="slide"><span>Amount</span><input type="range" id="s-amount" min="0" max="100" value="100" /><output for="s-amount"></output></label>
+              <label class="slide"><span>Exposure</span><input type="range" id="s-exposure" min="-100" max="100" value="0" /><output for="s-exposure"></output></label>
+              <label class="slide"><span>Warmth</span><input type="range" id="s-warmth" min="-100" max="100" value="0" /><output for="s-warmth"></output></label>
+              <label class="slide"><span>Contrast</span><input type="range" id="s-contrast" min="-100" max="100" value="0" /><output for="s-contrast"></output></label>
+              <label class="slide"><span>Grain</span><input type="range" id="s-grain" min="0" max="100" value="0" /><output for="s-grain"></output></label>
             </div>
-            <p class="page-hero-lead">
-              Evaluate .cook v0.1.1 graphs and cinema print profiles directly in browser memory with
-              live RGB parade and OKLCH skin-corridor scopes.
-            </p>
+            <div class="row">
+              <button type="button" class="btn" id="save"><span>Save the photo</span></button>
+              <button type="button" class="btn quiet" id="save-cook"><span>Save the look</span></button>
+            </div>
+          </div>
+          <div class="tray">
+            <div id="plates" role="group" aria-label="Photos"></div>
+            <label class="btn small"><span>Use your own photo</span><input type="file" id="load" accept="image/*" /></label>
+            <button type="button" class="btn small quiet" id="reset"><span>Start again</span></button>
+            <p id="told" role="status">Your photo stays on this page. Nothing is uploaded.</p>
           </div>
         </div>
       </section>
-
-      <section class="section" id="studio-desk" style="padding-top: clamp(2.25rem, 4.5vw, 3.5rem);">
-        <div class="container">
-          <div class="desk-shell">
-            <!-- Left: Live Comparator Stage + Broadcast Scopes -->
-            <div class="desk-stage-wrap">
-              <div class="desk-plate-meta">
-                <strong id="studio-plate-title">The Color Purple · Shoreline</strong>
-                <span id="studio-plate-dims">1920 × 1038 · AR 1.85:1</span>
-              </div>
-
-              <div class="desk-stage" id="studio-stage">
-                <img id="studio-orig" src="/real-frames/10-1.webp" alt="Source plate before grading" width="1920" height="1038" />
-                <canvas id="studio-canvas" aria-label="Graded studio output"></canvas>
-                <div class="wipe-divider" aria-hidden="true">
-                  <div class="wipe-handle"><i data-lucide="chevrons-left-right"></i></div>
-                </div>
-                <span class="wipe-tag left">Source</span>
-                <span class="wipe-tag right" id="studio-look-tag">Sodium Dusk 2383</span>
-                <input
-                  type="range"
-                  id="studio-split-range"
-                  min="0"
-                  max="100"
-                  value="52"
-                  aria-label="Before and after split"
-                />
-              </div>
-
-              <div class="desk-bottom-bar">
-                <div class="desk-samples" id="studio-samples" role="group" aria-label="Cinema plates"></div>
-
-                <div style="display: flex; align-items: center; gap: 0.65rem;">
-                  <input type="file" id="studio-file-input" accept="image/*" hidden />
-                  <button type="button" class="btn-outline" id="studio-load-btn">
-                    <i data-lucide="upload" aria-hidden="true"></i> Load local plate
-                  </button>
-                </div>
-              </div>
-
-              <!-- Real-Time Broadcast Scopes HUD -->
-              <div class="scope-pair">
-                <div class="scope-card">
-                  <canvas id="studio-waveform" width="460" height="148" aria-label="Live RGB parade waveform"></canvas>
-                </div>
-                <div class="scope-card">
-                  <canvas id="studio-vectorscope" width="300" height="148" aria-label="Live OKLCH vectorscope"></canvas>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Precision Grading Control Rack -->
-            <aside class="desk-rack" aria-label="Look controls">
-              <div class="rack-group">
-                <div class="rack-label-row">
-                  <label class="rack-label" for="studio-style-select">Look Graph / Profile</label>
-                  <span class="rack-hint" id="studio-engine-badge">.cook v0.1.1</span>
-                </div>
-                <select class="rack-select" id="studio-style-select"></select>
-              </div>
-
-              <div class="rack-sliders">
-                <div class="slider-row">
-                  <div class="slider-head">
-                    <label for="sl-intensity">Intensity</label>
-                    <output id="out-intensity" for="sl-intensity">100%</output>
-                  </div>
-                  <input type="range" id="sl-intensity" min="0" max="100" value="100" />
-                </div>
-
-                <div class="slider-row">
-                  <div class="slider-head">
-                    <label for="sl-exposure">Exposure EV</label>
-                    <output id="out-exposure" for="sl-exposure">0.00</output>
-                  </div>
-                  <input type="range" id="sl-exposure" min="-100" max="100" value="0" />
-                </div>
-
-                <div class="slider-row">
-                  <div class="slider-head">
-                    <label for="sl-temp">Temperature</label>
-                    <output id="out-temp" for="sl-temp">0</output>
-                  </div>
-                  <input type="range" id="sl-temp" min="-100" max="100" value="0" />
-                </div>
-
-                <div class="slider-row">
-                  <div class="slider-head">
-                    <label for="sl-contrast">Contrast</label>
-                    <output id="out-contrast" for="sl-contrast">0</output>
-                  </div>
-                  <input type="range" id="sl-contrast" min="-100" max="100" value="0" />
-                </div>
-
-                <div class="slider-row">
-                  <div class="slider-head">
-                    <label for="sl-grain">35mm Grain</label>
-                    <output id="out-grain" for="sl-grain">0%</output>
-                  </div>
-                  <input type="range" id="sl-grain" min="0" max="100" value="0" />
-                </div>
-              </div>
-
-              <div class="rack-group">
-                <div class="rack-label-row">
-                  <span class="rack-label">Extracted 5-Swatch DNA</span>
-                  <span class="rack-hint" id="studio-swatch-status">Click to copy</span>
-                </div>
-                <div class="desk-swatches" id="studio-swatches"></div>
-              </div>
-
-              <div class="rack-actions">
-                <button type="button" class="btn-ghost" id="studio-reset-btn">Reset</button>
-                <button type="button" class="btn-outline" id="studio-download-cook">
-                  .cook <i data-lucide="download" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn-solid" id="studio-export-jpg">
-                  Export JPG
-                </button>
-              </div>
-
-              <p class="rack-footnote">
-                Runs locally in browser memory. Exports up to 4096 px from the full source bitmap.
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
+      <section class="act flow" id="end" aria-label="More pages"><div class="tail">
+<!--foot-->
+      </div></section>
     </main>
-
-    <div id="site-footer-mount"></div>
-
-    <script type="module" src="/src/pages/studio.js"></script>
+    <script type="module" src="/src/site/site.js"></script>
   </body>
 </html>

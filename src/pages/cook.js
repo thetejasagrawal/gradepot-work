@@ -7,6 +7,7 @@ import '../styles/core.css'
 import { COOK_NODES_14 } from '../shared/data'
 import { mountChrome, refreshIcons } from '../shared/shell'
 import { initSmoothScroll } from '../shared/scroll'
+import { drawWaveformScope, drawVectorscope } from '../shared/scopes'
 import {
   SANITIZED_RECIPES,
   formatRecipeSnippet,
@@ -18,16 +19,15 @@ import {
 mountChrome('cook')
 initSmoothScroll({
   chapters: [
-    { id: 'spec-top', label: 'Spec' },
-    { id: 'math', label: 'Math' },
+    { id: 'spec-top', label: '.cook' },
+    { id: 'inspector', label: 'Live' },
     { id: 'nodes', label: '14 Nodes' },
-    { id: 'inspector', label: 'Inspector' },
-    { id: 'upgrader', label: 'Upgrader' },
-    { id: 'exporters', label: 'Exporters' },
+    { id: 'math', label: 'Math' },
+    { id: 'upgrader', label: 'Export' },
   ],
 })
 
-/* 14-Node Operator Catalog with class filters */
+/* 14-Node Operator Catalog */
 const nodeGrid = document.querySelector('#cook-node-grid')
 const filterBar = document.querySelector('#node-filter-bar')
 
@@ -54,16 +54,14 @@ filterBar.addEventListener('click', (e) => {
   if (!btn) return
   const op = btn.dataset.op
   filterBar.querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b === btn))
-  nodeEls.forEach((cell) => {
-    cell.classList.toggle('is-hidden', op !== 'all' && cell.dataset.op !== op)
-  })
+  nodeEls.forEach((cell) => cell.classList.toggle('is-hidden', op !== 'all' && cell.dataset.op !== op))
 })
 
-/* Live .cook Recipe Inspector + Split Wipe */
+/* Live .cook Inspector + Broadcast Scopes */
 const COOK_PLATES = [
-  { src: '/real-frames/07-0.webp', thumb: '/real-frames/07-0-tex.webp', w: 1920, h: 1008, ar: 1.905, label: 'Fallen Leaves · 35mm Interior' },
-  { src: '/real-frames/10-1.webp', thumb: '/real-frames/10-1-tex.webp', w: 1920, h: 1038, ar: 1.85, label: 'The Color Purple · Atlantic Mist' },
-  { src: '/real-frames/05-0.webp', thumb: '/real-frames/05-0-tex.webp', w: 1920, h: 1080, ar: 1.778, label: 'Mami Wata · Coastal Surf' },
+  { src: '/real-frames/07-0.webp', thumb: '/real-frames/07-0-tex.webp', w: 1920, h: 1008, ar: 1.905, label: 'Fallen Leaves' },
+  { src: '/real-frames/10-1.webp', thumb: '/real-frames/10-1-tex.webp', w: 1920, h: 1038, ar: 1.85, label: 'The Color Purple' },
+  { src: '/real-frames/05-0.webp', thumb: '/real-frames/05-0-tex.webp', w: 1920, h: 1080, ar: 1.778, label: 'Mami Wata' },
 ]
 
 const RECIPE_TABS = [
@@ -81,12 +79,13 @@ const origImg = document.querySelector('#cook-wipe-orig')
 const canvas = document.querySelector('#cook-wipe-canvas')
 const range = document.querySelector('#cook-wipe-range')
 const labelEl = document.querySelector('#cook-wipe-label')
-const descEl = document.querySelector('#cook-wipe-desc')
 const fileLabel = document.querySelector('#cook-file-label')
 const codeView = document.querySelector('#cook-code-view')
 const compactBtn = document.querySelector('#cook-view-compact')
 const fullBtn = document.querySelector('#cook-view-full')
 const dlBtn = document.querySelector('#cook-download-btn')
+const waveformCanvas = document.querySelector('#cook-waveform')
+const vectorscopeCanvas = document.querySelector('#cook-vectorscope')
 
 let activeRecipeIdx = 0
 let showFullJson = false
@@ -99,7 +98,6 @@ function renderInspector() {
   const r = SANITIZED_RECIPES[activeRecipeIdx]
   const tab = RECIPE_TABS[activeRecipeIdx]
   labelEl.textContent = r.meta.name
-  descEl.textContent = r.meta.description || `${r.meta.name} (${r.graph.nodes.length} nodes)`
   fileLabel.textContent = `${r.id.split('/').pop()}.cook`
   codeView.textContent = showFullJson ? JSON.stringify(r, null, 2) : formatRecipeSnippet(r)
   if (plateData) {
@@ -110,6 +108,8 @@ function renderInspector() {
       contrast: 0,
       grain: 0,
     })
+    drawWaveformScope(waveformCanvas, canvas)
+    drawVectorscope(vectorscopeCanvas, canvas)
   }
 }
 
@@ -123,8 +123,8 @@ function loadPlate(idx) {
     origImg.src = p.src
     origImg.width = p.w
     origImg.height = p.h
-    origImg.alt = `${p.label} — source cinema plate`
-    plateData = extractImageData(img, 1200)
+    origImg.alt = `${p.label} — source still`
+    plateData = extractImageData(img, 1100)
     renderInspector()
   }
   img.src = p.src

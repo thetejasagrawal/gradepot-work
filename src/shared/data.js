@@ -357,11 +357,11 @@ export const PHASE0_GATES = [
     status: 'PASS',
     headline: '90/100 PASS · 0 leakage violations',
     details:
-      'Stratified extraction across 8 color strata and 4 cinema eras at $1.38 per 1,000 films, verified with fail-closed Zone-3 export sanitization (0 violations across 133 public artifacts).',
+      'Stratified extraction across 8 color strata and 4 cinema eras at $1.38 per 1,000 films, verified with fail-closed export sanitization (0 pixel or metadata leaks across 133 artifacts).',
   },
   {
     gate: 'G0.6',
-    name: 'Blind Founder Eye-Test & Host Exports',
+    name: 'Blind A/B Eye-Test & Host Exports',
     status: 'PASS',
     headline: '14 .cook / 1 .cube / 5 tie · 20/20 exports',
     details:

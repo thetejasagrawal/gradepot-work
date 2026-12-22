@@ -1,5 +1,6 @@
-// Shared site chrome: proper persistent Navbar (just "GRADEPOT" + traced pot mark),
-// mobile drawer, museum-grade multi-column editorial Footer, and 3-still Plate Dialog.
+// Shared site chrome: persistent Navbar (just "GRADEPOT" + traced pot mark),
+// mobile drawer, live WebGL OKLab animated gradient Footer with Get in Touch,
+// and 3-still Plate Inspector Dialog.
 
 import {
   createIcons,
@@ -9,14 +10,21 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  Check,
   ChevronsLeftRight,
+  Copy,
   Download,
+  Mail,
   Menu,
   Search,
+  Sparkles,
   Upload,
   X,
 } from 'lucide'
 import { getRecipeBySlugOrIndex, downloadCookRecipe } from '../color-engine'
+import { FOOTER_PALETTES, mountFooterShader } from './footer-shader'
+
+export const CONTACT_EMAIL = 'hey@gradepot.com'
 
 export const POT_SVG = `<svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" width="22" height="22" aria-hidden="true">
   <path class="gp-steam-right" d="M 59.13 7.03 c -3.08 0.75 -4.31 3.92 -2.62 6.75 1.67 2.80 0.90 5.40 -2.71 9.08 -3.86 3.92 -5.18 7.55 -4.47 12.23 0.05 0.32 0.13 0.87 0.18 1.22 0.12 0.81 0.29 1.18 0.54 1.18 0.24 -0.00 0.29 -0.13 0.93 -2.35 1.20 -4.10 3.25 -6.33 8.25 -8.92 5.67 -2.95 8.33 -6.63 8.14 -11.29 -0.19 -4.82 -4.39 -8.83 -8.24 -7.90 Z"/>
@@ -42,10 +50,14 @@ export function refreshIcons() {
       ArrowRight,
       ArrowUp,
       ArrowUpRight,
+      Check,
       ChevronsLeftRight,
+      Copy,
       Download,
+      Mail,
       Menu,
       Search,
+      Sparkles,
       Upload,
       X,
     },
@@ -79,6 +91,7 @@ export async function copyHex(hex, statusEl) {
 export function mountChrome(activeKey, { transparentTop = false } = {}) {
   const headerHost = document.querySelector('#site-header-mount')
   const footerHost = document.querySelector('#site-footer-mount')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (headerHost) {
     const linksHtml = NAV_ROUTES.map(
@@ -155,74 +168,174 @@ export function mountChrome(activeKey, { transparentTop = false } = {}) {
   }
 
   if (footerHost) {
+    const paletteButtons = FOOTER_PALETTES.map(
+      (p, i) => `
+        <button
+          type="button"
+          class="pal-chip${i === 0 ? ' is-active' : ''}"
+          data-pal-idx="${i}"
+          aria-pressed="${i === 0}"
+        >
+          <span class="pal-dot" style="background:${p.swatch}" aria-hidden="true"></span>
+          <span>${p.label}</span>
+        </button>
+      `,
+    ).join('')
+
     footerHost.innerHTML = `
-      <footer class="site-footer">
-        <div class="container">
-          <div class="footer-grid">
-            <div class="footer-col-brand">
-              <a class="footer-brand-link" href="/">
-                ${POT_SVG}
-                <span>GRADEPOT</span>
-              </a>
-              <p class="footer-statement">
-                An open approach to computational color intent: replacing static
-                <code>.cube</code> lookup tables with scene-referred adaptive
-                <code>.cook</code> programs, fused local GPU kernels, and inspectable
-                color models.
-              </p>
-              <div class="footer-spec-chips">
-                <span>.cook v0.1.1</span>
-                <span>ACES2065-1 / OKLCH</span>
-                <span>WebGPU · Metal</span>
+      <footer class="site-footer" id="contact">
+        <div class="footer-shell">
+          <div class="footer-stage">
+            <canvas class="footer-canvas" id="footer-shader-canvas" aria-hidden="true"></canvas>
+            <div class="footer-scrim" aria-hidden="true"></div>
+
+            <div class="footer-inner">
+              <!-- Top: Get in Touch + Launch Access -->
+              <div class="footer-top">
+                <div class="footer-cta-block">
+                  <h2>Want in when Gradepot opens?</h2>
+                  <p>
+                    Write to us for early studio builds, .cook releases, and launch dates.
+                  </p>
+                  <div class="footer-mail-actions">
+                    <a
+                      class="btn-solid footer-mail-primary"
+                      href="mailto:${CONTACT_EMAIL}?subject=Gradepot%20Early%20Access&body=Hi%20Gradepot%2C%0A%0ALet%20me%20know%20when%20early%20builds%20open.%20I%20shoot%20%2F%20grade%20on%3A%20"
+                    >
+                      <i data-lucide="mail" aria-hidden="true"></i>
+                      ${CONTACT_EMAIL}
+                    </a>
+                    <button type="button" class="btn-outline footer-copy-btn" id="footer-copy-email">
+                      <i data-lucide="copy" aria-hidden="true"></i>
+                      <span>Copy address</span>
+                    </button>
+                  </div>
+
+                  <form class="footer-notify-form" id="footer-notify-form" novalidate>
+                    <input
+                      type="email"
+                      id="footer-email-input"
+                      placeholder="you@studio.com"
+                      aria-label="Your email address"
+                      autocomplete="email"
+                      required
+                    />
+                    <button type="submit" class="footer-notify-submit">
+                      Get in touch <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                    </button>
+                  </form>
+                  <span class="footer-form-note" id="footer-form-note" role="status" aria-live="polite"></span>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="footer-nav-cols">
+                  <div class="footer-col">
+                    <h3>Format</h3>
+                    <ul>
+                      <li><a href="/cook/">Adaptive .cook</a></li>
+                      <li><a href="/cook/#nodes">14 Operators</a></li>
+                      <li><a href="/cook/#upgrader">.cube Upgrader</a></li>
+                      <li><a href="/cook/#exporters">Host Exporters</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="footer-col">
+                    <h3>Models</h3>
+                    <ul>
+                      <li><a href="/models/">Chef-1 Critic</a></li>
+                      <li><a href="/models/#audit">10-Axis Audit</a></li>
+                      <li><a href="/models/#uniconvert">UniConvert LOG</a></li>
+                      <li><a href="/research/">4K Benchmarks</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="footer-col">
+                    <h3>Platform</h3>
+                    <ul>
+                      <li><a href="/">3D Space View</a></li>
+                      <li><a href="/platform/">Cinema Archive</a></li>
+                      <li><a href="/studio/">Grading Studio</a></li>
+                      <li><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div class="footer-col">
-              <h3>Specification</h3>
-              <ul>
-                <li><a href="/cook/">Adaptive .cook Format</a></li>
-                <li><a href="/cook/#nodes">14-Node Operator Catalog</a></li>
-                <li><a href="/cook/#upgrader">.cube → .cook Upgrader</a></li>
-                <li><a href="/cook/#exporters">Host Exporters (.dctl/.xmp/.clf)</a></li>
-              </ul>
-            </div>
+              <!-- Interactive Film-Stock OKLab Shader Palette Switcher -->
+              <div class="footer-palette-row">
+                <span class="footer-pal-label">Live OKLab Field</span>
+                <div class="footer-pal-chips" id="footer-pal-chips" role="group" aria-label="Footer color grade palette">
+                  ${paletteButtons}
+                </div>
+              </div>
 
-            <div class="footer-col">
-              <h3>Intelligence</h3>
-              <ul>
-                <li><a href="/models/">Dual-System Overview</a></li>
-                <li><a href="/models/#chef">Chef-1 (0.8B / 2B / 4B)</a></li>
-                <li><a href="/models/#audit">10-Axis Chef Audit</a></li>
-                <li><a href="/models/#uniconvert">UniConvert Normalization</a></li>
-              </ul>
-            </div>
-
-            <div class="footer-col">
-              <h3>Research &amp; Platform</h3>
-              <ul>
-                <li><a href="/research/">Phase 0 Gates (G0.1–G0.6)</a></li>
-                <li><a href="/research/#kernels">4K Silicon Benchmarks</a></li>
-                <li><a href="/platform/">Cinema Archive &amp; 100K Hub</a></li>
-                <li><a href="/studio/">Local Evaluation Studio</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="footer-bottom">
-            <div class="footer-bottom-left">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Internal Research Preview · Search Indexing Disabled</span>
-            </div>
-            <div class="footer-bottom-right">
-              <span>Zero cloud uploads · Local silicon execution</span>
-              <a href="#top" class="back-top" id="footer-top-link">
-                Top <i data-lucide="arrow-up" aria-hidden="true"></i>
-              </a>
+              <!-- Monumental Signature -->
+              <div class="footer-monolith">
+                <a class="footer-giant-brand" href="/" aria-label="Gradepot home">
+                  ${POT_SVG}
+                  <span>GRADEPOT</span>
+                </a>
+                <div class="footer-meta-right">
+                  <span>ACES2065-1 · OKLCH · WebGPU</span>
+                  <a href="#top" class="back-top" id="footer-top-link">
+                    Top <i data-lucide="arrow-up" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </footer>
     `
+
+    const canvas = footerHost.querySelector('#footer-shader-canvas')
+    const shader = mountFooterShader(canvas, { reducedMotion })
+
+    const chipsHost = footerHost.querySelector('#footer-pal-chips')
+    chipsHost?.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-pal-idx]')
+      if (!btn) return
+      const idx = Number(btn.dataset.palIdx)
+      shader.setPalette(idx)
+      chipsHost.querySelectorAll('button').forEach((b, i) => {
+        b.classList.toggle('is-active', i === idx)
+        b.setAttribute('aria-pressed', String(i === idx))
+      })
+    })
+
+    const copyBtn = footerHost.querySelector('#footer-copy-email')
+    copyBtn?.addEventListener('click', async () => {
+      const span = copyBtn.querySelector('span')
+      try {
+        await navigator.clipboard.writeText(CONTACT_EMAIL)
+        if (span) span.textContent = 'Copied'
+        announce(`${CONTACT_EMAIL} copied`)
+        setTimeout(() => {
+          if (span) span.textContent = 'Copy address'
+        }, 2000)
+      } catch {
+        if (span) span.textContent = CONTACT_EMAIL
+      }
+    })
+
+    const form = footerHost.querySelector('#footer-notify-form')
+    const emailInput = footerHost.querySelector('#footer-email-input')
+    const formNote = footerHost.querySelector('#footer-form-note')
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const addr = emailInput.value.trim()
+      if (!addr || !addr.includes('@')) {
+        formNote.textContent = 'Enter a valid email address or mail hey@gradepot.com directly.'
+        emailInput.focus()
+        return
+      }
+      const subject = encodeURIComponent('Gradepot Early Access')
+      const body = encodeURIComponent(
+        `Hi Gradepot,\n\nPlease keep me posted when Gradepot launches.\nReach me at: ${addr}\n`,
+      )
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
+      formNote.textContent = `Opening your mail app to ${CONTACT_EMAIL}.`
+    })
   }
 
   refreshIcons()
@@ -271,7 +384,7 @@ export function createPlateInspector() {
           </div>
           <div class="dialog-actions">
             <a class="btn-solid" id="dialog-open-studio" href="/studio/">
-              Evaluate in Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              Open in Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
             </a>
             <button type="button" class="btn-outline" id="dialog-download-cook">
               Download .cook <i data-lucide="download" aria-hidden="true"></i>
@@ -285,7 +398,6 @@ export function createPlateInspector() {
   }
 
   let currentWorld = null
-  let currentFrameIdx = 0
 
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg) dlg.close()
@@ -297,7 +409,6 @@ export function createPlateInspector() {
   })
 
   function selectStill(idx) {
-    currentFrameIdx = idx
     const f = currentWorld.frames[idx]
     const img = dlg.querySelector('#dialog-img')
     const box = dlg.querySelector('#dialog-frame-box')

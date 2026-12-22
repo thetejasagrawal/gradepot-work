@@ -11,15 +11,13 @@ import { initSmoothScroll } from '../shared/scroll'
 mountChrome('research')
 initSmoothScroll({
   chapters: [
-    { id: 'research-top', label: 'Overview' },
+    { id: 'research-top', label: 'Research' },
     { id: 'kernels', label: '4K Kernels' },
-    { id: 'gates', label: 'Gates G0.1–G0.6' },
-    { id: 'blind', label: 'Blind Study' },
-    { id: 'hygiene', label: 'Hygiene' },
+    { id: 'blind', label: 'Blind A/B' },
+    { id: 'gates', label: 'Gates' },
   ],
 })
 
-/* 1. 4K GPU Kernel Roofline Horizontal Bars */
 const benchHost = document.querySelector('#gpu-bench-bars')
 const maxMs = Math.max(...GPU_KERNEL_BENCHMARKS.map((b) => b.ms))
 
@@ -39,7 +37,6 @@ benchHost.innerHTML = GPU_KERNEL_BENCHMARKS.map((b) => {
   `
 }).join('')
 
-/* 2. Complete Phase 0 Gate Ledger (G0.1 - G0.6) */
 const gateHost = document.querySelector('#phase0-gate-list')
 gateHost.innerHTML = PHASE0_GATES.map(
   (g) => `

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Archive &amp; Platform — GRADEPOT</title>
+    <title>Archive — GRADEPOT</title>
     <meta
       name="description"
-      content="Curated 12-world cinema reference archive and Gradepot's 100,000-look local discovery platform: sub-5 ms Feeling Search, compressed URL sharing, and Git-backed remix trees."
+      content="Live cinema contact sheets, twelve curated color worlds, and local-first look discovery."
     />
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
@@ -15,7 +15,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body id="top">
-    <a class="skip-link" href="#archive">Skip to cinema archive</a>
+    <a class="skip-link" href="#contact-sheet">Skip to archive</a>
 
     <div id="site-header-mount"></div>
 
@@ -24,96 +24,54 @@
         <div class="container">
           <div class="page-hero-grid">
             <div>
-              <span class="kicker">Open Platform · Discovery &amp; Sharing</span>
-              <h1>Curated Calm Front Door; 100K-Look Universe Underneath.</h1>
+              <h1>Cinema archive &amp; discovery.</h1>
             </div>
             <p class="page-hero-lead">
-              Colorists should not wade through noisy marketplaces or paywalled LUT packs. Gradepot
-              combines a quiet editorial front door with local-first search across 100,000 open
-              <code>.cook</code> programs and instant zero-server sharing.
+              Instant local contact sheets, sub-5 ms offline Feeling Search across 100,000 looks, and
+              zero-server URL sharing built around compact .cook files.
             </p>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           01 · PLATFORM ARCHITECTURE
+           LIVE 12-TILE CONTACT SHEET DEMO (VISUAL ATLAS)
            ================================================================ -->
-      <section class="section" id="hub">
+      <section class="section" id="contact-sheet">
         <div class="section-rule" data-rule aria-hidden="true"></div>
         <div class="container">
           <div class="section-head" data-reveal>
             <div class="section-title-group">
-              <span class="kicker">01 · Platform Mechanics</span>
-              <h2>Zero-server sharing, sub-5 ms Feeling Search, and open remix trees.</h2>
+              <h2>Twelve looks rendered side-by-side at once.</h2>
             </div>
             <p class="section-lead">
-              Every <code>.cook</code> file weighs only a few kilobytes of structured JSON — enabling
-              instant browser-native search, URL-fragment sharing, and traceable creative provenance.
+              Every tile below is evaluated live in browser memory on the same plate. Switch the base
+              still or click any tile to open that exact look in Studio.
             </p>
           </div>
 
-          <div class="tri-grid" data-reveal>
-            <article class="tri-card">
-              <span class="card-num">DISCOVERY · &lt; 5 MS</span>
-              <h3>Client-Side Feeling Search</h3>
-              <p>
-                A <code>140 KB</code> boot shard indexes the top 1,500 curated looks at first paint,
-                backed by a <code>7.8 MB</code> OPFS binary index for 100,000 looks searchable offline
-                by perceptual palette, contrast density, temperature, and mood.
-              </p>
-              <div class="card-stat">
-                <span>140 KB Boot · 7.8 MB OPFS</span>
-                <span>0 Network Lag</span>
-              </div>
-            </article>
-
-            <article class="tri-card">
-              <span class="card-num">SHARING · ZERO BACKEND</span>
-              <h3>Compressed <code>#v1:</code> URL Fragments</h3>
-              <p>
-                Any custom or remixed <code>.cook</code> recipe compresses via raw deflate directly into
-                the URL fragment. Send a link to a director or DP and their browser evaluates the exact
-                node graph locally with zero uploads or accounts.
-              </p>
-              <div class="card-stat">
-                <span>~1.4 KB Deflated URL</span>
-                <span>Private by Default</span>
-              </div>
-            </article>
-
-            <article class="tri-card">
-              <span class="card-num">PROVENANCE · GIT LINEAGE</span>
-              <h3>Forkable Looks &amp; 64-Tile Sheets</h3>
-              <p>
-                Every shared look stores its parent recipe hash and node diff cleanly like source code.
-                Compare 64 live remixes against your plate simultaneously in <code>0.388 ms</code> via
-                the <code>atlas_64</code> WebGPU contact sheet kernel.
-              </p>
-              <div class="card-stat">
-                <span>0.388 ms · 64 Tiles</span>
-                <span>CC-BY / MIT Graph</span>
-              </div>
-            </article>
+          <div class="wipe-toolbar" data-reveal>
+            <div class="plate-switcher" id="sheet-plate-switcher" role="group" aria-label="Base contact-sheet still"></div>
+            <span class="rack-label">WebGPU atlas_64 renders 64 tiles in 0.388 ms</span>
           </div>
+
+          <div class="contact-sheet-grid" id="live-contact-sheet" data-reveal></div>
         </div>
       </section>
 
       <!-- ================================================================
-           02 · SEARCHABLE 12-WORLD REAL CINEMA ARCHIVE (36 HD STILLS)
+           SEARCHABLE 12-WORLD CINEMA ARCHIVE
            ================================================================ -->
       <section class="section" id="archive">
         <div class="section-rule" data-rule aria-hidden="true"></div>
         <div class="container">
           <div class="section-head" data-reveal>
             <div class="section-title-group">
-              <span class="kicker">02 · Internal Reference Archive</span>
-              <h2>Twelve cinema color worlds, thirty-six verified HD study stills.</h2>
+              <h2>Twelve color worlds.</h2>
             </div>
             <p class="section-lead">
-              Every still below is rendered at its native theatrical aspect ratio inside clean darkroom
-              matting with zero aspect distortion. Filter by chromatic family, search by cinematographer
-              or atmosphere, and click any plate to inspect all three scene stills.
+              Filter by palette family or search by cinematographer, stock, or mood. Every still keeps
+              its authentic theatrical aspect ratio.
             </p>
           </div>
 
@@ -140,9 +98,9 @@
           <div class="archive-grid" id="platform-archive-grid"></div>
 
           <div class="section-foot" data-reveal>
-            <span id="archive-count-note">Showing 12 of 12 curated cinema color worlds (36 verified HD stills).</span>
+            <span id="archive-count-note">12 color worlds.</span>
             <a class="btn-solid" href="/studio/">
-              Open Local Evaluation Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              Open Studio <i data-lucide="arrow-up-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>

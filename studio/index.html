@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Local Evaluation Studio — GRADEPOT</title>
+    <title>Studio — GRADEPOT</title>
     <meta
       name="description"
-      content="Evaluate adaptive .cook v0.1.1 graphs and cinema print profiles directly in local browser memory with zero cloud uploads."
+      content="Evaluate adaptive .cook looks with live RGB waveform and OKLCH vectorscope directly in browser memory."
     />
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
@@ -15,34 +15,32 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body id="top">
-    <a class="skip-link" href="#studio-desk">Skip to evaluation studio</a>
+    <a class="skip-link" href="#studio-desk">Skip to studio</a>
 
     <div id="site-header-mount"></div>
 
     <main>
-      <section class="page-hero" style="padding-bottom: clamp(2rem, 4vw, 3.25rem);">
+      <section class="page-hero" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
         <div class="container">
           <div class="page-hero-grid">
             <div>
-              <span class="kicker">Local Evaluation Desk · Zero Uploads</span>
-              <h1>Browser-Native <code>.cook</code> Grading Studio.</h1>
+              <h1>Grading studio.</h1>
             </div>
             <p class="page-hero-lead">
-              Test all five verified Phase 0 <code>.cook v0.1.1</code> recipes and seven cinema print
-              profiles against HD reference stills or a local image dropped onto the stage. Every pixel
-              is evaluated strictly in local browser memory.
+              Evaluate .cook v0.1.1 graphs and cinema print profiles directly in browser memory with
+              live RGB parade and OKLCH skin-corridor scopes.
             </p>
           </div>
         </div>
       </section>
 
-      <section class="section" id="studio-desk" style="padding-top: clamp(2.5rem, 5vw, 4rem);">
+      <section class="section" id="studio-desk" style="padding-top: clamp(2.25rem, 4.5vw, 3.5rem);">
         <div class="container">
           <div class="desk-shell">
-            <!-- Left: Live Before / After Comparator Stage -->
+            <!-- Left: Live Comparator Stage + Broadcast Scopes -->
             <div class="desk-stage-wrap">
               <div class="desk-plate-meta">
-                <strong id="studio-plate-title">The Color Purple · Atlantic Shoreline</strong>
+                <strong id="studio-plate-title">The Color Purple · Shoreline</strong>
                 <span id="studio-plate-dims">1920 × 1038 · AR 1.85:1</span>
               </div>
 
@@ -52,7 +50,7 @@
                 <div class="wipe-divider" aria-hidden="true">
                   <div class="wipe-handle"><i data-lucide="chevrons-left-right"></i></div>
                 </div>
-                <span class="wipe-tag left">Source Plate</span>
+                <span class="wipe-tag left">Source</span>
                 <span class="wipe-tag right" id="studio-look-tag">Sodium Dusk 2383</span>
                 <input
                   type="range"
@@ -60,18 +58,28 @@
                   min="0"
                   max="100"
                   value="52"
-                  aria-label="Before and after split comparator"
+                  aria-label="Before and after split"
                 />
               </div>
 
               <div class="desk-bottom-bar">
-                <div class="desk-samples" id="studio-samples" role="group" aria-label="Reference cinema plates"></div>
+                <div class="desk-samples" id="studio-samples" role="group" aria-label="Cinema plates"></div>
 
                 <div style="display: flex; align-items: center; gap: 0.65rem;">
                   <input type="file" id="studio-file-input" accept="image/*" hidden />
                   <button type="button" class="btn-outline" id="studio-load-btn">
                     <i data-lucide="upload" aria-hidden="true"></i> Load local plate
                   </button>
+                </div>
+              </div>
+
+              <!-- Real-Time Broadcast Scopes HUD -->
+              <div class="scope-pair">
+                <div class="scope-card">
+                  <canvas id="studio-waveform" width="460" height="148" aria-label="Live RGB parade waveform"></canvas>
+                </div>
+                <div class="scope-card">
+                  <canvas id="studio-vectorscope" width="300" height="148" aria-label="Live OKLCH vectorscope"></canvas>
                 </div>
               </div>
             </div>
@@ -131,7 +139,7 @@
               <div class="rack-group">
                 <div class="rack-label-row">
                   <span class="rack-label">Extracted 5-Swatch DNA</span>
-                  <span class="rack-hint" id="studio-swatch-status">Click swatch to copy</span>
+                  <span class="rack-hint" id="studio-swatch-status">Click to copy</span>
                 </div>
                 <div class="desk-swatches" id="studio-swatches"></div>
               </div>
@@ -147,8 +155,7 @@
               </div>
 
               <p class="rack-footnote">
-                Local-only execution: dropped images never leave this browser tab. Exports render up
-                to 4096 px from the full-resolution source bitmap.
+                Runs locally in browser memory. Exports up to 4096 px from the full source bitmap.
               </p>
             </aside>
           </div>

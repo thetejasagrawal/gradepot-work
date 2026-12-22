@@ -7,6 +7,7 @@ import '../styles/core.css'
 import { FILM_WORLDS, DESK_STYLES } from '../grades'
 import { mountChrome, copyHex, refreshIcons, announce } from '../shared/shell'
 import { initSmoothScroll } from '../shared/scroll'
+import { drawWaveformScope, drawVectorscope } from '../shared/scopes'
 import {
   SANITIZED_RECIPES,
   extractImageData,
@@ -19,17 +20,19 @@ mountChrome('studio')
 initSmoothScroll()
 
 const SAMPLE_PLATES = [
-  { src: '/real-frames/10-1.webp', thumb: '/real-frames/10-1-tex.webp', w: 1920, h: 1038, title: 'The Color Purple · Atlantic Shoreline' },
+  { src: '/real-frames/10-1.webp', thumb: '/real-frames/10-1-tex.webp', w: 1920, h: 1038, title: 'The Color Purple · Shoreline' },
   { src: '/real-frames/12-1.webp', thumb: '/real-frames/12-1-tex.webp', w: 1920, h: 807, title: 'Prey · Slate Ridge' },
-  { src: '/real-frames/02-0.webp', thumb: '/real-frames/02-0-tex.webp', w: 1920, h: 817, title: 'The Killer · Concrete Corridor' },
-  { src: '/real-frames/01-1.webp', thumb: '/real-frames/01-1-tex.webp', w: 1280, h: 546, title: 'Blade Runner 2049 · Golden Corridor' },
-  { src: '/real-frames/03-1.webp', thumb: '/real-frames/03-1-tex.webp', w: 1280, h: 640, title: 'Midsommar · Solstice Meadow' },
-  { src: '/real-frames/05-0.webp', thumb: '/real-frames/05-0-tex.webp', w: 1920, h: 1080, title: 'Mami Wata · Coastal Surf' },
+  { src: '/real-frames/02-0.webp', thumb: '/real-frames/02-0-tex.webp', w: 1920, h: 817, title: 'The Killer · Corridor' },
+  { src: '/real-frames/01-1.webp', thumb: '/real-frames/01-1-tex.webp', w: 1280, h: 546, title: 'Blade Runner 2049 · Corridor' },
+  { src: '/real-frames/03-1.webp', thumb: '/real-frames/03-1-tex.webp', w: 1280, h: 640, title: 'Midsommar · Meadow' },
+  { src: '/real-frames/05-0.webp', thumb: '/real-frames/05-0-tex.webp', w: 1920, h: 1080, title: 'Mami Wata · Surf' },
 ]
 
 const stage = document.querySelector('#studio-stage')
 const origImg = document.querySelector('#studio-orig')
 const canvas = document.querySelector('#studio-canvas')
+const waveformCanvas = document.querySelector('#studio-waveform')
+const vectorscopeCanvas = document.querySelector('#studio-vectorscope')
 const splitRange = document.querySelector('#studio-split-range')
 const lookTag = document.querySelector('#studio-look-tag')
 const plateTitleEl = document.querySelector('#studio-plate-title')
@@ -62,7 +65,6 @@ let previewImageData = null
 let activeStyleId = DESK_STYLES[0].id
 let rafPending = false
 
-// Populate grouped <select>
 const groups = [...new Set(DESK_STYLES.map((s) => s.group))]
 groups.forEach((grp) => {
   const og = document.createElement('optgroup')
@@ -123,6 +125,8 @@ function renderNow() {
   rafPending = false
   if (!previewImageData) return
   renderGradeToCanvas(canvas, previewImageData, activeStyleId, getParams())
+  drawWaveformScope(waveformCanvas, canvas)
+  drawVectorscope(vectorscopeCanvas, canvas)
   renderSwatches()
 }
 
@@ -158,7 +162,6 @@ function loadPlateSource(src, title, activeSampleIdx = -1) {
   img.src = src
 }
 
-// Build 6 reference plate buttons
 samplesHost.replaceChildren(
   ...SAMPLE_PLATES.map((p, i) => {
     const b = document.createElement('button')
@@ -172,11 +175,9 @@ samplesHost.replaceChildren(
   }),
 )
 
-// Split comparator
 stage.style.setProperty('--split', `${splitRange.value}%`)
 splitRange.addEventListener('input', () => stage.style.setProperty('--split', `${splitRange.value}%`))
 
-// Look selector + sliders
 selectEl.addEventListener('change', () => {
   activeStyleId = selectEl.value
   syncStyleMeta()
@@ -193,9 +194,9 @@ resetBtn.addEventListener('click', () => {
   slTemp.value = '0'
   slContrast.value = '0'
   slGrain.value = '0'
-  swatchStatus.textContent = 'Click swatch to copy'
+  swatchStatus.textContent = 'Click to copy'
   scheduleRender()
-  announce('Sliders reset to neutral')
+  announce('Sliders reset')
 })
 
 downloadCookBtn.addEventListener('click', () => {
@@ -228,12 +229,11 @@ exportJpgBtn.addEventListener('click', () => {
   )
 })
 
-// Local image upload & drag-drop (strictly local memory)
 function handleLocalFile(file) {
   if (!file || !file.type.startsWith('image/')) return
   const objUrl = URL.createObjectURL(file)
-  loadPlateSource(objUrl, `Local Plate · ${file.name}`, -1)
-  announce(`Loaded ${file.name} locally`)
+  loadPlateSource(objUrl, `Local · ${file.name}`, -1)
+  announce(`Loaded ${file.name}`)
 }
 
 loadBtn.addEventListener('click', () => fileInput.click())
@@ -253,15 +253,21 @@ stage.addEventListener('drop', (e) => {
   if (f) handleLocalFile(f)
 })
 
-// Check optional deep-link handoff (?world=XX&still=Y) from Plate Inspector dialog
+// Deep links: ?world=XX&still=Y (from Plate Inspector) or ?style=ID (from Contact Sheet)
 const qs = new URLSearchParams(window.location.search)
+const styleParam = qs.get('style')
+if (styleParam && DESK_STYLES.some((s) => s.id === styleParam)) {
+  activeStyleId = styleParam
+  selectEl.value = activeStyleId
+}
+
 const worldCode = qs.get('world')
 const stillIdx = Number(qs.get('still') || 0)
 const linkedWorld = worldCode ? FILM_WORLDS.find((w) => w.code === worldCode) : null
 
 if (linkedWorld) {
   const frame = linkedWorld.frames[stillIdx] || linkedWorld.frames[0]
-  if (linkedWorld.flagshipId) {
+  if (!styleParam && linkedWorld.flagshipId) {
     const matchStyle = DESK_STYLES.find((s) => s.id === `cook:${linkedWorld.flagshipId}`)
     if (matchStyle) {
       activeStyleId = matchStyle.id
@@ -270,7 +276,7 @@ if (linkedWorld) {
   }
   syncOutputs()
   syncStyleMeta()
-  loadPlateSource(frame.hi, `${linkedWorld.title} · Still ${stillIdx + 1} (${linkedWorld.dp})`, -1)
+  loadPlateSource(frame.hi, `${linkedWorld.title} · Still ${stillIdx + 1}`, -1)
 } else {
   syncOutputs()
   syncStyleMeta()

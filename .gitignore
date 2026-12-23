@@ -4,6 +4,3 @@ dist/
 .env
 .env.*
 *.log
-
-# The film wall: frames of feature films, for the private preview only. This repository is public (public/frames/README.md)
-public/frames/wall*

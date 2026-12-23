@@ -94,9 +94,10 @@ What keeps it quick, so keep it that way:
 
 ## Before this is public
 
-- **The film wall.** The wall behind the home page is made of frames from feature films, which belong to their makers. The
-  pictures are kept out of this repository (`.gitignore`) and exist only on the computer they were made on. Without them the
-  wall does not show and nothing else changes. To have a wall here, make one from frames we may use.
+- **The film wall.** The wall behind the home page is made of frames from feature films, which belong to their makers.
+  They are committed for the private preview (`public/frames/wall*`) so the production preview shows the wall. Before
+  the site is launched publicly, replace them with frames we have the right to use, or remove them (without them the wall
+  does not show and nothing else changes).
 - **Credit.** The shots on Home, Looks, .cook, Science and About are from Meridian, Sparks and Nocturne, Netflix Open Content, CC BY 4.0. The
   credit at the end of each page has to stay. The rest is Poly Haven (CC0) and our own.
 - **Looks.** Only the five in `src/site/looks` may be shown.
